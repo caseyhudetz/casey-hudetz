@@ -449,3 +449,52 @@
   .lab-card--text .lab-card-question { font-size: .98rem; }
   .nfx-intro p { max-width: 58ch; }
 }
+
+/* Evidence-first Stump layout. Original graphics stay crisp and open full-size. */
+.lab-case-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.25rem;
+  max-width: 740px;
+  margin-top: 2rem;
+}
+.lab-case-metric {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  border-top: 2px solid var(--color-text);
+}
+.lab-case-metric strong {
+  font: 700 clamp(2.5rem,5vw,4rem)/1 var(--font-display);
+  letter-spacing: -0.065em;
+}
+.lab-case-metric span {
+  margin-top: .45rem;
+  font: 600 .95rem/1.4 var(--font-display);
+}
+.lab-case-metric small {
+  margin-top: .35rem;
+  font-size: .77rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.lab-case-evidence {
+  display: grid;
+  gap: 1.65rem;
+  margin: 0 0 2.7rem;
+}
+.lab-case-evidence figure {margin:0; min-width:0;}
+.lab-case-evidence a {display:block; border-radius:9px; overflow:hidden; border:1px solid var(--color-border);}
+.lab-case-evidence img {width:100%;height:auto;display:block;object-fit:contain;background:#fff;}
+.lab-case-evidence figcaption {
+  padding: .65rem 0 0;
+  color: var(--color-text-muted);
+  font: 500 .8rem/1.5 var(--font-body);
+}
+@media (max-width: 580px) {
+  .lab-case-metrics {gap: .6rem; margin-top:1.5rem;}
+  .lab-case-metric {padding:.9rem .2rem;}
+  .lab-case-metric strong {font-size:2.65rem;}
+  .lab-case-metric span {font-size:.83rem;}
+  .lab-case-evidence {gap:1.35rem;}
+}
