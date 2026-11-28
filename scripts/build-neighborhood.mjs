@@ -27,49 +27,46 @@ function buildPages(data) {
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
-<a class="lab-brand" href="/">Casey Hudetz <strong>/ Neighborhood Experiments</strong></a>
-<nav class="lab-nav" aria-label="Site"><a href="/">Portfolio</a><a href="/neighborhood/">All experiments</a></nav>
+<a class="lab-brand" href="/">Casey Hudetz</a>
+<nav class="lab-nav" aria-label="Site">${url.endsWith("/neighborhood/")?'<a href="/">Portfolio</a>':'<a href="/neighborhood/">All experiments</a>'}</nav>
 </div></header>`;
   const foot=`<footer class="lab-footer"><div class="lab-wrap"><span>Small experiments in East Lakeview, Chicago.</span><a href="/">Back to the portfolio ↗</a></div></footer>
 <script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>\n`;
-  const tile=(p)=>`<div class="lab-tile-type"><span>${h(p.category)}</span><strong>${h(p.title)}</strong><i>Question → experiment → what happened</i></div>`;
-  const visual=(p,detail=false)=>p.image?`<img src="${h(p.image)}" alt="${h(p.imageAlt||p.title)}" loading="${detail?"eager":"lazy"}" decoding="async"${p.imageFit==="contain"?' style="object-fit:contain;object-position:top center"':""}>`:tile(p);
-  const cards=ps.map(p=>`<a class="lab-card" href="/neighborhood/${h(p.slug)}/" aria-label="Read the ${h(p.title)} experiment">
-<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--contain":""}">${visual(p)}</div>
-<div class="lab-card-body"><span class="lab-card-category">${h(p.category)}</span><h3>${h(p.title)}</h3>
-<p class="lab-card-question">${h(p.question)}</p><p class="lab-card-stage">${h(p.stage)} <span class="lab-card-arrow" aria-hidden="true">↗</span></p></div></a>`).join("\n");
+  const visual=(p,detail=false)=>p.image?`<img src="${h(p.image)}" alt="${h(p.imageAlt||p.title)}" loading="${detail?"eager":"lazy"}" decoding="async"${p.imageFit==="contain"?' style="object-fit:contain;object-position:top center"':""}>`:"";
+  const cards=ps.map(p=>`<a class="lab-card${p.image?"":" lab-card--text"}" href="/neighborhood/${h(p.slug)}/" aria-label="Read the ${h(p.title)} experiment">
+${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--contain":""}">${visual(p)}</div>`:""}
+<div class="lab-card-body"><h3>${h(p.title)}</h3>
+<p class="lab-card-question">${h(p.question)}</p><span class="lab-card-action" aria-hidden="true">↗</span></div></a>`).join("\n");
   const index=`<main class="lab-main" id="main-content"><div class="lab-wrap">
-<section class="lab-hero" aria-labelledby="lab-title"><span class="lab-kicker">East Lakeview · Chicago · ongoing</span>
+<section class="lab-hero" aria-labelledby="lab-title">
 <h1 id="lab-title">Little experiments.<br>Real places.</h1>
-<p class="lab-hero-lede">${h(data.intro)} The question isn't just whether something can be built. It's what happens when it meets a real street, neighbor or civic process.</p>
-<div class="lab-statline"><span>${ps.length} experiments</span><span>One neighborhood</span><span>Outcomes being documented</span></div>
+<p class="lab-hero-lede">${h(data.intro)}</p>
 </section>
 <section class="lab-collection" aria-labelledby="experiments-heading"><div class="lab-collection-intro">
-<h2 id="experiments-heading">The experiments</h2><p>Working software, physical proposals, stories and civic workflows. Each page follows the idea, the attempt and the evidence so far.</p></div>
+<h2 id="experiments-heading">The experiments</h2></div>
 <div class="lab-grid">${cards}</div>
-<p class="lab-honesty"><strong>A prototype is not a civic outcome.</strong> These are public working notes, not polished success stories. Where the real-world result is unclear or hasn't been measured, the project page says so.</p>
+<p class="lab-honesty">Not every experiment has a result yet. That's part of the point.</p>
 </section></div></main>`;
   const files={"neighborhood/index.html":head("Neighborhood Experiments | Casey Hudetz","A living collection of small AI, design and civic experiments in Chicago's East Lakeview.","https://caseyhudetz.com/neighborhood/")+index+foot};
-  const section=(number,title,body,isOutcome=false)=>`<section class="lab-detail-section${isOutcome?" lab-detail-section--outcome":""}">
-<div class="lab-detail-section-head"><span>${number}</span><h2>${h(title)}</h2></div><p>${h(body)}</p></section>`;
+  const section=(title,body,isOutcome=false)=>`<section class="lab-detail-section${isOutcome?" lab-detail-section--outcome":""}">
+<div class="lab-detail-section-head"><h2>${h(title)}</h2></div><p>${h(body)}</p></section>`;
   ps.forEach((p,i)=>{
     const next=ps[(i+1)%ps.length];
     const links=p.artifacts.length?`<ul class="lab-artifact-list">${p.artifacts.map(a=>`<li><a href="${h(a.href)}" target="_blank" rel="noopener noreferrer">${h(a.label)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`:`<p class="lab-aside-note">No public artifact is linked yet. Evidence can be added here as this experiment develops.</p>`;
     const main=`<main class="lab-main" id="main-content"><div class="lab-wrap">
 <nav class="lab-breadcrumb" aria-label="Breadcrumb"><a href="/">Portfolio</a><span>/</span><a href="/neighborhood/">Experiments</a><span>/</span><span aria-current="page">${h(p.title)}</span></nav>
 <article>
-<header class="lab-detail-hero"><span class="lab-kicker">${h(p.category)}</span>
-<h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p><p class="lab-detail-dek">${h(p.summary)}</p></header>
-<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}">${visual(p,true)}</figure>
+<header class="lab-detail-hero">
+<h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p></header>
+${p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}">${visual(p,true)}</figure>`:""}
 <div class="lab-detail-layout"><div class="lab-detail-story">
-${section("01","Where it began",p.genesis)}
-${section("02","The experiment",p.experiment)}
-${section("03","What happened so far",p.outcome,true)}
-${section("04","What I'd test next",p.next)}
+${section("Where it began",p.genesis)}
+${section("The experiment",p.experiment)}
+${section("What happened",p.outcome,true)}
+${section("What comes next",p.next)}
 </div><aside class="lab-detail-aside" aria-label="Experiment details"><div class="lab-detail-aside-card">
-<span class="lab-aside-eyebrow">Current stage</span><p class="lab-aside-stage">${h(p.stage)}</p>
-<span class="lab-aside-eyebrow">Artifacts and working links</span>${links}
-<p class="lab-aside-note">These notes separate a working demonstration from a measured change in the neighborhood.</p>
+<p class="lab-aside-stage">${h(p.stage)}</p>
+${links}
 </div></aside></div></article>
 <nav class="lab-next-item" aria-label="Explore more experiments">
 <a href="/neighborhood/"><span class="lab-back-label">↑ Back to</span><span class="lab-back-title">All experiments</span></a>
