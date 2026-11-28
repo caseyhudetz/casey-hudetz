@@ -6,12 +6,12 @@
       "title": "Stump",
       "category": "Trees + 311",
       "stage": "Working prototype",
-      "question": "A tree comes down. Why doesn't a replacement request go up?",
-      "summary": "Following the gap between removing a parkway tree and asking for a new one.",
-      "genesis": "A removed parkway tree can leave a pit behind for a long time. Tree-removal data and tree-planting requests live in separate records, making the missing handoff difficult for a neighbor to see.",
-      "experiment": "Built a phone-first map that compares Chicago 311 removal and planting records, highlights possible empty tree pits and supports on-the-ground verification before a planting request. The source also documents a watch for newly identified gaps.",
-      "outcome": "The mapping and field-checking prototype exists. I have not yet documented how many additional planting requests or actual replanted trees it produced.",
-      "next": "Add a field log with verified locations, submitted 311 request numbers and subsequent planting outcomes.",
+      "question": "When the city removes a tree, why doesn't a replacement request automatically follow?",
+      "summary": "A missing tree in Wendt Park turned into a neighborhood-wide, 311-powered field tool.",
+      "genesis": "I kept noticing trees disappear from Wendt Park, my neighborhood park, without new ones taking their place. I used historical Google Earth imagery and my own photographs to document what had happened. In April 2025 I shared a timeline of the removals, then on May 21 sent the Chicago Park District a replanting request. My presentation estimated that 36% of the park's trees had been removed over four years, or 42% of the area's original tree count when including a nearby tree removed from private property. After working through that process, I got trees replaced at Wendt. But I realized the same missing handoff was happening on streets across the neighborhood.",
+      "experiment": "I built Stump using Chicago's 311 data. It maps recently closed tree-removal requests alongside planting requests, so I can quickly find places where a tree appears to have been removed but no replacement has been requested. Rather than assume a data point means an empty tree pit, I visit the location, check whether a stump or vacancy is still there and submit a tree-planting request when needed. The app turns a pile of disconnected city records into a practical list of places to investigate on foot or by bike.",
+      "outcome": "The trees I advocated for at Wendt Park were replaced. Since building Stump, I've visited other sites and filed multiple planting requests. Many of those requests have been approved, but an approved request is not the same as a tree in the ground. I'm tracking the sites and hope to see plantings later in 2026. I don't yet have a verified count of completed plantings attributable to the app.",
+      "next": "The ideal system would create a planting request automatically whenever a tree-removal request closes, with no resident needing to notice the gap. Until that exists, Stump makes the missing requests visible so I can check them and act. Next I want to match approvals with actual planting outcomes and show where the process still stalls.",
       "image": "/images/neighborhood/stump.jpg",
       "imageAlt": "Stump interface showing parkway tree records on a map",
       "imageFit": "cover",
@@ -24,6 +24,13 @@
           "label": "View the source",
           "href": "https://github.com/caseyhudetz/stump"
         }
+      ],
+      "evidenceNotes": [
+        "Google Earth comparison in the supplied evidence shows Wendt Park in 2019 and 2021.",
+        "A photo timeline titled 'History of Tree Removal in Wendt Park at 667 W. Roscoe Street' was shared April 22, 2025 and documents removal events from 2021 through Earth Day 2025.",
+        "A visual replanting request shared with the Chicago Park District on May 21, 2025 estimated 36% of park trees removed over four years, and 42% of the area's original tree count including a nearby private-property tree. These are figures in Casey's presentation, not independently audited municipal statistics.",
+        "Stump uses Chicago 311 records for neighborhood tree-removal and planting-request gaps; physical vacancies are confirmed in the field before requests are filed.",
+        "Wendt Park replacements and approvals of several later neighborhood planting requests are reported by Casey; individual request numbers and confirmed planting dates have not yet been documented."
       ]
     },
     {
