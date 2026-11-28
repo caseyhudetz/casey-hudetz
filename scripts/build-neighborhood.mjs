@@ -7,8 +7,10 @@ import {fileURLToPath} from 'node:url';
 
 function buildPages(data) {
   const h=(v)=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-  const ps=data.projects;const unique=new Set(ps.map(p=>p.slug));
-  if(ps.length!==8||unique.size!==ps.length)throw Error("Expected eight unique projects");
+  const ps=data.projects;
+  if(!Array.isArray(ps)||ps.length===0)throw Error("At least one project is required");
+  const unique=new Set(ps.map(p=>p.slug));
+  if(unique.size!==ps.length)throw Error("Project slugs must be unique");
   for(const p of ps){for(const k of ["title","slug","category","stage","question","summary","genesis","experiment","outcome","next","artifacts"]){if(!p[k])throw Error(`Missing ${k}: ${p.slug}`)}}
   const head=(title,desc,url)=>`<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -40,7 +42,7 @@ function buildPages(data) {
 <section class="lab-hero" aria-labelledby="lab-title"><span class="lab-kicker">East Lakeview · Chicago · ongoing</span>
 <h1 id="lab-title">Little experiments.<br>Real places.</h1>
 <p class="lab-hero-lede">${h(data.intro)} The question isn't just whether something can be built. It's what happens when it meets a real street, neighbor or civic process.</p>
-<div class="lab-statline"><span>8 experiments</span><span>One neighborhood</span><span>Outcomes being documented</span></div>
+<div class="lab-statline"><span>${ps.length} experiments</span><span>One neighborhood</span><span>Outcomes being documented</span></div>
 </section>
 <section class="lab-collection" aria-labelledby="experiments-heading"><div class="lab-collection-intro">
 <h2 id="experiments-heading">The experiments</h2><p>Working software, physical proposals, stories and civic workflows. Each page follows the idea, the attempt and the evidence so far.</p></div>
