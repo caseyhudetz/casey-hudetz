@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/neighborhood-editorial-cleanup
+      - feature/stump-evidence-compact
       - main
     paths:
       - "neighborhood/projects.json"
