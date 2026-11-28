@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - feature/neighborhood-experiments-v1
+      - feature/neighborhood-editorial-cleanup
       - main
     paths:
       - "neighborhood/projects.json"
