@@ -1,0 +1,38 @@
+name: Build Neighborhood Experiments
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/neighborhood-experiments-v1
+      - main
+    paths:
+      - "neighborhood/projects.json"
+      - "scripts/build-neighborhood.mjs"
+      - ".github/workflows/build-neighborhood.yml"
+permissions:
+  contents: write
+jobs:
+  generate-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate generator syntax
+        run: node --check scripts/build-neighborhood.mjs
+      - name: Generate static collection and detail pages
+        run: node scripts/build-neighborhood.mjs
+      - name: Verify generated pages match project data
+        run: node scripts/build-neighborhood.mjs --check
+      - name: Commit generated pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add neighborhood/index.html neighborhood/*/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate Neighborhood Experiments pages"
+            git push
+          fi
