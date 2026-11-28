@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - feature/neighborhood-hierarchy-pagination-v2
       - main
     paths:
       - "neighborhood/projects.json"
