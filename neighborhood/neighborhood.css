@@ -357,3 +357,32 @@
   .nfx-card, .lab-card {transition:none;}
   .nfx-card:hover, .lab-card:hover {transform:none;}
 }
+
+
+/* Home discoverability, section link, and keyboard skip link. */
+.nfx-nav-link {
+  margin-left: auto;
+  color: var(--color-text);
+  font: 600 .88rem/1.4 var(--font-display);
+  text-decoration: none;
+  padding: .35rem 0;
+  border-bottom: 1px solid transparent;
+}
+.nfx-nav-link:hover, .nfx-nav-link:focus-visible {color:var(--color-accent);border-bottom-color:var(--color-accent);}
+.nfx-community-pointer {margin-top:1rem;font:600 .93rem/1.5 var(--font-display);}
+.nfx-community-pointer a {color:var(--color-accent);text-decoration:underline;text-underline-offset:4px;}
+.lab-skip {
+  position:fixed;
+  z-index:1000;
+  left:1rem;
+  top:-6rem;
+  padding:.8rem 1rem;
+  background:var(--color-text);
+  color:var(--color-bg);
+  font:600 .95rem/1.4 var(--font-display);
+  text-decoration:none;
+}
+.lab-skip:focus {top:1rem;}
+@media (max-width:420px) {
+  .nfx-nav-link {font-size:.78rem;}
+}
