@@ -1,0 +1,184 @@
+{
+  "intro": "An evolving record of making, field-testing and following up on small civic ideas in East Lakeview, Chicago.",
+  "projects": [
+    {
+      "slug": "stump",
+      "title": "Stump",
+      "category": "Trees + 311",
+      "stage": "Working prototype",
+      "question": "A tree comes down. Why doesn't a replacement request go up?",
+      "summary": "Following the gap between removing a parkway tree and asking for a new one.",
+      "genesis": "A removed parkway tree can leave a pit behind for a long time. Tree-removal data and tree-planting requests live in separate records, making the missing handoff difficult for a neighbor to see.",
+      "experiment": "Built a phone-first map that compares Chicago 311 removal and planting records, highlights possible empty tree pits and supports on-the-ground verification before a planting request. The source also documents a watch for newly identified gaps.",
+      "outcome": "The mapping and field-checking prototype exists. I have not yet documented how many additional planting requests or actual replanted trees it produced.",
+      "next": "Add a field log with verified locations, submitted 311 request numbers and subsequent planting outcomes.",
+      "image": "/images/neighborhood/stump.jpg",
+      "imageAlt": "Stump interface showing parkway tree records on a map",
+      "imageFit": "cover",
+      "artifacts": [
+        {
+          "label": "Open the Stump prototype",
+          "href": "https://stump.hudetz.workers.dev/"
+        },
+        {
+          "label": "View the source",
+          "href": "https://github.com/caseyhudetz/stump"
+        }
+      ]
+    },
+    {
+      "slug": "visualizing-outcomes",
+      "title": "Visualizing Outcomes",
+      "category": "AI + place",
+      "stage": "Prototype",
+      "question": "Can a picture of a better corner move a civic conversation forward?",
+      "summary": "Using Soon and a convex-mirror proposal to make possible neighborhood improvements tangible.",
+      "genesis": "It is hard to get agreement on an abstract street improvement. A real photograph of the place gives everyone a shared starting point, whether the idea is a small alley safety mirror or a larger streetscape change.",
+      "experiment": "Soon takes a photo of a neglected place, selects a plausible intervention from a defined Chicago-oriented catalog, visualizes the potential change and identifies whom to ask. The convex-mirror idea is a practical example of the kind of small proposal to test.",
+      "outcome": "The Soon prototype and its photo-analysis/rendering workflow are documented in code. I have not documented approval or installation of the suggested physical changes here.",
+      "next": "Pair each before-and-after concept with the original photo, estimated cost, responsible agency, response received and eventual result.",
+      "image": null,
+      "imageAlt": null,
+      "imageFit": "cover",
+      "artifacts": [
+        {
+          "label": "Explore Soon's source",
+          "href": "https://github.com/caseyhudetz/soon"
+        }
+      ]
+    },
+    {
+      "slug": "cross-broadway",
+      "title": "Cross Broadway",
+      "category": "Game + street safety",
+      "stage": "Playable prototype",
+      "question": "Can a game make everyday traffic danger easier to feel?",
+      "summary": "An interactive street-crossing game grounded in a familiar stretch of Broadway.",
+      "genesis": "People who travel a street in different ways can disagree about whether it feels safe. Describing the problem with another report may not make the experience legible.",
+      "experiment": "Made a playable game about crossing Broadway in Lakeview. Players navigate traffic, then can explore the real crash-data context presented by the experience.",
+      "outcome": "The game is playable online. Whether playing it changes attitudes, behavior or street design has not been measured here.",
+      "next": "Test it with neighbors and document the reactions, conversations and any resulting safety requests.",
+      "image": "/images/cross-broadway.png",
+      "imageAlt": "Cross Broadway street-crossing game screen",
+      "imageFit": "cover",
+      "artifacts": [
+        {
+          "label": "Play Cross Broadway",
+          "href": "https://crossing-broadway.hudetz.workers.dev/"
+        },
+        {
+          "label": "View the source",
+          "href": "https://github.com/caseyhudetz/crossing-broadway"
+        }
+      ]
+    },
+    {
+      "slug": "agentic-block-party",
+      "title": "Agentic Block Party Planning",
+      "category": "AI + organizing",
+      "stage": "Planning experiment",
+      "question": "What parts of a neighborhood event can AI help organize?",
+      "summary": "Testing AI support for the logistics and communication behind a real block gathering.",
+      "genesis": "A block party needs permits, neighbors, volunteers, vendors, communications and a surprising amount of follow-up. Much of that is repetitive but still requires judgment.",
+      "experiment": "Explored an AI-supported planning workflow around the Cornelia block party, alongside a small site concept for local information and coordination. The experiment asks which tasks can be drafted or tracked by an agent and which need an organizer's approval.",
+      "outcome": "Planning artifacts and a block-club site specification exist. A measured comparison of time saved or tasks handled autonomously has not been published.",
+      "next": "Document the actual planning timeline, human approvals, messages sent and a realistic estimate of effort saved.",
+      "image": "/images/block-party.jpg",
+      "imageAlt": "Neighborhood block party gathering on a Chicago street",
+      "imageFit": "cover",
+      "artifacts": [
+        {
+          "label": "View the block-club project",
+          "href": "https://github.com/caseyhudetz/cornelia-block"
+        }
+      ]
+    },
+    {
+      "slug": "civic-data-visualizations",
+      "title": "Neighborhood Data Visualizations",
+      "category": "Public data + storytelling",
+      "stage": "Data prototypes",
+      "question": "What patterns become visible when public records are shown block by block?",
+      "summary": "Experiments with making service requests, graffiti and rodent complaints understandable at street scale.",
+      "genesis": "City dashboards can show a large total without answering what is happening on one block. Mapping public records at a neighborhood scale can reveal questions worth asking.",
+      "experiment": "Built small visual explorations of 311 and related public records, including graffiti reports in the 44th Ward and rodent complaints in Lakeview.",
+      "outcome": "The visualization projects and their source code are public. These displays should not be mistaken for proof of causation or evidence of a policy change.",
+      "next": "Add source dates, methodology notes and specific questions to take back to city staff or neighbors.",
+      "image": null,
+      "imageAlt": null,
+      "imageFit": "cover",
+      "artifacts": [
+        {
+          "label": "Graffiti data project",
+          "href": "https://github.com/caseyhudetz/graffiti-watch"
+        },
+        {
+          "label": "Rodent complaints project",
+          "href": "https://github.com/caseyhudetz/rats"
+        }
+      ]
+    },
+    {
+      "slug": "east-lakeview-ledger",
+      "title": "The East Lakeview Ledger",
+      "category": "Satire + publishing",
+      "stage": "Published",
+      "question": "Can a neighborhood newspaper make small civic absurdities impossible to ignore?",
+      "summary": "A hyperlocal satirical newspaper about ordinary East Lakeview frustrations and contradictions.",
+      "genesis": "Many neighborhood issues are too mundane to become news but too persistent to ignore. Humor can give them a memorable shape without turning neighbors into targets.",
+      "experiment": "Published the East Lakeview Ledger as a series of satirical issues and a simple website. The paper blends fabricated newspaper-style reporting with recognizable local civic subjects; satire is clearly labeled.",
+      "outcome": "September, October and November 2026 editions are available in the project. I have not yet documented whether the publication affected policy or neighborhood behavior.",
+      "next": "Track readership, newsletter signups and which stories lead to real conversations or follow-up actions.",
+      "image": "https://raw.githubusercontent.com/caseyhudetz/ledger/main/site/November.png",
+      "imageAlt": "November 2026 front page of the East Lakeview Ledger",
+      "imageFit": "contain",
+      "artifacts": [
+        {
+          "label": "Read the Ledger",
+          "href": "https://eastlakeviewledger.com/"
+        },
+        {
+          "label": "View the publishing project",
+          "href": "https://github.com/caseyhudetz/ledger"
+        }
+      ]
+    },
+    {
+      "slug": "weekly-mission",
+      "title": "The Weekly Mission",
+      "category": "Agents + civic follow-through",
+      "stage": "Ongoing experiment",
+      "question": "Can a recurring AI assistant turn local curiosity into civic follow-through?",
+      "summary": "A weekly research-and-action loop for East Lakeview rather than another passive briefing.",
+      "genesis": "Noticing a broken fountain or unsafe crossing is easy. Finding the right contact, writing a specific request and following up after the initial burst of energy is harder.",
+      "experiment": "Testing a scheduled AI-assisted mission that researches neighborhood issues, proposes a concrete field observation or outreach task and records what needs following up.",
+      "outcome": "The routine is ongoing. This page does not claim that its recommendations have already produced verified city improvements.",
+      "next": "Publish a representative mission, the action taken, any public reply and a dated follow-up.",
+      "image": null,
+      "imageAlt": null,
+      "imageFit": "cover",
+      "artifacts": []
+    },
+    {
+      "slug": "gone",
+      "title": "Gone",
+      "category": "Computer vision + 311",
+      "stage": "Working prototype",
+      "question": "What if reporting a neighborhood problem took one photograph?",
+      "summary": "A photo-first way to understand a street-level problem and prepare the relevant city request.",
+      "genesis": "Residents shouldn't need to learn a municipal service taxonomy just to flag graffiti, a damaged fixture or a missing tree.",
+      "experiment": "Built a prototype that uses a photo to identify the type of issue and prepare the relevant 311 reporting path. The emphasis is reducing the friction between noticing a problem and drafting a useful report.",
+      "outcome": "A public prototype is linked. This does not establish that the app submits official tickets automatically or that reported problems have been resolved.",
+      "next": "Test the prepared requests with actual 311 categories and track what happens after a resident submits them.",
+      "image": "/images/neighborhood/gone.jpg",
+      "imageAlt": "Gone prototype interface for photographing and classifying a 311 issue",
+      "imageFit": "cover",
+      "artifacts": [
+        {
+          "label": "Try Gone",
+          "href": "https://gone.hudetz.workers.dev/"
+        }
+      ]
+    }
+  ]
+}
