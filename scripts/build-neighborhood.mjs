@@ -23,7 +23,7 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=1">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261128b">
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -36,7 +36,7 @@ function buildPages(data) {
   const cards=ps.map(p=>`<a class="lab-card${p.image?"":" lab-card--text"}" href="/neighborhood/${h(p.slug)}/" aria-label="Read the ${h(p.title)} experiment">
 ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--contain":""}">${visual(p)}</div>`:""}
 <div class="lab-card-body"><h3>${h(p.title)}</h3>
-<p class="lab-card-question">${h(p.question)}</p><span class="lab-card-action" aria-hidden="true">↗</span></div></a>`).join("\n");
+<p class="lab-card-question">${h(p.question)}</p></div></a>`).join("\n");
   const index=`<main class="lab-main" id="main-content"><div class="lab-wrap">
 <section class="lab-hero" aria-labelledby="lab-title">
 <h1 id="lab-title">Little experiments.<br>Real places.</h1>
@@ -51,12 +51,11 @@ ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--
   const section=(title,body,isOutcome=false)=>`<section class="lab-detail-section${isOutcome?" lab-detail-section--outcome":""}">
 <div class="lab-detail-section-head"><h2>${h(title)}</h2></div><p>${h(body)}</p></section>`;
   ps.forEach((p,i)=>{
-    const next=ps[(i+1)%ps.length];
+    const next=i<ps.length-1 ? ps[i+1] : null;
     const links=p.artifacts.length?`<ul class="lab-artifact-list">${p.artifacts.map(a=>`<li><a href="${h(a.href)}" target="_blank" rel="noopener noreferrer">${h(a.label)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`:`<p class="lab-aside-note">No public artifact is linked yet. Evidence can be added here as this experiment develops.</p>`;
-    const metrics=p.metrics?.length?`<div class="lab-case-metrics" aria-label="Results so far">${p.metrics.map(m=>`<div class="lab-case-metric"><strong>${h(m.value)}</strong><span>${h(m.label)}</span><small>${h(m.note||"")}</small></div>`).join("")}</div>`:"";
+    const metrics=p.metrics?.length?`<div class="lab-case-metrics" aria-label="Results so far">${p.metrics.map(m=>`<div class="lab-case-metric"><strong class="lab-metric-value">${h(m.value)}</strong><span class="lab-metric-label">${h(m.label)}</span><small class="lab-metric-note">${h(m.note||"")}</small></div>`).join("")}</div>`:"";
     const evidence=p.evidenceImages?.length?`<div class="lab-case-evidence" aria-label="Original project evidence">${p.evidenceImages.map(e=>`<figure><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer" aria-label="View full size: ${h(e.caption)}"><img src="${h(e.src)}" alt="${h(e.alt)}" loading="lazy" decoding="async"></a><figcaption>${h(e.caption)}</figcaption></figure>`).join("")}</div>`:"";
     const main=`<main class="lab-main" id="main-content"><div class="lab-wrap">
-<nav class="lab-breadcrumb" aria-label="Breadcrumb"><a href="/">Portfolio</a><span>/</span><a href="/neighborhood/">Experiments</a><span>/</span><span aria-current="page">${h(p.title)}</span></nav>
 <article>
 <header class="lab-detail-hero">
 <h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p>${metrics}</header>
@@ -71,9 +70,9 @@ ${section("What comes next",p.next)}
 <p class="lab-aside-stage">${h(p.stage)}</p>
 ${links}
 </div></aside></div></article>
-<nav class="lab-next-item" aria-label="Explore more experiments">
-<a href="/neighborhood/"><span class="lab-back-label">↑ Back to</span><span class="lab-back-title">All experiments</span></a>
-<a href="/neighborhood/${h(next.slug)}/"><span class="lab-back-label">Next experiment →</span><span class="lab-back-title">${h(next.title)}</span></a></nav>
+<nav class="lab-pagination" aria-label="Experiment navigation">
+<a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
+${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
 </div></main>`;
     files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`)+main+foot;
   });

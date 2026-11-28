@@ -385,12 +385,6 @@
 .lab-card { align-items: stretch; }
 .lab-card h3 { margin-bottom: .55rem; }
 .lab-card-body { justify-content: center; gap: .65rem; }
-.lab-card-action {
-  display: block;
-  margin-top: 1.1rem;
-  color: var(--color-accent);
-  font: 600 1.25rem/1 var(--font-display);
-}
 .lab-card--text {
   display: block;
   min-height: 255px;
@@ -497,4 +491,163 @@
   .lab-case-metric strong {font-size:2.65rem;}
   .lab-case-metric span {font-size:.83rem;}
   .lab-case-evidence {gap:1.35rem;}
+}
+
+
+/* Neighborhood editorial layout v2
+   A clear project title, restrained question, legible figures and quiet navigation.
+   These rules intentionally override the earlier experiment styles. */
+.lab-page .lab-header { padding: 1.05rem 0; }
+.lab-page .lab-header-row { align-items: center; }
+.lab-page .lab-main { padding-bottom: 3rem; }
+
+.lab-page .lab-detail-hero {
+  max-width: none;
+  padding: clamp(2.2rem, 5vw, 4rem) 0 clamp(1.75rem, 4vw, 2.75rem) !important;
+  margin: 0;
+}
+.lab-page .lab-detail-hero h1 {
+  max-width: none;
+  margin: 0 0 .75rem;
+  font: 700 clamp(3.1rem, 7vw, 5.1rem)/1.04 var(--font-display);
+  letter-spacing: -.06em;
+  color: var(--color-text);
+}
+.lab-page .lab-detail-question {
+  max-width: 45ch;
+  margin: 0;
+  font: 500 clamp(1.17rem, 2.35vw, 1.5rem)/1.42 var(--font-body);
+  letter-spacing: -.018em;
+  color: #3b3b3b;
+  text-wrap: pretty;
+}
+
+.lab-page .lab-case-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 760px);
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+.lab-page .lab-case-metric {
+  display: block;
+  min-width: 0;
+  padding: 1.2rem 1.35rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: #fff;
+}
+.lab-page .lab-metric-value {
+  display: block;
+  margin: 0;
+  font: 700 clamp(2.8rem, 5.5vw, 3.8rem)/1 var(--font-display);
+  letter-spacing: -.065em;
+  color: var(--color-text);
+}
+.lab-page .lab-metric-label {
+  display: block;
+  margin: .55rem 0 0;
+  font: 600 .95rem/1.4 var(--font-display);
+  color: var(--color-text);
+}
+.lab-page .lab-metric-note {
+  display: block;
+  margin: .4rem 0 0;
+  font: 400 .8rem/1.45 var(--font-body);
+  color: var(--color-text-muted);
+}
+
+.lab-page .lab-detail-layout {
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.lab-page .lab-detail-aside-card {
+  padding: 1.2rem 1.3rem;
+  border-radius: 12px;
+}
+.lab-page .lab-artifact-list li:last-child { border-bottom: 0; }
+.lab-page .lab-artifact-list a { padding: .85rem 0; }
+
+/* Footer navigation is secondary information, not another hero. */
+.lab-page .lab-pagination {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid var(--color-border);
+}
+.lab-page .lab-pagination a {
+  min-width: 0;
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.lab-page .lab-pagination a:hover,
+.lab-page .lab-pagination a:focus-visible { color: var(--color-accent); }
+.lab-page .lab-pagination-home {
+  display: inline-block;
+  justify-self: start;
+  padding: .4rem 0;
+  font: 600 clamp(.94rem, 1.5vw, 1.05rem)/1.35 var(--font-display);
+}
+.lab-page .lab-pagination-next {
+  display: flex;
+  flex-direction: column;
+  justify-self: end;
+  align-items: flex-end;
+  text-align: right;
+  padding: .2rem 0 .45rem;
+}
+.lab-page .lab-pagination-next span {
+  display: block;
+  margin: 0 0 .25rem;
+  font: 500 .77rem/1.4 var(--font-body);
+  color: var(--color-text-muted);
+}
+.lab-page .lab-pagination-next strong {
+  display: block;
+  font: 600 clamp(.95rem, 1.6vw, 1.1rem)/1.3 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+@media (max-width: 680px) {
+  .lab-page .lab-header { padding: .9rem 0; }
+  .lab-page .lab-header-row { align-items: center; }
+  /* There is only one subpage link. Keep it available on mobile. */
+  .lab-page .lab-nav a:first-child { display: inline; }
+  .lab-page .lab-nav { font-size: .82rem; text-align: right; }
+  .lab-page .lab-main { padding-bottom: 2.5rem; }
+  .lab-page .lab-detail-hero { padding: 2.25rem 0 1.75rem !important; }
+  .lab-page .lab-detail-hero h1 {
+    font-size: clamp(3.15rem, 12vw, 4rem);
+    line-height: 1.02;
+    margin-bottom: .8rem;
+  }
+  .lab-page .lab-detail-question {
+    max-width: 36ch;
+    font-size: 1.12rem;
+    line-height: 1.46;
+    letter-spacing: -.012em;
+  }
+  .lab-page .lab-case-metrics {
+    gap: .65rem;
+    margin-top: 1.5rem;
+  }
+  .lab-page .lab-case-metric {
+    padding: 1rem .85rem 1.05rem;
+    border-radius: 11px;
+  }
+  .lab-page .lab-metric-value { font-size: 2.7rem; }
+  .lab-page .lab-metric-label { font-size: .85rem; line-height: 1.35; }
+  .lab-page .lab-metric-note { font-size: .71rem; line-height: 1.45; }
+  .lab-page .lab-detail-visual { margin-bottom: 2.25rem; }
+  .lab-page .lab-pagination { gap: .85rem; margin-top: 2.5rem; }
+  .lab-page .lab-pagination-home { font-size: .94rem; }
+  .lab-page .lab-pagination-next strong { font-size: .94rem; }
+}
+@media (max-width: 360px) {
+  .lab-page .lab-case-metric { padding: .8rem .6rem; }
+  .lab-page .lab-metric-value { font-size: 2.5rem; }
+  .lab-page .lab-metric-label { font-size: .8rem; }
 }
