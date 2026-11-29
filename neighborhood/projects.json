@@ -225,7 +225,7 @@
       "summary": "The humble trash grabber that started my neighborhood experiments, and an AI-assisted attempt to build a better one.",
       "genesis": "Buying a trash picker was my gateway into working on the neighborhood. Picking up litter on my street and in local parks was small, immediate progress: I could see a difference, had control over my surroundings and went home with a feeling of accomplishment. It was good energy. More ideas followed.",
       "experiment": "Eventually I wondered if the tool itself could work better. My idea: strap the picker to my forearm, then retract the claw toward my hand after grabbing something, making it easier to drop trash into a bag or bucket. I worked with AI to turn that thought into a 3D concept, an interactive mechanism study and a step-by-step assembly manual.",
-      "outcome": "The AeroReach concept can be explored in an interactive 3D viewer and a nine-page illustrated manual. Those are design artifacts, not a tested product. I haven't built a physical version or validated the mechanics, comfort or manufacturability yet.",
+      "outcome": "I wanted to see how far AI could take an idea intended for the real world. It helped me turn a sketch in my head into an interactive 3D design and an illustrated assembly manual. The digital prototype is real; the physical one isn't. I still need to see whether the mechanism works when someone actually builds it.",
       "next": "Find a maker in Chicago who can help build a rough first version, see whether the retracting idea really works, then take it back outside and test it on actual litter.",
       "image": "/images/neighborhood/aeroreach-concept.svg",
       "imageAlt": "Technical line drawing of the AeroReach concept with forearm mount, sliding rail and litter-grabbing claw",
@@ -247,7 +247,9 @@
           "height": 700
         }
       ],
-      "artifacts": []
+      "artifacts": [],
+      "embedHeading": "Testing what AI can help make",
+      "embedIntro": "A 3D concept and an assembly guide let me explore the idea before going to a workshop. They're starting points for a real build, not proof that the mechanism works."
     }
   ]
 }
