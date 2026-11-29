@@ -179,6 +179,7 @@ img {height:auto}
   --shadow-sm:none;
   --shadow-md:none;
   --shadow-lg:none;
+  --transition-base:180ms ease;
   background:var(--paper);
   color:var(--ink);
 }
