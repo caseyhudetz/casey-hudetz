@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AERO-REACH — Apple-Grade Linear-Retracting Garbage Picker CAD</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Three.js r128 & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --surface-subtle: rgba(15, 23, 42, 0.045);
+      --divider: rgba(15, 23, 42, 0.08);
+      --track-bg: rgba(15, 23, 42, 0.12);
+    }
+
+    body.dark-studio {
+      --glass-bg: rgba(22, 26, 33, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --surface-subtle: rgba(255, 255, 255, 0.06);
+      --divider: rgba(255, 255, 255, 0.09);
+      --track-bg: rgba(255, 255, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      color: var(--text-primary);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .subtle-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--divider);
+    }
+
+    /* Apple-style precision range slider */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 23, 42, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 23, 42, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    /* iOS-style Toggle Switch */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--track-bg);
+      transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+    }
+    .ios-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+      transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-switch input:checked + .ios-slider {
+      background-color: #0071e3;
+    }
+    .ios-switch input.orange-switch:checked + .ios-slider {
+      background-color: #ff5a1f;
+    }
+    .ios-switch input:checked + .ios-slider:before {
+      transform: translateX(16px);
+    }
+
+    /* Swatch ring */
+    .swatch-btn {
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.1); }
+    .swatch-btn.active::after {
+      content: "";
+      position: absolute;
+      inset: -3.5px;
+      border-radius: 999px;
+      border: 2px solid #0071e3;
+    }
+
+    .panel-scroll::-webkit-scrollbar { width: 4px; }
+    .panel-scroll::-webkit-scrollbar-track { background: transparent; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: var(--track-bg); border-radius: 999px; }
+
+    #toast {
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden bg-[#f2f4f7]">
+
+  <!-- Main 3D Studio Viewport -->
+  <div id="viewport" class="absolute inset-0 w-full h-full"></div>
+
+  <!-- Exploded Assembly Callout Labels Layer -->
+  <div id="callout-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+  <!-- Top Minimalist Glassmorphic Studio Bar -->
+  <header class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2.5 pointer-events-none">
+    <!-- Product Identity Pill -->
+    <div class="pointer-events-auto glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 text-white flex items-center justify-center shadow-inner shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm font-semibold tracking-tight leading-none" style="color: var(--text-primary);">AeroReach Unibody</h1>
+          <span class="font-mono-tech text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#ff5a1f]/12 text-[#ff5a1f] border border-[#ff5a1f]/25">ZERO-WIRE</span>
+        </div>
+        <p class="text-[11px] mt-0.5 hidden sm:block" style="color: var(--text-secondary);">Coaxial Linear-Retracting Picker • 1&quot; / 3/4&quot; Anodized Square Rail</p>
+      </div>
+    </div>
+
+    <!-- Center/Right Studio Controls: Finish Swatches, Studio Lighting, Views & Export -->
+    <div class="pointer-events-auto flex flex-wrap items-center gap-2">
+      <!-- Anodized Finish Swatches -->
+      <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3">
+        <span class="text-[11px] font-medium hidden md:inline" style="color: var(--text-secondary);">Finish</span>
+        <div class="flex items-center gap-2.5">
+          <button data-finish="silver" title="Silver Aluminum" class="swatch-btn active w-5 h-5 rounded-full border border-black/15 cursor-pointer" style="background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);"></button>
+          <button data-finish="spacegray" title="Space Gray" class="swatch-btn w-5 h-5 rounded-full border border-black/20 cursor-pointer" style="background: linear-gradient(135deg, #8b939e 0%, #525861 100%);"></button>
+          <button data-finish="midnight" title="Midnight" class="swatch-btn w-5 h-5 rounded-full border border-white/15 cursor-pointer" style="background: linear-gradient(135deg, #334155 0%, #151c28 100%);"></button>
+        </div>
+        <span id="finish-name" class="text-[11px] font-medium min-w-[74px] hidden lg:inline" style="color: var(--text-primary);">Silver</span>
+      </div>
+
+      <!-- Light / Dark Studio Toggle -->
+      <button id="btn-studio-theme" class="glass-panel rounded-2xl px-3 py-2 flex items-center gap-1.5 text-xs font-medium hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);" title="Toggle Light / Dark Studio">
+        <svg id="icon-sun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg id="icon-moon" class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <span id="label-theme" class="hidden sm:inline">Dark Studio</span>
+      </button>
+
+      <!-- Camera View Presets -->
+      <div class="glass-panel rounded-2xl p-1 flex items-center gap-0.5">
+        <button data-cam="iso" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-xl bg-[#0071e3] text-white shadow-sm transition cursor-pointer">Iso</button>
+        <button data-cam="side" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-xl hover:bg-black/5 transition cursor-pointer" style="color: var(--text-secondary);">Side</button>
+        <button data-cam="claw" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-xl hover:bg-black/5 transition cursor-pointer" style="color: var(--text-secondary);">Claw</button>
+        <button data-cam="internals" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-xl hover:bg-black/5 transition cursor-pointer" style="color: var(--text-secondary);">Internals</button>
+      </div>
+
+      <!-- Export OpenSCAD Button -->
+      <button id="btn-export-scad" class="rounded-2xl bg-[#1d1d1f] hover:bg-[#323236] active:scale-[0.98] text-white text-xs font-medium px-4 py-2.5 shadow-lg flex items-center gap-2 transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+        <span>Export Final OpenSCAD (.scad)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Left Glassmorphic Control Panel -->
+  <aside id="control-panel" class="absolute top-20 left-4 z-20 w-[300px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-116px)] flex flex-col glass-panel rounded-3xl overflow-hidden">
+    <!-- Header -->
+    <button id="toggle-panel-btn" class="w-full flex items-center justify-between px-5 py-3.5 text-left cursor-pointer" style="border-bottom: 1px solid var(--divider);">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#ff5a1f]"></span>
+        <span class="text-xs font-semibold tracking-tight" style="color: var(--text-primary);">Kinematics &amp; Inspection</span>
+      </div>
+      <svg id="panel-chevron" class="w-4 h-4 transition-transform duration-200" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+
+    <div id="panel-body" class="p-4 space-y-4 overflow-y-auto panel-scroll">
+      <!-- Live Total Reach Readout Card -->
+      <div class="subtle-card rounded-2xl p-3.5">
+        <div class="flex items-baseline justify-between">
+          <span class="text-[11px] font-medium" style="color: var(--text-secondary);">Total Reach</span>
+          <span id="readout-mm" class="font-mono-tech text-[11px]" style="color: var(--text-muted);">1016 mm</span>
+        </div>
+        <div class="flex items-baseline justify-between mt-1">
+          <div id="readout-reach" class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">40.0<span class="text-base font-normal ml-0.5" style="color: var(--text-secondary);">&quot;</span></div>
+          <div id="readout-stroke-pill" class="font-mono-tech text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#0071e3]/12 text-[#0071e3]">0.0&quot; Retracted</div>
+        </div>
+        <!-- Subtle linear reach bar -->
+        <div class="w-full h-1.5 rounded-full mt-2.5 overflow-hidden" style="background: var(--track-bg);">
+          <div id="reach-bar" class="h-full rounded-full bg-gradient-to-r from-[#0071e3] to-[#38bdf8] transition-all duration-75" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="space-y-3.5">
+        <!-- Squeeze Claw -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="slider-claw" class="font-medium flex items-center gap-1.5" style="color: var(--text-primary);">
+              <span class="w-2 h-2 rounded-full bg-[#0ea5e9]"></span>
+              Squeeze Claw
+            </label>
+            <span id="val-claw" class="font-mono-tech text-[11px] font-semibold" style="color: var(--text-secondary);">0%</span>
+          </div>
+          <input id="slider-claw" type="range" min="0" max="100" value="0" step="1" class="studio-slider" />
+          <div class="flex justify-between text-[10px] font-mono-tech" style="color: var(--text-muted);">
+            <span>Open (92mm)</span>
+            <span>Closed</span>
+          </div>
+        </div>
+
+        <!-- Retract Arm -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="slider-retract" class="font-medium flex items-center gap-1.5" style="color: var(--text-primary);">
+              <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+              Retract Arm
+            </label>
+            <span id="val-retract" class="font-mono-tech text-[11px] font-semibold" style="color: var(--text-secondary);">0.0&quot;</span>
+          </div>
+          <input id="slider-retract" type="range" min="0" max="14" value="0" step="0.1" class="studio-slider" />
+          <div class="flex justify-between text-[10px] font-mono-tech" style="color: var(--text-muted);">
+            <span>0.0&quot; (40&quot;)</span>
+            <span>14.0&quot; (26&quot;)</span>
+          </div>
+        </div>
+
+        <!-- Claw Orientation (Manual Rotating Collar) -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <label for="slider-rotate" class="font-medium flex items-center gap-1.5" style="color: var(--text-primary);">
+              <span class="w-2 h-2 rounded-full bg-[#ff5a1f]"></span>
+              Claw Orientation <span class="text-[10px] font-normal" style="color: var(--text-muted);">(Manual Pre-Set)</span>
+            </label>
+            <span id="val-rotate" class="font-mono-tech text-[11px] font-semibold" style="color: var(--text-secondary);">0&deg; (Horiz)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-snap-horiz" class="py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#0071e3] text-white shadow-sm transition cursor-pointer">0&deg; Horizontal</button>
+            <button id="btn-snap-vert" class="py-1.5 px-2 rounded-xl text-[11px] font-medium subtle-card hover:opacity-85 transition cursor-pointer" style="color: var(--text-secondary);">90&deg; Vertical</button>
+          </div>
+          <input id="slider-rotate" type="range" min="0" max="180" value="0" step="1" class="studio-slider" />
+          <div class="flex justify-between text-[10px] font-mono-tech" style="color: var(--text-muted);">
+            <span>0&deg; Horiz</span>
+            <span>90&deg; Vert</span>
+            <span>180&deg;</span>
+          </div>
+        </div>
+
+        <!-- Animate Pickup Cycle -->
+        <div class="pt-1 flex gap-2">
+          <button id="btn-animate" class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-2xl bg-[#0071e3] hover:bg-[#0077ed] active:scale-[0.98] text-white text-xs font-medium shadow-md transition cursor-pointer">
+            <svg id="icon-play" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span id="label-animate">Animate Pickup Cycle</span>
+          </button>
+          <button id="btn-reset" title="Reset Mechanism" class="px-3 rounded-2xl subtle-card hover:opacity-80 text-xs font-medium transition cursor-pointer" style="color: var(--text-secondary);">
+            Reset
+          </button>
+        </div>
+        <div id="cycle-status" class="hidden text-[11px] font-medium text-center text-[#0071e3] bg-[#0071e3]/10 rounded-xl py-1.5 px-2.5">
+          Phase 1/4: Squeezing Tapered Claw
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--divider);"></div>
+
+      <!-- Inspection Toggles -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between py-0.5">
+          <div>
+            <div class="text-xs font-semibold flex items-center gap-1.5" style="color: var(--text-primary);">
+              X-Ray Internals
+              <span class="text-[9px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-[#ff5a1f]/12 text-[#ff5a1f]">Coaxial</span>
+            </div>
+            <div class="text-[10px]" style="color: var(--text-muted);">Drum, pulley, UHMW bushings &amp; anti-twist swivel</div>
+          </div>
+          <label class="ios-switch">
+            <input id="chk-xray" type="checkbox" class="orange-switch" />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between py-0.5">
+          <div>
+            <div class="text-xs font-medium" style="color: var(--text-primary);">Exploded Assembly</div>
+            <div class="text-[10px]" style="color: var(--text-muted);">Modular DIY clamshell breakdown</div>
+          </div>
+          <label class="ios-switch">
+            <input id="chk-explode" type="checkbox" />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between py-0.5">
+          <div>
+            <div class="text-xs font-medium" style="color: var(--text-primary);">Ghost Forearm</div>
+            <div class="text-[10px]" style="color: var(--text-muted);">Ergonomic fit &amp; trigger reach</div>
+          </div>
+          <label class="ios-switch">
+            <input id="chk-ghost" type="checkbox" checked />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between py-0.5">
+          <div class="text-xs font-medium" style="color: var(--text-primary);">Target Trash (Can)</div>
+          <label class="ios-switch">
+            <input id="chk-can" type="checkbox" checked />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom-Right Compact Key / Engineering Spec Pill -->
+  <div class="absolute bottom-4 right-4 z-20 glass-panel rounded-2xl px-4 py-3 hidden sm:flex flex-col gap-1.5 max-w-[260px]">
+    <div class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Hidden Internal Architecture</div>
+    <div class="flex items-center gap-2 text-[11px]" style="color: var(--text-secondary);">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] shrink-0"></span>
+      <span>Internal Retract Cable &amp; Rear Pulley</span>
+    </div>
+    <div class="flex items-center gap-2 text-[11px]" style="color: var(--text-secondary);">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] shrink-0"></span>
+      <span>Hollow-Core Claw Cable (Coaxial)</span>
+    </div>
+    <div class="flex items-center gap-2 text-[11px]" style="color: var(--text-secondary);">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#f8fafc] border border-slate-400 shrink-0"></span>
+      <span>White UHMW-PE / Delrin Bushings</span>
+    </div>
+    <div class="flex items-center gap-2 text-[11px]" style="color: var(--text-secondary);">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#ff5a1f] shrink-0"></span>
+      <span>Thumb Detent &amp; 90&deg; Collar Index</span>
+    </div>
+    <div class="flex items-center gap-2 text-[11px]" style="color: var(--text-secondary);">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#94a3b8] border border-slate-500 shrink-0"></span>
+      <span>Internal Ball-Bearing Anti-Twist Swivel</span>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Subtle Navigation Hint -->
+  <div class="absolute bottom-4 left-4 z-20 glass-panel rounded-2xl px-3.5 py-2 text-[11px] hidden md:flex items-center gap-3 pointer-events-none" style="color: var(--text-secondary);">
+    <span><strong style="color: var(--text-primary);">Drag</strong> Orbit</span>
+    <span>•</span>
+    <span><strong style="color: var(--text-primary);">Right-Drag</strong> Pan</span>
+    <span>•</span>
+    <span><strong style="color: var(--text-primary);">Scroll</strong> Zoom</span>
+  </div>
+
+  <!-- Glassmorphic Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 pointer-events-none glass-panel rounded-2xl px-4 py-2.5 text-xs font-medium shadow-xl" style="color: var(--text-primary);">
+    Exported parametric OpenSCAD file!
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * AERO-REACH UNIBODY — APPLE-GRADE LINEAR-RETRACTING GARBAGE PICKER 3D CAD
+     * Units: 1 Three.js unit = 1 millimeter (mm)
+     *
+     * Coordinate System:
+     *   -X : Rearward toward elbow (twist-off rinse-out rear cap at X = -260)
+     *   +X : Forward toward precision tapered claw
+     *   +Y : Upward (1" chamfered square outer rail centered at Y = 0)
+     *   +Z : Front-facing hero side (anodized international-orange thumb detent)
+     * ============================================================================
+     */
+
+    const INCH_TO_MM = 25.4;
+    const MAX_STROKE_IN = 14.0;
+    const EXTENDED_REACH_IN = 40.0;
+
+    // Longitudinal Rail Specs (mm)
+    const OUTER_START_X  = -260;
+    const OUTER_LEN      = 508; // 20 inches
+    const OUTER_END_X    = OUTER_START_X + OUTER_LEN; // +248
+
+    const INNER_LEN      = 610; // 24 inches
+    const INNER_TAIL_EXT = 130.6; // Slides straight back 355.6mm to -225.0mm inside outer rail
+
+    // Finish Presets (Apple Anodized Aluminum Palette)
+    const FINISH_PRESETS = {
+      silver:    { name: 'Silver',     outer: 0xdce2ea, inner: 0xe9eef4, metalness: 0.84, roughness: 0.28 },
+      spacegray: { name: 'Space Gray', outer: 0x6d747e, inner: 0x868e99, metalness: 0.82, roughness: 0.30 },
+      midnight:  { name: 'Midnight',   outer: 0x1e2838, inner: 0x334155, metalness: 0.78, roughness: 0.32 }
+    };
+
+    // Global CAD State
+    const state = {
+      clawSqueeze: 0,       // 0..1
+      retractInches: 0,     // 0..14
+      clawRotationDeg: 0,   // smoothed current angle 0..180
+      clawRotationTarget: 0,// target angle 0..180
+      explodeFactor: 0,     // smoothed 0..1
+      explodeTarget: 0,
+      xrayInternals: false,
+      showGhost: true,
+      showCan: true,
+      darkStudio: false,
+      finish: 'silver',
+      isAnimating: false,
+      animTime: 0
+    };
+
+    // Three.js Core References
+    let scene, camera, renderer, controls, clock;
+    let floorMesh, gridHelper, hemiLight, keyLight, fillLight, rimLight;
+    let rootAssembly;
+
+    // Materials Cache
+    const mats = {};
+
+    // Subassembly Groups & Dynamic Meshes
+    let outerRailGroup, cradleGroup, gripGroup, gripLeftHalf, gripRightHalf;
+    let clawTriggerPivot, retractTriggerPivot, orangeDetentBtn;
+    let rearCapGroup, rearPulleyWheel, frontBushingGroup;
+    let coaxialDrumGroup, retractSheave, clawSheave;
+    let innerAssemblyGroup, innerRailMesh, rearBushingGroup, clawGroup;
+    let detentAdapterGroup, swivelGroup, rotationCollarGroup, clawHeadGroup;
+    let upperJawPivot, lowerJawPivot, clawSliderBlock, linkTop, linkBot;
+    let retractCableMesh = null, clawCableMesh = null;
+    let ghostGroup, canGroup, bucketZoneMesh;
+    let calloutItems = [];
+
+    // Smooth Camera Transition State
+    const camTrans = {
+      active: false,
+      progress: 0,
+      startPos: new THREE.Vector3(),
+      endPos: new THREE.Vector3(),
+      startTarget: new THREE.Vector3(),
+      endTarget: new THREE.Vector3()
+    };
+
+    /**
+     * Helper: Create a rounded rectangle THREE.Shape centered at (0,0)
+     */
+    function makeRoundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const x = -w / 2;
+      const y = -h / 2;
+      const rr = Math.min(r, w / 2, h / 2);
+      s.moveTo(x + rr, y);
+      s.lineTo(x + w - rr, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + rr);
+      s.lineTo(x + w, y + h - rr);
+      s.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      s.lineTo(x + rr, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - rr);
+      s.lineTo(x, y + rr);
+      s.quadraticCurveTo(x, y, x + rr, y);
+      return s;
+    }
+
+    /**
+     * Helper: Create a hollow chamfered square tube geometry extruded along +X
+     */
+    function makeHollowSquareTube(outerSize, innerSize, length, outerR, innerR) {
+      const shape = makeRoundedRectShape(outerSize, outerSize, outerR);
+      const hole = new THREE.Path();
+      const hw = innerSize / 2;
+      const r = Math.min(innerR, hw);
+      hole.moveTo(-hw + r, -hw);
+      hole.lineTo(hw - r, -hw);
+      hole.quadraticCurveTo(hw, -hw, hw, -hw + r);
+      hole.lineTo(hw, hw - r);
+      hole.quadraticCurveTo(hw, hw, hw - r, hw);
+      hole.lineTo(-hw + r, hw);
+      hole.quadraticCurveTo(-hw, hw, -hw, hw - r);
+      hole.lineTo(-hw, -hw + r);
+      hole.quadraticCurveTo(-hw, -hw, -hw + r, -hw);
+      shape.holes.push(hole);
+
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: length,
+        bevelEnabled: false,
+        curveSegments: 8
+      });
+      geo.rotateY(Math.PI / 2);
+      return geo;
+    }
+
+    /**
+     * Helper: Flush Torx/Hex Stainless Fastener Head
+     */
+    function createFlushFastener(diameter = 5.2) {
+      const g = new THREE.Group();
+      const head = new THREE.Mesh(
+        new THREE.CylinderGeometry(diameter / 2, diameter / 2, 1.4, 18),
+        mats.brushedSteel
+      );
+      const socket = new THREE.Mesh(
+        new THREE.CylinderGeometry(diameter * 0.24, diameter * 0.24, 1.6, 6),
+        mats.unibodyCharcoal
+      );
+      g.add(head, socket);
+      return g;
+    }
+
+    /**
+     * Initialize Three.js Studio Scene, Camera, Lighting & Ground
+     */
+    function initScene() {
+      const container = document.getElementById('viewport');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf2f4f7);
+      scene.fog = new THREE.Fog(0xf2f4f7, 1600, 3600);
+
+      camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 5, 6000);
+      camera.position.set(560, 350, 880);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.065;
+      controls.target.set(240, -10, 0);
+      controls.minDistance = 120;
+      controls.maxDistance = 2400;
+      controls.update();
+
+      // Studio Three-Point + Hemisphere Lighting
+      hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbe2ec, 0.85);
+      scene.add(hemiLight);
+
+      keyLight = new THREE.DirectionalLight(0xffffff, 1.05);
+      keyLight.position.set(450, 750, 620);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 2048;
+      keyLight.shadow.mapSize.height = 2048;
+      keyLight.shadow.camera.near = 100;
+      keyLight.shadow.camera.far = 2200;
+      const d = 720;
+      keyLight.shadow.camera.left = -d;
+      keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d;
+      keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      fillLight = new THREE.DirectionalLight(0xe0ecff, 0.45);
+      fillLight.position.set(-500, 260, -450);
+      scene.add(fillLight);
+
+      rimLight = new THREE.DirectionalLight(0xfff5e8, 0.35);
+      rimLight.position.set(120, -280, -520);
+      scene.add(rimLight);
+
+      // Clean Studio Floor & Subtle Precision Grid
+      floorMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(5000, 5000),
+        new THREE.ShadowMaterial({ opacity: 0.12 })
+      );
+      floorMesh.rotation.x = -Math.PI / 2;
+      floorMesh.position.y = -175;
+      floorMesh.receiveShadow = true;
+      scene.add(floorMesh);
+
+      gridHelper = new THREE.GridHelper(2400, 48, 0xcbd5e1, 0xe2e8f0);
+      gridHelper.position.y = -176;
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.55;
+      scene.add(gridHelper);
+
+      rootAssembly = new THREE.Group();
+      scene.add(rootAssembly);
+      clock = new THREE.Clock();
+    }
+
+    /**
+     * Create Physically-Based Studio Materials
+     */
+    function buildMaterials() {
+      const preset = FINISH_PRESETS[state.finish];
+
+      mats.outerAlu = new THREE.MeshStandardMaterial({
+        color: preset.outer,
+        metalness: preset.metalness,
+        roughness: preset.roughness,
+        transparent: false,
+        opacity: 1.0,
+        side: THREE.DoubleSide
+      });
+
+      mats.innerAlu = new THREE.MeshStandardMaterial({
+        color: preset.inner,
+        metalness: preset.metalness + 0.04,
+        roughness: preset.roughness - 0.04
+      });
+
+      mats.unibodyCharcoal = new THREE.MeshStandardMaterial({
+        color: 0x26292e,
+        metalness: 0.12,
+        roughness: 0.54
+      });
+
+      mats.gripShell = new THREE.MeshStandardMaterial({
+        color: 0x26292e,
+        metalness: 0.08,
+        roughness: 0.60,
+        transparent: false,
+        opacity: 1.0,
+        side: THREE.DoubleSide
+      });
+
+      mats.adapterMat = new THREE.MeshStandardMaterial({
+        color: 0x26292e,
+        metalness: 0.12,
+        roughness: 0.56,
+        transparent: false,
+        opacity: 1.0,
+        side: THREE.DoubleSide
+      });
+
+      mats.collarMat = new THREE.MeshStandardMaterial({
+        color: preset.outer,
+        metalness: preset.metalness,
+        roughness: preset.roughness,
+        transparent: false,
+        opacity: 1.0,
+        side: THREE.DoubleSide
+      });
+
+      mats.silicone = new THREE.MeshStandardMaterial({
+        color: 0x3b4048,
+        metalness: 0.02,
+        roughness: 0.86
+      });
+
+      mats.strapWebbing = new THREE.MeshStandardMaterial({
+        color: 0x1e2228,
+        metalness: 0.04,
+        roughness: 0.90
+      });
+
+      mats.uhmwWhite = new THREE.MeshStandardMaterial({
+        color: 0xf8fafc,
+        metalness: 0.02,
+        roughness: 0.28
+      });
+
+      mats.brushedSteel = new THREE.MeshStandardMaterial({
+        color: 0xd4dbe3,
+        metalness: 0.92,
+        roughness: 0.22
+      });
+
+      mats.internationalOrange = new THREE.MeshStandardMaterial({
+        color: 0xff5a1f,
+        metalness: 0.32,
+        roughness: 0.34
+      });
+
+      mats.retractAmber = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.15,
+        roughness: 0.35,
+        emissive: 0x92400e,
+        emissiveIntensity: 0.18
+      });
+
+      mats.clawCyan = new THREE.MeshStandardMaterial({
+        color: 0x0ea5e9,
+        metalness: 0.15,
+        roughness: 0.35,
+        emissive: 0x0369a1,
+        emissiveIntensity: 0.18
+      });
+
+      mats.ghostSkin = new THREE.MeshPhysicalMaterial({
+        color: 0x60a5fa,
+        metalness: 0.0,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.18,
+        depthWrite: false
+      });
+
+      mats.canBody = new THREE.MeshStandardMaterial({
+        color: 0xdc2626,
+        metalness: 0.72,
+        roughness: 0.24
+      });
+    }
+
+    /**
+     * Build Stationary Outer Unibody Assembly:
+     * 1" Square Outer Rail, Sculpted Forearm Cradle + Fidlock Straps,
+     * Clamshell Grip + Coaxial Dual-Sheave Drum, Rear Rinse Cap & Front Wiper
+     */
+    function buildOuterAssembly() {
+      outerRailGroup = new THREE.Group();
+
+      // 1. 1" (25.4mm) Chamfered Hollow Square Aluminum Outer Rail (20" = 508mm)
+      const outerGeo = makeHollowSquareTube(25.4, 22.25, OUTER_LEN, 3.2, 1.8);
+      const outerMesh = new THREE.Mesh(outerGeo, mats.outerAlu);
+      outerMesh.position.x = OUTER_START_X;
+      outerMesh.castShadow = true;
+      outerMesh.receiveShadow = true;
+      outerRailGroup.add(outerMesh);
+
+      // 2. Sculpted Forearm Cradle + Silicone Liner + 2x Magnetic Fidlock Straps
+      cradleGroup = new THREE.Group();
+      const cradleLen = 172;
+      const cradleCenterX = -152;
+
+      // Mounting spine bridging 1" rail up to curved cradle
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(cradleLen - 14, 18, 28), mats.unibodyCharcoal);
+      spine.position.set(cradleCenterX, 18, 0);
+      spine.castShadow = true;
+      cradleGroup.add(spine);
+
+      // Curved U-trough forearm cradle (open top)
+      const troughGeo = new THREE.CylinderGeometry(45.5, 45.5, cradleLen, 36, 1, true, Math.PI * 0.22, Math.PI * 1.56);
+      troughGeo.rotateZ(Math.PI / 2);
+      troughGeo.rotateX(Math.PI);
+      const troughOuter = new THREE.Mesh(troughGeo, mats.unibodyCharcoal);
+      troughOuter.position.set(cradleCenterX, 68, 0);
+      troughOuter.castShadow = true;
+      cradleGroup.add(troughOuter);
+
+      // Soft matte silicone inner liner
+      const linerGeo = new THREE.CylinderGeometry(42.2, 42.2, cradleLen - 8, 32, 1, true, Math.PI * 0.25, Math.PI * 1.50);
+      linerGeo.rotateZ(Math.PI / 2);
+      linerGeo.rotateX(Math.PI);
+      const linerMesh = new THREE.Mesh(linerGeo, mats.silicone);
+      linerMesh.position.set(cradleCenterX, 68, 0);
+      cradleGroup.add(linerMesh);
+
+      // 2x 2" Forearm Straps with Magnetic Fidlock-style Quick-Release Buckles
+      [-196, -108].forEach((sx) => {
+        const strap = new THREE.Mesh(new THREE.TorusGeometry(46.5, 3.2, 10, 40), mats.strapWebbing);
+        strap.rotation.y = Math.PI / 2;
+        strap.scale.set(1.0, 1.0, 4.4);
+        strap.position.set(sx, 68, 0);
+        strap.castShadow = true;
+        cradleGroup.add(strap);
+
+        // Fidlock-style low-profile magnetic clasp on front (+Z) side
+        const buckle = new THREE.Mesh(new THREE.BoxGeometry(28, 18, 8), mats.unibodyCharcoal);
+        buckle.position.set(sx, 78, 46.5);
+        buckle.castShadow = true;
+        const claspAccent = new THREE.Mesh(new THREE.BoxGeometry(10, 4, 2.5), mats.internationalOrange);
+        claspAccent.position.set(sx, 78, 50.2);
+        cradleGroup.add(buckle, claspAccent);
+      });
+
+      outerRailGroup.add(cradleGroup);
+
+      // 3. Unibody Clamshell Grip + Dual Triggers + Coaxial Dual-Sheave Drum
+      gripGroup = new THREE.Group();
+      gripGroup.position.set(22, -13, 0);
+
+      const gripShape = new THREE.Shape();
+      gripShape.moveTo(-36, 13);
+      gripShape.lineTo(54, 13);
+      gripShape.lineTo(60, -18);
+      gripShape.lineTo(32, -32);
+      gripShape.lineTo(12, -34);
+      gripShape.lineTo(2, -104);
+      gripShape.quadraticCurveTo(-16, -112, -34, -104);
+      gripShape.lineTo(-38, -16);
+      gripShape.closePath();
+
+      const halfGeo = new THREE.ExtrudeGeometry(gripShape, {
+        depth: 14.5,
+        bevelEnabled: true,
+        bevelThickness: 2.0,
+        bevelSize: 1.8,
+        bevelSegments: 3
+      });
+
+      gripRightHalf = new THREE.Group();
+      const rightMesh = new THREE.Mesh(halfGeo, mats.gripShell);
+      rightMesh.castShadow = true;
+      gripRightHalf.add(rightMesh);
+      gripRightHalf.position.z = 0.2;
+
+      // Flush stainless screws on right clamshell
+      [[-18, -22], [-18, -88], [42, -12]].forEach(([fx, fy]) => {
+        const f = createFlushFastener(4.8);
+        f.rotation.x = Math.PI / 2;
+        f.position.set(fx, fy, 16.3);
+        gripRightHalf.add(f);
+      });
+
+      gripLeftHalf = new THREE.Group();
+      const leftMesh = new THREE.Mesh(halfGeo, mats.gripShell);
+      leftMesh.scale.z = -1;
+      leftMesh.castShadow = true;
+      gripLeftHalf.add(leftMesh);
+      gripLeftHalf.position.z = -0.2;
+
+      gripGroup.add(gripRightHalf, gripLeftHalf);
+
+      // International-Orange Thumb Detent Release Button (+Z side)
+      orangeDetentBtn = new THREE.Mesh(
+        new THREE.CylinderGeometry(6.8, 6.8, 4.5, 24),
+        mats.internationalOrange
+      );
+      orangeDetentBtn.rotation.x = Math.PI / 2;
+      orangeDetentBtn.position.set(-10, -16, 16.5);
+      orangeDetentBtn.castShadow = true;
+      gripGroup.add(orangeDetentBtn);
+
+      // Internal Coaxial Dual-Sheave Take-Up Drum (Visible in X-Ray & Exploded)
+      coaxialDrumGroup = new THREE.Group();
+      coaxialDrumGroup.position.set(14, -16, 0);
+
+      // Shared stainless central axle
+      const drumAxle = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 22, 16), mats.brushedSteel);
+      drumAxle.rotation.x = Math.PI / 2;
+      coaxialDrumGroup.add(drumAxle);
+
+      // Rear Sheave (Amber Retract Cable)
+      retractSheave = new THREE.Group();
+      retractSheave.position.z = -3.8;
+      const rCore = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 9.5, 5.2, 24), mats.retractAmber);
+      rCore.rotation.x = Math.PI / 2;
+      const rFlange = new THREE.Mesh(new THREE.CylinderGeometry(12.2, 12.2, 1.2, 24), mats.brushedSteel);
+      rFlange.rotation.x = Math.PI / 2;
+      rFlange.position.z = -3.0;
+      retractSheave.add(rCore, rFlange);
+
+      // Front Sheave (Cyan Claw Cable — moves coaxially with retract drum!)
+      clawSheave = new THREE.Group();
+      clawSheave.position.z = 3.8;
+      const cCore = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 9.5, 5.2, 24), mats.clawCyan);
+      cCore.rotation.x = Math.PI / 2;
+      const cFlange = new THREE.Mesh(new THREE.CylinderGeometry(12.2, 12.2, 1.2, 24), mats.brushedSteel);
+      cFlange.rotation.x = Math.PI / 2;
+      cFlange.position.z = 3.0;
+      clawSheave.add(cCore, cFlange);
+
+      coaxialDrumGroup.add(retractSheave, clawSheave);
+      gripGroup.add(coaxialDrumGroup);
+
+      // Upper Index-Finger Retract Trigger (Amber accent)
+      retractTriggerPivot = new THREE.Group();
+      retractTriggerPivot.position.set(22, -26, 0);
+      const rTrig = new THREE.Mesh(new THREE.BoxGeometry(10, 26, 12), mats.silicone);
+      rTrig.position.set(14, -12, 0);
+      rTrig.rotation.z = 0.25;
+      const rDot = new THREE.Mesh(new THREE.BoxGeometry(3, 12, 12.8), mats.retractAmber);
+      rDot.position.set(18.5, -12, 0);
+      rDot.rotation.z = 0.25;
+      retractTriggerPivot.add(rTrig, rDot);
+      gripGroup.add(retractTriggerPivot);
+
+      // Lower Multi-Finger Claw Trigger (Cyan accent)
+      clawTriggerPivot = new THREE.Group();
+      clawTriggerPivot.position.set(16, -54, 0);
+      const cTrig = new THREE.Mesh(new THREE.BoxGeometry(10, 40, 12), mats.silicone);
+      cTrig.position.set(12, -18, 0);
+      cTrig.rotation.z = 0.20;
+      const cDot = new THREE.Mesh(new THREE.BoxGeometry(3, 20, 12.8), mats.clawCyan);
+      cDot.position.set(16.5, -18, 0);
+      cDot.rotation.z = 0.20;
+      clawTriggerPivot.add(cTrig, cDot);
+      gripGroup.add(clawTriggerPivot);
+
+      outerRailGroup.add(gripGroup);
+
+      // 4. Twist-Off Rear Rinse-Out Cap + Internal Turnaround Pulley
+      rearCapGroup = new THREE.Group();
+      rearCapGroup.position.set(OUTER_START_X, 0, 0);
+
+      const capShape = makeRoundedRectShape(26.2, 26.2, 3.8);
+      const capGeo = new THREE.ExtrudeGeometry(capShape, {
+        depth: 20,
+        bevelEnabled: true,
+        bevelThickness: 1.5,
+        bevelSize: 1.2,
+        bevelSegments: 3
+      });
+      capGeo.rotateY(-Math.PI / 2);
+      const capMesh = new THREE.Mesh(capGeo, mats.unibodyCharcoal);
+      capMesh.castShadow = true;
+      rearCapGroup.add(capMesh);
+
+      // Subtle orange twist-lock indicator ring
+      const twistRing = new THREE.Mesh(new THREE.BoxGeometry(2.5, 26.6, 26.6), mats.internationalOrange);
+      twistRing.position.x = -2.5;
+      rearCapGroup.add(twistRing);
+
+      // Internal Rear Turnaround Pulley (rides inside hollow rear end of outer rail)
+      rearPulleyWheel = new THREE.Group();
+      rearPulleyWheel.position.set(18, 0, 0);
+      const pWheel = new THREE.Mesh(new THREE.CylinderGeometry(7.6, 7.6, 5.2, 24), mats.brushedSteel);
+      pWheel.rotation.x = Math.PI / 2;
+      const pGroove = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.2, 2.4, 24), mats.retractAmber);
+      pGroove.rotation.x = Math.PI / 2;
+      rearPulleyWheel.add(pWheel, pGroove);
+      rearCapGroup.add(rearPulleyWheel);
+
+      outerRailGroup.add(rearCapGroup);
+
+      // 5. Front UHMW-PE / Delrin Glide Bushing & Flush Dust Wiper Seal
+      frontBushingGroup = new THREE.Group();
+      frontBushingGroup.position.set(OUTER_END_X, 0, 0);
+
+      const frontSleeve = makeHollowSquareTube(21.9, 19.5, 30, 1.8, 1.4);
+      const frontSleeveMesh = new THREE.Mesh(frontSleeve, mats.uhmwWhite);
+      frontSleeveMesh.position.x = -30;
+      frontBushingGroup.add(frontSleeveMesh);
+
+      const wiperFlange = makeHollowSquareTube(26.2, 19.5, 5.5, 3.6, 1.4);
+      const wiperMesh = new THREE.Mesh(wiperFlange, mats.silicone);
+      wiperMesh.castShadow = true;
+      frontBushingGroup.add(wiperMesh);
+
+      outerRailGroup.add(frontBushingGroup);
+      rootAssembly.add(outerRailGroup);
+    }
+
+    /**
+     * Build Telescoping Inner Assembly:
+     * 3/4" Square Inner Rail, Rear UHMW-PE Glide Bushing,
+     * Manually Rotating Claw Head (Detent Adapter + Anti-Twist Swivel + Knurled Collar + Tapered Jaws)
+     */
+    function buildInnerAssembly() {
+      innerAssemblyGroup = new THREE.Group();
+      innerAssemblyGroup.position.set(INNER_TAIL_EXT, 0, 0);
+
+      // 1. 3/4" (19.05mm) Hollow Square Inner Aluminum Rail (24" = 610mm)
+      const innerGeo = makeHollowSquareTube(19.05, 15.9, INNER_LEN, 2.4, 1.4);
+      innerRailMesh = new THREE.Mesh(innerGeo, mats.innerAlu);
+      innerRailMesh.castShadow = true;
+      innerRailMesh.receiveShadow = true;
+      innerAssemblyGroup.add(innerRailMesh);
+
+      // 2. Rear UHMW-PE Anti-Jam Glide Bushing (slides smoothly inside 1" outer rail)
+      rearBushingGroup = new THREE.Group();
+      rearBushingGroup.position.set(0, 0, 0);
+      const rearBushGeo = makeHollowSquareTube(21.8, 19.2, 36, 1.8, 1.4);
+      const rearBushMesh = new THREE.Mesh(rearBushGeo, mats.uhmwWhite);
+      rearBushMesh.position.x = -4;
+      rearBushingGroup.add(rearBushMesh);
+
+      // Lower cable anchor lug for internal amber retraction cable
+      const anchorLug = new THREE.Mesh(new THREE.BoxGeometry(8, 6, 8), mats.retractAmber);
+      anchorLug.position.set(-8, -7.5, 0);
+      rearBushingGroup.add(anchorLug);
+      innerAssemblyGroup.add(rearBushingGroup);
+
+      // 3. PRECISION MANUALLY ROTATING CLAW HEAD (Detent Adapter + Anti-Twist Swivel + Knurled Collar)
+      clawGroup = new THREE.Group();
+      clawGroup.position.set(INNER_LEN, 0, 0);
+
+      // A. Square-to-Round Detent Adapter (Mounted rigidly to 3/4" inner square rail, NON-ROTATING)
+      detentAdapterGroup = new THREE.Group();
+      const sqBaseShape = makeRoundedRectShape(23.2, 23.2, 3.8);
+      const sqBaseGeo = new THREE.ExtrudeGeometry(sqBaseShape, {
+        depth: 22,
+        bevelEnabled: true,
+        bevelThickness: 1.6,
+        bevelSize: 1.3,
+        bevelSegments: 3
+      });
+      sqBaseGeo.rotateY(Math.PI / 2);
+      const sqBaseMesh = new THREE.Mesh(sqBaseGeo, mats.adapterMat);
+      sqBaseMesh.position.set(-14, 0, 0);
+      sqBaseMesh.castShadow = true;
+      detentAdapterGroup.add(sqBaseMesh);
+
+      // Round stepped bearing boss with 4x 90° spring-ball detent pockets
+      const roundBoss = new THREE.Mesh(
+        new THREE.CylinderGeometry(11.6, 12.2, 20, 32),
+        mats.adapterMat
+      );
+      roundBoss.rotation.z = -Math.PI / 2;
+      roundBoss.position.set(17, 0, 0);
+      roundBoss.castShadow = true;
+      detentAdapterGroup.add(roundBoss);
+
+      // Subtle top reference tick on fixed square adapter (aligns with orange dot at 0° Horizontal)
+      const fixedTick = new THREE.Mesh(new THREE.BoxGeometry(5.5, 1.4, 1.4), mats.brushedSteel);
+      fixedTick.position.set(5, 12.1, 0);
+      detentAdapterGroup.add(fixedTick);
+
+      // 4x stainless ball-detent dimples around the adapter boss
+      for (let i = 0; i < 4; i++) {
+        const ang = (i * Math.PI) / 2;
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(1.4, 12, 10), mats.brushedSteel);
+        ball.position.set(17, Math.cos(ang) * 11.7, Math.sin(ang) * 11.7);
+        detentAdapterGroup.add(ball);
+      }
+      clawGroup.add(detentAdapterGroup);
+
+      // B. Internal Stainless Steel Ball-Bearing Fishing Swivel (Anti-Twist Coaxial Joint)
+      swivelGroup = new THREE.Group();
+      swivelGroup.position.set(18, 0, 0);
+
+      const swBarrel = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 10, 20), mats.brushedSteel);
+      swBarrel.rotation.z = Math.PI / 2;
+      const swRace = new THREE.Mesh(new THREE.CylinderGeometry(3.7, 3.7, 2.4, 20), mats.unibodyCharcoal);
+      swRace.rotation.z = Math.PI / 2;
+      const swEyeRear = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.75, 10, 20), mats.brushedSteel);
+      swEyeRear.position.x = -7.2;
+      const swEyeFront = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.75, 10, 20), mats.brushedSteel);
+      swEyeFront.rotation.x = Math.PI / 2;
+      swEyeFront.position.x = 7.2;
+      const swLinkRod = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 12, 12), mats.clawCyan);
+      swLinkRod.rotation.z = Math.PI / 2;
+      swLinkRod.position.x = 14;
+      swivelGroup.add(swBarrel, swRace, swEyeRear, swEyeFront, swLinkRod);
+      clawGroup.add(swivelGroup);
+
+      // C. Precision Knurled Anodized Aluminum Rotation Collar (ROTATES 0°–180° around X-axis)
+      rotationCollarGroup = new THREE.Group();
+      rotationCollarGroup.position.set(18, 0, 0);
+
+      const collarShell = new THREE.Mesh(
+        new THREE.CylinderGeometry(14.2, 14.2, 24, 36, 1, true),
+        mats.collarMat
+      );
+      collarShell.rotation.z = Math.PI / 2;
+      collarShell.castShadow = true;
+      rotationCollarGroup.add(collarShell);
+
+      // Rear & front chamfered end rings on rotation collar
+      const collarRimR = new THREE.Mesh(new THREE.TorusGeometry(13.6, 1.1, 12, 36), mats.collarMat);
+      collarRimR.rotation.y = Math.PI / 2;
+      collarRimR.position.x = -11.5;
+      const collarRimF = collarRimR.clone();
+      collarRimF.position.x = 11.5;
+      rotationCollarGroup.add(collarRimR, collarRimF);
+
+      // 32 precision knurling ribs around the circumference for tactile grip
+      for (let k = 0; k < 32; k++) {
+        const ka = (k / 32) * Math.PI * 2;
+        const rib = new THREE.Mesh(new THREE.BoxGeometry(15, 0.9, 0.9), mats.collarMat);
+        rib.position.set(0, Math.cos(ka) * 14.3, Math.sin(ka) * 14.3);
+        rib.rotation.x = -ka;
+        rotationCollarGroup.add(rib);
+      }
+
+      // Laser-etched 0° / 90° / 180° alignment ticks on rear bevel of collar
+      [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].forEach((ta) => {
+        const tick = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.2, 1.0), mats.unibodyCharcoal);
+        tick.position.set(-9.6, Math.cos(ta) * 14.4, Math.sin(ta) * 14.4);
+        tick.rotation.x = -ta;
+        rotationCollarGroup.add(tick);
+      });
+
+      // International-Orange Index Dot on 0° side of collar
+      const collarIndexDot = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.1, 2.1, 1.6, 18),
+        mats.internationalOrange
+      );
+      collarIndexDot.position.set(-9.5, 14.2, 0);
+      rotationCollarGroup.add(collarIndexDot);
+
+      // D. Rotating Claw Head Housing, Articulated Jaws & Flush 10mm N52 Magnet
+      clawHeadGroup = new THREE.Group();
+      clawHeadGroup.position.set(14, 0, 0);
+
+      const clevisGeo = new THREE.BoxGeometry(28, 26, 18);
+      const clevisMesh = new THREE.Mesh(clevisGeo, mats.unibodyCharcoal);
+      clevisMesh.position.set(14, 0, 0);
+      clevisMesh.castShadow = true;
+      clawHeadGroup.add(clevisMesh);
+
+      clawSliderBlock = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 10), mats.clawCyan);
+      clawSliderBlock.position.set(4, 0, 0);
+      clawHeadGroup.add(clawSliderBlock);
+
+      function buildTaperedJaw(sign) {
+        const pivot = new THREE.Group();
+        pivot.position.set(20, sign * 9.5, 0);
+
+        const jShape = new THREE.Shape();
+        jShape.moveTo(-12, sign * -2.5);
+        jShape.lineTo(10, sign * -3.5);
+        jShape.quadraticCurveTo(38, sign * 24, 72, sign * 25);
+        jShape.quadraticCurveTo(88, sign * 24, 96, sign * 11);
+        jShape.lineTo(92, sign * 4);
+        jShape.quadraticCurveTo(78, sign * 14, 66, sign * 15);
+        jShape.quadraticCurveTo(38, sign * 13, 12, sign * -9.5);
+        jShape.lineTo(-12, sign * -8);
+        jShape.closePath();
+
+        const jGeo = new THREE.ExtrudeGeometry(jShape, {
+          depth: 10.5,
+          bevelEnabled: true,
+          bevelThickness: 1.4,
+          bevelSize: 1.2,
+          bevelSegments: 3
+        });
+        jGeo.translate(0, 0, -5.25);
+        const jMesh = new THREE.Mesh(jGeo, mats.unibodyCharcoal);
+        jMesh.castShadow = true;
+        pivot.add(jMesh);
+
+        // Matte ribbed silicone grip pad along inner tip
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(28, 5.2, 15.5), mats.silicone);
+        pad.position.set(82, sign * 7.8, 0);
+        pad.rotation.z = sign * -0.42;
+        pivot.add(pad);
+
+        // Flush circular brushed-steel 10mm N52 Neodymium Magnet embedded in UPPER jaw tip
+        if (sign === 1) {
+          const magnet = new THREE.Mesh(
+            new THREE.CylinderGeometry(5.2, 5.2, 2.2, 24),
+            mats.brushedSteel
+          );
+          magnet.position.set(88, 5.2, 0);
+          magnet.rotation.z = -0.42;
+          pivot.add(magnet);
+        }
+
+        // Flush brushed-steel pivot pin
+        const pin = createFlushFastener(5.0);
+        pin.rotation.x = Math.PI / 2;
+        pin.position.z = 9.4;
+        const pinBack = pin.clone();
+        pinBack.position.z = -9.4;
+        pivot.add(pin, pinBack);
+
+        return pivot;
+      }
+
+      upperJawPivot = buildTaperedJaw(1);
+      lowerJawPivot = buildTaperedJaw(-1);
+      clawHeadGroup.add(upperJawPivot, lowerJawPivot);
+
+      linkTop = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 20, 10), mats.brushedSteel);
+      linkBot = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 20, 10), mats.brushedSteel);
+      clawHeadGroup.add(linkTop, linkBot);
+
+      rotationCollarGroup.add(clawHeadGroup);
+      clawGroup.add(rotationCollarGroup);
+
+      innerAssemblyGroup.add(clawGroup);
+      rootAssembly.add(innerAssemblyGroup);
+    }
+
+    /**
+     * Build Translucent Ergonomic Ghost Forearm & Hand Reference
+     */
+    function buildGhostForearm() {
+      ghostGroup = new THREE.Group();
+
+      // Forearm resting naturally inside the U-cradle
+      const forearm = new THREE.Mesh(new THREE.CylinderGeometry(35, 42, 255, 24), mats.ghostSkin);
+      forearm.rotation.z = Math.PI / 2;
+      forearm.position.set(-150, 72, 0);
+      ghostGroup.add(forearm);
+
+      // Wrist & palm curving smoothly down to the upright pistol grip
+      const wrist = new THREE.Mesh(new THREE.SphereGeometry(34, 20, 16), mats.ghostSkin);
+      wrist.position.set(-22, 66, 0);
+      ghostGroup.add(wrist);
+
+      const palm = new THREE.Mesh(new THREE.BoxGeometry(58, 76, 42), mats.ghostSkin);
+      palm.position.set(8, -20, 0);
+      palm.rotation.z = -0.22;
+      ghostGroup.add(palm);
+
+      // Fingers curled lightly around triggers
+      const fingers = new THREE.Mesh(new THREE.CylinderGeometry(16, 14, 58, 16), mats.ghostSkin);
+      fingers.position.set(38, -48, 0);
+      fingers.rotation.z = 0.25;
+      ghostGroup.add(fingers);
+
+      rootAssembly.add(ghostGroup);
+    }
+
+    /**
+     * Build Target Aluminum Soda Can & Subtle Bucket Drop-Zone Indicator
+     */
+    function buildTargetCan() {
+      canGroup = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(32, 32, 118, 28), mats.canBody);
+      body.castShadow = true;
+      const topRim = new THREE.Mesh(new THREE.CylinderGeometry(28, 32, 8, 28), mats.brushedSteel);
+      topRim.position.y = 63;
+      const botRim = new THREE.Mesh(new THREE.CylinderGeometry(32, 28, 8, 28), mats.brushedSteel);
+      botRim.position.y = -63;
+      canGroup.add(body, topRim, botRim);
+      canGroup.position.set(855, 0, 0);
+      scene.add(canGroup);
+
+      // Subtle bucket target ring directly below the retracted drop position
+      bucketZoneMesh = new THREE.Mesh(
+        new THREE.RingGeometry(82, 92, 40),
+        new THREE.MeshBasicMaterial({
+          color: 0x0071e3,
+          transparent: true,
+          opacity: 0.25,
+          side: THREE.DoubleSide
+        })
+      );
+      bucketZoneMesh.rotation.x = -Math.PI / 2;
+      bucketZoneMesh.position.set(500, -173, 0);
+      bucketZoneMesh.visible = false;
+      scene.add(bucketZoneMesh);
+    }
+
+    /**
+     * Rebuild 100% Internal Coaxial Cables (Zero Exposed Wires!)
+     */
+    function updateInternalCoaxialCables() {
+      rootAssembly.updateMatrixWorld(true);
+
+      if (retractCableMesh) {
+        scene.remove(retractCableMesh);
+        retractCableMesh.geometry.dispose();
+        retractCableMesh = null;
+      }
+      if (clawCableMesh) {
+        scene.remove(clawCableMesh);
+        clawCableMesh.geometry.dispose();
+        clawCableMesh = null;
+      }
+
+      const toW = (obj, x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(obj.matrixWorld);
+
+      // 1. INTERNAL AMBER RETRACT CABLE: Coaxial drum -> Rear Pulley -> Rear UHMW Bushing Tail
+      const pDrumR   = toW(coaxialDrumGroup, -4, 8, -3.8);
+      const pSlotR   = toW(outerRailGroup, 14, -7.5, -3.8);
+      const pPulleyB = toW(rearPulleyWheel, 0, -6.5, -2.0);
+      const pPulleyT = toW(rearPulleyWheel, -6.5, 0, 0);
+      const pPulleyU = toW(rearPulleyWheel, 0, 6.5, 0);
+      const pAnchor  = toW(rearBushingGroup, -8, -7.5, 0);
+
+      const retractCurve = new THREE.CatmullRomCurve3([
+        pDrumR, pSlotR, pPulleyB, pPulleyT, pPulleyU, pAnchor
+      ]);
+      retractCableMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(retractCurve, 44, 1.5, 8, false),
+        mats.retractAmber
+      );
+      scene.add(retractCableMesh);
+
+      // 2. INTERNAL CYAN CLAW CABLE: Coaxial drum -> Hollow Core of 3/4" Inner Rail -> Anti-Twist Swivel
+      const pDrumC     = toW(coaxialDrumGroup, 6, 8, 3.8);
+      const pEnterCore = toW(outerRailGroup, 42, 0, 0);
+      const pInnerTail = toW(rearBushingGroup, 4, 0, 0);
+      const pSwivelIn  = toW(swivelGroup, -7.2, 0, 0);
+
+      const clawCurve = new THREE.CatmullRomCurve3([
+        pDrumC, pEnterCore, pInnerTail, pSwivelIn
+      ]);
+      clawCableMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(clawCurve, 36, 1.5, 8, false),
+        mats.clawCyan
+      );
+      scene.add(clawCableMesh);
+    }
+
+    /**
+     * Build Floating HTML Callout Labels for Exploded Assembly View
+     */
+    function initExplodedCallouts() {
+      const layer = document.getElementById('callout-layer');
+      layer.innerHTML = '';
+      const defs = [
+        { label: 'Forearm Cuff & Fidlock Straps',  getPos: () => new THREE.Vector3(-150, 118, 0).applyMatrix4(cradleGroup.matrixWorld) },
+        { label: 'Twist-Off Rear Pulley Cap',      getPos: () => new THREE.Vector3(-20, 26, 0).applyMatrix4(rearCapGroup.matrixWorld) },
+        { label: 'Clamshell Grip & Coaxial Drum',  getPos: () => new THREE.Vector3(10, -118, 0).applyMatrix4(gripGroup.matrixWorld) },
+        { label: 'Front UHMW-PE Wiper Bushing',    getPos: () => new THREE.Vector3(0, 28, 0).applyMatrix4(frontBushingGroup.matrixWorld) },
+        { label: 'Rear UHMW-PE Glide Bushing',     getPos: () => new THREE.Vector3(16, -28, 0).applyMatrix4(rearBushingGroup.matrixWorld) },
+        { label: 'Square-to-Round Detent Adapter', getPos: () => new THREE.Vector3(8, 28, 0).applyMatrix4(detentAdapterGroup.matrixWorld) },
+        { label: 'Anti-Twist Ball-Bearing Swivel', getPos: () => new THREE.Vector3(0, -26, 0).applyMatrix4(swivelGroup.matrixWorld) },
+        { label: 'Knurled 90° Rotation Collar',    getPos: () => new THREE.Vector3(0, 32, 0).applyMatrix4(rotationCollarGroup.matrixWorld) },
+        { label: 'Tapered Claw + 10mm N52 Magnet', getPos: () => new THREE.Vector3(90, 44, 0).applyMatrix4(clawHeadGroup.matrixWorld) }
+      ];
+
+      calloutItems = defs.map((d) => {
+        const el = document.createElement('div');
+        el.className = 'absolute px-2 py-0.5 rounded-lg text-[10px] font-medium glass-panel whitespace-nowrap transition-opacity duration-200';
+        el.style.color = 'var(--text-primary)';
+        el.style.opacity = '0';
+        el.style.transform = 'translate(-50%, -50%)';
+        el.textContent = d.label;
+        layer.appendChild(el);
+        return { el, getPos: d.getPos };
+      });
+    }
+
+    /**
+     * Project 3D Exploded Callouts to 2D Screen Space
+     */
+    function updateExplodedCallouts() {
+      const visible = state.explodeFactor > 0.35;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      calloutItems.forEach((item) => {
+        if (!visible) {
+          item.el.style.opacity = '0';
+          return;
+        }
+        const p = item.getPos().project(camera);
+        if (p.z > 1) {
+          item.el.style.opacity = '0';
+          return;
+        }
+        const x = (p.x * 0.5 + 0.5) * w;
+        const y = (-p.y * 0.5 + 0.5) * h;
+        item.el.style.left = `${x}px`;
+        item.el.style.top = `${y}px`;
+        item.el.style.opacity = `${Math.min(0.95, (state.explodeFactor - 0.35) / 0.45)}`;
+      });
+    }
+
+    /**
+     * Update Kinematics, Rotating Claw Head, Exploded Assembly, Coaxial Drum & Live HUD
+     */
+    function updateKinematics() {
+      const retractMM = state.retractInches * INCH_TO_MM;
+      const retractRatio = state.retractInches / MAX_STROKE_IN;
+
+      // 1. Trigger deflections
+      clawTriggerPivot.rotation.z = -state.clawSqueeze * 0.42;
+      retractTriggerPivot.rotation.z = -retractRatio * 0.48;
+
+      // 2. Coaxial Take-Up Drum & Internal Rear Pulley synchronized rotation
+      const drumAngle = retractMM / 9.5;
+      retractSheave.rotation.z = drumAngle;
+      clawSheave.rotation.z = drumAngle + state.clawSqueeze * 1.1;
+      rearPulleyWheel.rotation.z = -retractMM / 6.2;
+
+      // 3. Manual Claw Orientation (Spins Knurled Collar + Claw Head cleanly around X-axis)
+      const rotRad = THREE.MathUtils.degToRad(state.clawRotationDeg);
+      rotationCollarGroup.rotation.x = rotRad;
+      swivelGroup.rotation.x = rotRad;
+
+      // 4. Tapered Claw Jaws
+      const jawAng = THREE.MathUtils.lerp(0.35, -0.14, state.clawSqueeze);
+      upperJawPivot.rotation.z = jawAng;
+      lowerJawPivot.rotation.z = -jawAng;
+      clawSliderBlock.position.x = THREE.MathUtils.lerp(10, -2, state.clawSqueeze);
+
+      const sx = clawSliderBlock.position.x;
+      linkTop.position.set((sx + 14) / 2, 5.2, 0);
+      linkTop.rotation.z = -0.82 + state.clawSqueeze * 0.34;
+      linkBot.position.set((sx + 14) / 2, -5.2, 0);
+      linkBot.rotation.z = 0.82 - state.clawSqueeze * 0.34;
+
+      // 5. Linear Retraction + Modular Exploded Assembly Offsets
+      const e = state.explodeFactor;
+      outerRailGroup.position.set(0, 0, 0);
+      cradleGroup.position.set(-10 * e, 78 * e, 0);
+      gripGroup.position.set(22 + 8 * e, -13 - 62 * e, 0);
+      gripRightHalf.position.z = 0.2 + 34 * e;
+      gripLeftHalf.position.z = -0.2 - 34 * e;
+      orangeDetentBtn.position.z = 16.5 + 48 * e;
+
+      rearCapGroup.position.set(OUTER_START_X - 72 * e, 0, 0);
+      frontBushingGroup.position.set(OUTER_END_X + 58 * e, 0, 0);
+
+      innerAssemblyGroup.position.set(INNER_TAIL_EXT - retractMM + 115 * e, 0, 0);
+      rearBushingGroup.position.set(-42 * e, 0, 0);
+      clawGroup.position.set(INNER_LEN + 55 * e, 0, 0);
+
+      // Explode the Rotating Claw Head stack cleanly along +X
+      detentAdapterGroup.position.set(0, 0, 0);
+      swivelGroup.position.set(18 + 46 * e, 0, 0);
+      rotationCollarGroup.position.set(18 + 96 * e, 0, 0);
+      clawHeadGroup.position.set(14 + 62 * e, 0, 0);
+
+      ghostGroup.visible = state.showGhost && e < 0.12;
+
+      // 6. Update Live HUD Readouts
+      const reachIn = EXTENDED_REACH_IN - state.retractInches;
+      const reachMM = Math.round(reachIn * INCH_TO_MM);
+      document.getElementById('readout-reach').innerHTML =
+        `${reachIn.toFixed(1)}<span class="text-base font-normal ml-0.5" style="color: var(--text-secondary);">&quot;</span>`;
+      document.getElementById('readout-mm').textContent = `${reachMM} mm`;
+      document.getElementById('readout-stroke-pill').textContent = `${state.retractInches.toFixed(1)}" Retracted`;
+      const pct = ((reachIn - 26) / 14) * 100;
+      document.getElementById('reach-bar').style.width = `${Math.max(8, pct)}%`;
+
+      const deg = Math.round(state.clawRotationDeg);
+      const tag = deg <= 5 ? 'Horiz' : (Math.abs(deg - 90) <= 5 ? 'Vert' : `${deg}°`);
+      document.getElementById('val-rotate').textContent = tag === 'Horiz' ? '0° (Horiz)' : (tag === 'Vert' ? '90° (Vert)' : `${deg}°`);
+
+      // 7. Rebuild 100% internal cables
+      updateInternalCoaxialCables();
+    }
+
+    /**
+     * Smooth Pickup Cycle Animation (Rotate 90° Vertical -> Grab -> Retract -> Drop -> Extend)
+     */
+    function updatePickupCycle(dt) {
+      if (!state.isAnimating) return;
+
+      const dur = 9.4;
+      state.animTime = (state.animTime + dt) % dur;
+      const t = state.animTime;
+      const smooth = (x) => x * x * (3 - 2 * x);
+      const status = document.getElementById('cycle-status');
+
+      canGroup.visible = state.showCan;
+      bucketZoneMesh.visible = true;
+
+      if (t < 1.3) {
+        const p = smooth(t / 1.3);
+        state.clawRotationDeg = p * 90;
+        state.clawRotationTarget = state.clawRotationDeg;
+        state.clawSqueeze = 0;
+        state.retractInches = 0;
+        canGroup.position.set(855, 0, 0);
+        status.textContent = 'Phase 1/5: Rotating Claw to 90° Vertical';
+      } else if (t < 2.5) {
+        const p = smooth((t - 1.3) / 1.2);
+        state.clawRotationDeg = 90;
+        state.clawRotationTarget = 90;
+        state.clawSqueeze = p * 0.72;
+        state.retractInches = 0;
+        canGroup.position.set(855, 0, 0);
+        status.textContent = 'Phase 2/5: Squeezing Tapered Claw';
+      } else if (t < 4.9) {
+        const p = smooth((t - 2.5) / 2.4);
+        state.clawRotationDeg = 90;
+        state.clawRotationTarget = 90;
+        state.clawSqueeze = 0.72;
+        state.retractInches = p * MAX_STROKE_IN;
+        updateKinematics();
+        rootAssembly.updateMatrixWorld(true);
+        const cPos = new THREE.Vector3(106, 0, 0).applyMatrix4(clawHeadGroup.matrixWorld);
+        canGroup.position.copy(cPos);
+        status.textContent = `Phase 3/5: Linear Retract (${(40 - state.retractInches).toFixed(1)}")`;
+      } else if (t < 6.6) {
+        const p = smooth((t - 4.9) / 1.7);
+        state.clawRotationDeg = 90;
+        state.clawRotationTarget = 90;
+        state.clawSqueeze = 0.72 * (1 - Math.min(1, p * 2.2));
+        state.retractInches = MAX_STROKE_IN;
+        const dropT = Math.max(0, (t - 5.15) / 1.45);
+        canGroup.position.set(500, Math.max(-125, -420 * dropT * dropT), 0);
+        status.textContent = 'Phase 4/5: Releasing into Bucket';
+      } else {
+        const p = smooth((t - 6.6) / 2.8);
+        state.clawSqueeze = 0;
+        state.retractInches = MAX_STROKE_IN * (1 - p);
+        state.clawRotationDeg = 90 * (1 - p);
+        state.clawRotationTarget = state.clawRotationDeg;
+        if (p > 0.75) canGroup.position.set(855, 0, 0);
+        status.textContent = 'Phase 5/5: Thumb Detent Release & Reset';
+      }
+
+      document.getElementById('slider-claw').value = Math.round(state.clawSqueeze * 100);
+      document.getElementById('val-claw').textContent = `${Math.round(state.clawSqueeze * 100)}%`;
+      document.getElementById('slider-retract').value = state.retractInches.toFixed(1);
+      document.getElementById('val-retract').textContent = `${state.retractInches.toFixed(1)}"`;
+      document.getElementById('slider-rotate').value = Math.round(state.clawRotationDeg);
+      updateKinematics();
+    }
+
+    /**
+     * Apply Anodized Finish Swatch
+     */
+    function applyFinish(finishKey) {
+      const preset = FINISH_PRESETS[finishKey];
+      if (!preset) return;
+      state.finish = finishKey;
+      mats.outerAlu.color.setHex(preset.outer);
+      mats.outerAlu.metalness = preset.metalness;
+      mats.outerAlu.roughness = preset.roughness;
+      mats.innerAlu.color.setHex(preset.inner);
+      mats.innerAlu.metalness = preset.metalness + 0.04;
+      mats.innerAlu.roughness = preset.roughness - 0.04;
+      mats.collarMat.color.setHex(preset.outer);
+      mats.collarMat.metalness = preset.metalness;
+      mats.collarMat.roughness = preset.roughness;
+
+      document.getElementById('finish-name').textContent = preset.name;
+      document.querySelectorAll('.swatch-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.finish === finishKey);
+      });
+    }
+
+    /**
+     * Apply X-Ray Internals (Turns Outer Rail, Clamshell Grip, Detent Adapter & Rotation Collar into frosted glass)
+     */
+    function applyXRay(enabled) {
+      state.xrayInternals = enabled;
+      const xrayMats = [mats.outerAlu, mats.gripShell, mats.adapterMat, mats.collarMat];
+      xrayMats.forEach((m, idx) => {
+        if (enabled) {
+          m.transparent = true;
+          m.opacity = idx === 3 ? 0.28 : 0.22;
+          m.depthWrite = false;
+        } else {
+          m.transparent = false;
+          m.opacity = 1.0;
+          m.depthWrite = true;
+        }
+        m.needsUpdate = true;
+      });
+    }
+
+    /**
+     * Toggle Light / Dark Studio Theme
+     */
+    function applyStudioTheme(isDark) {
+      state.darkStudio = isDark;
+      document.body.classList.toggle('dark-studio', isDark);
+      const bgHex = isDark ? 0x0f131a : 0xf2f4f7;
+      scene.background.setHex(bgHex);
+      scene.fog.color.setHex(bgHex);
+      floorMesh.material.opacity = isDark ? 0.35 : 0.12;
+
+      scene.remove(gridHelper);
+      gridHelper = new THREE.GridHelper(
+        2400, 48,
+        isDark ? 0x334155 : 0xcbd5e1,
+        isDark ? 0x1e293b : 0xe2e8f0
+      );
+      gridHelper.position.y = -176;
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = isDark ? 0.45 : 0.55;
+      scene.add(gridHelper);
+
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('label-theme').textContent = isDark ? 'Light Studio' : 'Dark Studio';
+    }
+
+    /**
+     * Smooth Camera Presets (Iso, Side, Claw Detail, Internals Close-Up)
+     */
+    function setCameraPreset(view) {
+      rootAssembly.updateMatrixWorld(true);
+      let target = new THREE.Vector3(240, -10, 0);
+      let pos;
+      switch (view) {
+        case 'side':
+          pos = new THREE.Vector3(240, 10, 1160);
+          break;
+        case 'claw': {
+          const clawPos = new THREE.Vector3(24, 0, 0).applyMatrix4(clawGroup.matrixWorld);
+          target = clawPos.clone();
+          pos = clawPos.clone().add(new THREE.Vector3(165, 115, 235));
+          break;
+        }
+        case 'internals':
+          target = new THREE.Vector3(-40, -15, 0);
+          pos = new THREE.Vector3(120, 95, 340);
+          if (!state.xrayInternals) {
+            document.getElementById('chk-xray').checked = true;
+            applyXRay(true);
+          }
+          break;
+        case 'iso':
+        default:
+          pos = new THREE.Vector3(560, 350, 880);
+          break;
+      }
+
+      camTrans.startPos.copy(camera.position);
+      camTrans.endPos.copy(pos);
+      camTrans.startTarget.copy(controls.target);
+      camTrans.endTarget.copy(target);
+      camTrans.progress = 0;
+      camTrans.active = true;
+
+      document.querySelectorAll('.cam-btn').forEach((btn) => {
+        const active = btn.dataset.cam === view;
+        if (active) {
+          btn.className = 'cam-btn px-2.5 py-1.5 text-xs font-medium rounded-xl bg-[#0071e3] text-white shadow-sm transition cursor-pointer';
+          btn.style.color = '#ffffff';
+        } else {
+          btn.className = 'cam-btn px-2.5 py-1.5 text-xs font-medium rounded-xl hover:bg-black/5 transition cursor-pointer';
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+    }
+
+    /**
+     * Show Temporary Glassmorphic Toast Notification
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * Export Complete Finalized Parametric OpenSCAD (.scad) Script
+     */
+    function exportOpenSCAD() {
+      const scad = `// ============================================================================
+// AERO-REACH UNIBODY (FINALIZED) — ZERO-WIRE LINEAR-RETRACTING GARBAGE PICKER
+// Includes Manually Rotating 0°/90° Claw Head + Internal Anti-Twist Swivel
+//
+// Recommended 3D Print Settings:
+//   - Body/Claw/Adapter/Collar: Matte Charcoal PETG or CF-PETG (0.2mm, 4 walls, 40%)
+//   - Glide Bushings: Natural PETG/POM or line inside with 0.5mm UHMW-PE slick tape
+//
+// Off-the-Shelf Hardware:
+//   1. Outer Rail: 1" (25.4mm) Square Aluminum Tube, 0.062" wall, 20" long
+//   2. Inner Rail: 3/4" (19.05mm) Square Aluminum Tube, 0.062" wall, 24" long
+//   3. Internal Cords: 1.5mm braided Dyneema / stainless bike inner wire
+//   4. Anti-Twist Swivel: Size 4 or 6 Stainless Ball-Bearing Fishing Swivel (150lb)
+//   5. Detent Hardware: 2x M5 Stainless Spring Ball Plungers (for crisp 90° clicks)
+//   6. Fasteners: M4 countersunk stainless screws + M4 brass heat-set inserts
+//   7. Comfort & Tip: Ribbed silicone pad, 2x 2" Fidlock straps, 10mm x 2mm N52 magnet
+// ============================================================================
+
+$fn = 72;
+
+// Select part to render & export as STL:
+// "all_plate", "forearm_cradle", "clamshell_grip_left", "clamshell_grip_right",
+// "coaxial_dual_drum", "uhmw_front_bushing", "uhmw_rear_bushing", "rear_rinse_cap",
+// "square_to_round_adapter", "knurled_rotation_collar", "tapered_jaw", "drill_jig"
+part_to_render = "all_plate";
+
+// --- PARAMETRIC DIMENSIONS (mm) ---
+outer_sq      = 25.4;    // 1" square outer tube OD
+outer_id      = 22.25;   // 1" square outer tube ID (0.062" wall)
+inner_sq      = 19.05;   // 3/4" square inner tube OD
+slip_tol      = 0.30;    // Snug clamp fit
+glide_tol     = 0.40;    // Smooth linear UHMW glide clearance
+m4_clear      = 4.3;
+m4_insert     = 5.6;     // M4 brass heat-set insert bore
+
+cradle_len    = 172;
+cradle_r      = 41;      // Forearm inner radius
+magnet_d      = 10.2;    // Press-fit 10mm x 2mm N52 neodymium magnet
+magnet_h      = 2.2;
+
+module rounded_sq(size, r) {
+    offset(r = r) offset(delta = -r) square([size, size], center = true);
+}
+
+// 1. SCULPTED FOREARM CRADLE
+module forearm_cradle() {
+    difference() {
+        union() {
+            translate([0, 0, 58]) rotate([0, 90, 0])
+                cylinder(h = cradle_len, r = cradle_r + 5.5);
+            translate([8, -13, 0]) cube([cradle_len - 16, 26, 22]);
+        }
+        translate([-1, 0, 58]) rotate([0, 90, 0])
+            cylinder(h = cradle_len + 2, r = cradle_r);
+        translate([-2, -(cradle_r + 10), 68])
+            cube([cradle_len + 4, (cradle_r + 10) * 2, cradle_r + 20]);
+        translate([-2, -(outer_sq + slip_tol)/2, -(outer_sq + slip_tol)/2])
+            cube([cradle_len + 4, outer_sq + slip_tol, outer_sq + slip_tol]);
+        for (sx = [22, cradle_len - 72]) {
+            translate([sx, -(cradle_r + 10), 14])
+                cube([52, (cradle_r + 10) * 2, 4.5]); // 2" webbing slot
+        }
+        for (bx = [38, cradle_len - 38]) {
+            translate([bx, 0, 12]) cylinder(h = 10, d = m4_insert);
+        }
+    }
+}
+
+// 2. UNIBODY CLAMSHELL GRIP HALVES
+module clamshell_grip_half(is_right = true) {
+    mirror([0, is_right ? 0 : 1, 0])
+    difference() {
+        linear_extrude(height = 15) {
+            offset(r = 3) offset(delta = -3)
+            polygon(points = [
+                [-36, 13], [54, 13], [60, -18], [32, -32],
+                [10, -34], [2, -104], [-34, -104], [-38, -16]
+            ]);
+        }
+        translate([14, -16, -1]) cylinder(h = 11, r = 14);
+        translate([4, -12, -1]) cube([24, 26, 9]);
+        translate([22, -26, -1]) cylinder(h = 14, d = m4_clear);
+        translate([16, -54, -1]) cylinder(h = 14, d = m4_clear);
+        translate([-10, -16, -1]) cylinder(h = 18, d = 13.0);
+        for (p = [[-18, -22], [-18, -88], [42, -12]]) {
+            translate([p[0], p[1], -1]) cylinder(h = 18, d = m4_clear);
+        }
+    }
+}
+
+// 3. COAXIAL DUAL-SHEAVE TAKE-UP DRUM (Housed inside clamshell grip)
+module coaxial_dual_drum() {
+    difference() {
+        union() {
+            cylinder(h = 1.6, r = 12.2);
+            translate([0, 0, 7.6]) cylinder(h = 1.6, r = 12.5);
+            translate([0, 0, 15.2]) cylinder(h = 1.6, r = 12.2);
+            translate([0, 0, 1.6]) cylinder(h = 6.0, r = 9.5);
+            translate([0, 0, 9.2]) cylinder(h = 6.0, r = 9.5);
+        }
+        translate([0, 0, -1]) cylinder(h = 20, d = m4_clear);
+        translate([8, 0, 4.6]) rotate([90, 0, 0]) cylinder(h = 12, d = 2.4, center = true);
+        translate([-8, 0, 12.2]) rotate([90, 0, 0]) cylinder(h = 12, d = 2.4, center = true);
+    }
+}
+
+// 4. UHMW-PE / PETG FRONT & REAR GLIDE BUSHINGS
+module uhmw_front_bushing() {
+    difference() {
+        union() {
+            linear_extrude(height = 30) rounded_sq(outer_id - 0.25, 2.0);
+            translate([0, 0, 30]) linear_extrude(height = 5) rounded_sq(outer_sq + 0.4, 3.6);
+        }
+        translate([0, 0, -1]) linear_extrude(height = 38) rounded_sq(inner_sq + glide_tol, 2.4);
+    }
+}
+
+module uhmw_rear_bushing() {
+    difference() {
+        union() {
+            linear_extrude(height = 36) rounded_sq(outer_id - glide_tol, 2.0);
+            translate([0, -6, -6]) cube([8, 6, 8], center = true);
+        }
+        translate([0, 0, 6]) linear_extrude(height = 32) rounded_sq(inner_sq + slip_tol, 2.4);
+        translate([0, 0, -2]) cylinder(h = 12, d = 5.0);
+        translate([0, -6, -6]) rotate([0, 90, 0]) cylinder(h = 12, d = 2.8, center = true);
+    }
+}
+
+// 5. TWIST-OFF REAR RINSE-OUT PULLEY CAP
+module rear_rinse_cap() {
+    difference() {
+        union() {
+            linear_extrude(height = 20) rounded_sq(outer_sq + 0.2, 3.8);
+            translate([0, 0, 20]) linear_extrude(height = 18) rounded_sq(outer_id - 0.4, 2.0);
+        }
+        translate([-12, -4, 20]) cube([24, 8, 20]);
+        translate([0, -14, 30]) rotate([-90, 0, 0]) cylinder(h = 28, d = m4_clear);
+    }
+}
+
+// 6. SQUARE-TO-ROUND DETENT ADAPTER (Mounts on 3/4" inner rail, holds anti-twist swivel)
+module square_to_round_adapter() {
+    difference() {
+        union() {
+            linear_extrude(height = 22) rounded_sq(inner_sq + 4.2, 3.2);
+            translate([0, 0, 22]) cylinder(h = 20, d = 23.4);
+        }
+        translate([0, 0, -1]) linear_extrude(height = 21) rounded_sq(inner_sq + slip_tol, 2.2);
+        translate([0, 0, 18]) cylinder(h = 26, d = 9.5);
+        for (a = [0 : 90 : 270]) {
+            rotate([0, 0, a]) translate([11.8, 0, 32]) sphere(d = 3.2);
+        }
+        translate([-15, 0, 10]) rotate([0, 90, 0]) cylinder(h = 30, d = m4_clear);
+    }
+}
+
+// 7. KNURLED ROTATING CLAW COLLAR (0°/90° Detent Collar)
+module knurled_rotation_collar() {
+    difference() {
+        union() {
+            cylinder(h = 24, d = 28.4);
+            for (k = [0 : 31]) {
+                rotate([0, 0, k * (360 / 32)])
+                translate([14.2, 0, 12]) cube([1.0, 1.0, 16], center = true);
+            }
+        }
+        translate([0, 0, -1]) cylinder(h = 26, d = 23.9);
+        translate([-16, 0, 12]) rotate([0, 90, 0]) cylinder(h = 32, d = 4.6);
+        translate([14.2, 0, 4]) rotate([0, 90, 0]) cylinder(h = 3, d = 4.0, center = true);
+    }
+}
+
+// 8. PRECISION TAPERED JAW (With Flush 10mm N52 Neodymium Magnet Pocket)
+module tapered_jaw() {
+    difference() {
+        linear_extrude(height = 10.5, center = true) {
+            polygon(points = [
+                [-12, -2.5], [10, -3.5], [40, 20], [72, 25], [96, 11],
+                [92, 4], [66, 15], [38, 12], [12, -9.5], [-12, -8]
+            ]);
+        }
+        cylinder(h = 14, d = m4_clear, center = true);
+        translate([-8, -5.5, 0]) cylinder(h = 14, d = 3.2, center = true);
+        translate([86, 6.5, 0]) rotate([90, 0, -24])
+            cylinder(h = magnet_h + 1, d = magnet_d, center = true);
+    }
+}
+
+// 9. SQUARE-TUBE PRECISION DRILL GUIDE (1" Outer & 3/4" Inner alignment holes)
+module drill_jig() {
+    difference() {
+        linear_extrude(height = 44) rounded_sq(outer_sq + 10, 4.0);
+        translate([0, 0, 4]) linear_extrude(height = 42) rounded_sq(outer_sq + slip_tol, 3.0);
+        for (z = [16, 30]) {
+            translate([-20, 0, z]) rotate([0, 90, 0]) cylinder(h = 40, d = m4_clear);
+        }
+    }
+}
+
+// BUILD PLATE DISPATCHER
+if (part_to_render == "forearm_cradle")                forearm_cradle();
+else if (part_to_render == "clamshell_grip_left")      clamshell_grip_half(false);
+else if (part_to_render == "clamshell_grip_right")     clamshell_grip_half(true);
+else if (part_to_render == "coaxial_dual_drum")        coaxial_dual_drum();
+else if (part_to_render == "uhmw_front_bushing")       uhmw_front_bushing();
+else if (part_to_render == "uhmw_rear_bushing")        uhmw_rear_bushing();
+else if (part_to_render == "rear_rinse_cap")           rear_rinse_cap();
+else if (part_to_render == "square_to_round_adapter")  square_to_round_adapter();
+else if (part_to_render == "knurled_rotation_collar")  knurled_rotation_collar();
+else if (part_to_render == "tapered_jaw")              tapered_jaw();
+else if (part_to_render == "drill_jig")                drill_jig();
+else {
+    translate([-130, -55, 13]) forearm_cradle();
+    translate([80, -30, 0])    clamshell_grip_half(true);
+    translate([155, -30, 0])   clamshell_grip_half(false);
+    translate([215, -30, 0])   coaxial_dual_drum();
+    translate([-110, 65, 0])   uhmw_front_bushing();
+    translate([-60, 65, 0])    uhmw_rear_bushing();
+    translate([-10, 65, 0])    rear_rinse_cap();
+    translate([40, 65, 0])     square_to_round_adapter();
+    translate([85, 65, 0])     knurled_rotation_collar();
+    translate([140, 65, 5.25]) tapered_jaw();
+    translate([140, 105, 5.25]) mirror([0, 1, 0]) tapered_jaw();
+    translate([-165, 65, 0])   drill_jig();
+}
+`;
+
+      const blob = new Blob([scad], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'aeroreach_unibody_final.scad';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Downloaded aeroreach_unibody_final.scad');
+    }
+
+    /**
+     * Bind UI Controls & Interactive Events
+     */
+    function bindUI() {
+      const sliderClaw = document.getElementById('slider-claw');
+      const valClaw = document.getElementById('val-claw');
+      const sliderRetract = document.getElementById('slider-retract');
+      const valRetract = document.getElementById('val-retract');
+      const sliderRotate = document.getElementById('slider-rotate');
+      const btnSnapHoriz = document.getElementById('btn-snap-horiz');
+      const btnSnapVert = document.getElementById('btn-snap-vert');
+      const btnAnimate = document.getElementById('btn-animate');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const labelAnimate = document.getElementById('label-animate');
+      const cycleStatus = document.getElementById('cycle-status');
+
+      function updateSnapButtons(deg) {
+        const isH = deg <= 5;
+        const isV = Math.abs(deg - 90) <= 5;
+        btnSnapHoriz.className = isH
+          ? 'py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#0071e3] text-white shadow-sm transition cursor-pointer'
+          : 'py-1.5 px-2 rounded-xl text-[11px] font-medium subtle-card hover:opacity-85 transition cursor-pointer';
+        btnSnapHoriz.style.color = isH ? '#ffffff' : 'var(--text-secondary)';
+        btnSnapVert.className = isV
+          ? 'py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#0071e3] text-white shadow-sm transition cursor-pointer'
+          : 'py-1.5 px-2 rounded-xl text-[11px] font-medium subtle-card hover:opacity-85 transition cursor-pointer';
+        btnSnapVert.style.color = isV ? '#ffffff' : 'var(--text-secondary)';
+      }
+
+      function stopAnimation() {
+        if (!state.isAnimating) return;
+        state.isAnimating = false;
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        labelAnimate.textContent = 'Animate Pickup Cycle';
+        cycleStatus.classList.add('hidden');
+        bucketZoneMesh.visible = false;
+      }
+
+      sliderClaw.addEventListener('input', (e) => {
+        stopAnimation();
+        state.clawSqueeze = Number(e.target.value) / 100;
+        valClaw.textContent = `${e.target.value}%`;
+        updateKinematics();
+      });
+
+      sliderRetract.addEventListener('input', (e) => {
+        stopAnimation();
+        state.retractInches = Number(e.target.value);
+        valRetract.textContent = `${state.retractInches.toFixed(1)}"`;
+        updateKinematics();
+      });
+
+      sliderRotate.addEventListener('input', (e) => {
+        stopAnimation();
+        state.clawRotationDeg = Number(e.target.value);
+        state.clawRotationTarget = state.clawRotationDeg;
+        updateSnapButtons(state.clawRotationDeg);
+        updateKinematics();
+      });
+
+      btnSnapHoriz.addEventListener('click', () => {
+        stopAnimation();
+        state.clawRotationTarget = 0;
+        sliderRotate.value = 0;
+        updateSnapButtons(0);
+      });
+
+      btnSnapVert.addEventListener('click', () => {
+        stopAnimation();
+        state.clawRotationTarget = 90;
+        sliderRotate.value = 90;
+        updateSnapButtons(90);
+      });
+
+      btnAnimate.addEventListener('click', () => {
+        state.isAnimating = !state.isAnimating;
+        if (state.isAnimating) {
+          state.animTime = 0;
+          state.explodeTarget = 0;
+          document.getElementById('chk-explode').checked = false;
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          labelAnimate.textContent = 'Pause Cycle';
+          cycleStatus.classList.remove('hidden');
+        } else {
+          stopAnimation();
+        }
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        stopAnimation();
+        state.clawSqueeze = 0;
+        state.retractInches = 0;
+        state.clawRotationDeg = 0;
+        state.clawRotationTarget = 0;
+        sliderClaw.value = 0;
+        valClaw.textContent = '0%';
+        sliderRetract.value = 0;
+        valRetract.textContent = '0.0"';
+        sliderRotate.value = 0;
+        updateSnapButtons(0);
+        canGroup.position.set(855, 0, 0);
+        updateKinematics();
+      });
+
+      document.getElementById('chk-xray').addEventListener('change', (e) => {
+        applyXRay(e.target.checked);
+      });
+
+      document.getElementById('chk-explode').addEventListener('change', (e) => {
+        if (e.target.checked) stopAnimation();
+        state.explodeTarget = e.target.checked ? 1 : 0;
+      });
+
+      document.getElementById('chk-ghost').addEventListener('change', (e) => {
+        state.showGhost = e.target.checked;
+        ghostGroup.visible = state.showGhost && state.explodeFactor < 0.12;
+      });
+
+      document.getElementById('chk-can').addEventListener('change', (e) => {
+        state.showCan = e.target.checked;
+        canGroup.visible = state.showCan;
+      });
+
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyFinish(btn.dataset.finish));
+      });
+
+      document.getElementById('btn-studio-theme').addEventListener('click', () => {
+        applyStudioTheme(!state.darkStudio);
+      });
+
+      document.querySelectorAll('.cam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+      });
+
+      document.getElementById('btn-export-scad').addEventListener('click', exportOpenSCAD);
+
+      // Collapsible Left Panel
+      const panelBody = document.getElementById('panel-body');
+      const chevron = document.getElementById('panel-chevron');
+      document.getElementById('toggle-panel-btn').addEventListener('click', () => {
+        const collapsed = panelBody.classList.toggle('hidden');
+        chevron.style.transform = collapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+
+    /**
+     * Main Render & Simulation Loop
+     */
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      updatePickupCycle(dt);
+
+      if (Math.abs(state.explodeFactor - state.explodeTarget) > 0.001) {
+        state.explodeFactor = THREE.MathUtils.lerp(state.explodeFactor, state.explodeTarget, Math.min(1, dt * 7));
+        if (Math.abs(state.explodeFactor - state.explodeTarget) <= 0.002) {
+          state.explodeFactor = state.explodeTarget;
+        }
+        updateKinematics();
+      }
+
+      if (!state.isAnimating && Math.abs(state.clawRotationDeg - state.clawRotationTarget) > 0.1) {
+        state.clawRotationDeg = THREE.MathUtils.lerp(state.clawRotationDeg, state.clawRotationTarget, Math.min(1, dt * 11));
+        if (Math.abs(state.clawRotationDeg - state.clawRotationTarget) <= 0.2) {
+          state.clawRotationDeg = state.clawRotationTarget;
+        }
+        updateKinematics();
+      }
+
+      if (camTrans.active) {
+        camTrans.progress = Math.min(1, camTrans.progress + dt * 2.4);
+        const ease = 1 - Math.pow(1 - camTrans.progress, 3);
+        camera.position.lerpVectors(camTrans.startPos, camTrans.endPos, ease);
+        controls.target.lerpVectors(camTrans.startTarget, camTrans.endTarget, ease);
+        if (camTrans.progress >= 1) camTrans.active = false;
+      }
+
+      controls.update();
+      updateExplodedCallouts();
+      renderer.render(scene, camera);
+    }
+
+    /**
+     * Smooth Pickup Cycle Animation (Respects Manually Pre-Set Claw Orientation)
+     * Phases: Grab -> Retract -> Drop -> Extend
+     */
+    function updatePickupCycle(dt) {
+      if (!state.isAnimating) return;
+
+      const dur = 7.6;
+      state.animTime = (state.animTime + dt) % dur;
+      const t = state.animTime;
+      const smooth = (x) => x * x * (3 - 2 * x);
+      const status = document.getElementById('cycle-status');
+
+      canGroup.visible = state.showCan;
+      bucketZoneMesh.visible = true;
+
+      if (t < 1.3) {
+        const p = smooth(t / 1.3);
+        state.clawSqueeze = p * 0.72;
+        state.retractInches = 0;
+        canGroup.position.set(855, 0, 0);
+        status.textContent = 'Phase 1/4: Squeezing Tapered Claw';
+      } else if (t < 3.6) {
+        const p = smooth((t - 1.3) / 2.3);
+        state.clawSqueeze = 0.72;
+        state.retractInches = p * MAX_STROKE_IN;
+        updateKinematics();
+        rootAssembly.updateMatrixWorld(true);
+        const cPos = new THREE.Vector3(106, 0, 0).applyMatrix4(clawHeadGroup.matrixWorld);
+        canGroup.position.copy(cPos);
+        status.textContent = `Phase 2/4: Linear Retract (${(40 - state.retractInches).toFixed(1)}")`;
+      } else if (t < 5.2) {
+        const p = smooth((t - 3.6) / 1.6);
+        state.clawSqueeze = 0.72 * (1 - Math.min(1, p * 2.2));
+        state.retractInches = MAX_STROKE_IN;
+        const dropT = Math.max(0, (t - 3.85) / 1.35);
+        canGroup.position.set(500, Math.max(-125, -420 * dropT * dropT), 0);
+        status.textContent = 'Phase 3/4: Releasing into Bucket';
+      } else {
+        const p = smooth((t - 5.2) / 2.4);
+        state.clawSqueeze = 0;
+        state.retractInches = MAX_STROKE_IN * (1 - p);
+        if (p > 0.75) canGroup.position.set(855, 0, 0);
+        status.textContent = 'Phase 4/4: Thumb Detent Release & Extend';
+      }
+
+      document.getElementById('slider-claw').value = Math.round(state.clawSqueeze * 100);
+      document.getElementById('val-claw').textContent = `${Math.round(state.clawSqueeze * 100)}%`;
+      document.getElementById('slider-retract').value = state.retractInches.toFixed(1);
+      document.getElementById('val-retract').textContent = `${state.retractInches.toFixed(1)}"`;
+      updateKinematics();
+    }
+
+    // Start the full interactive studio. The supplied HTML stopped before
+    // initialization and the closing tags, so repair those here.
+    function startAeroReachStudio() {
+      initScene();
+      buildMaterials();
+      buildOuterAssembly();
+      buildInnerAssembly();
+      buildGhostForearm();
+      buildTargetCan();
+      updateInternalCoaxialCables();
+      initExplodedCallouts();
+      bindUI();
+      updateKinematics();
+      animate();
+    }
+    startAeroReachStudio();
+  </script>
+</body>
+</html>
