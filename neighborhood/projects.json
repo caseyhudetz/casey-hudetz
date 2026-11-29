@@ -63,27 +63,6 @@
       ]
     },
     {
-      "slug": "visualizing-outcomes",
-      "title": "Visualizing Outcomes",
-      "category": "AI + place",
-      "stage": "Prototype",
-      "question": "Can a picture of a better corner move a civic conversation forward?",
-      "summary": "Using Soon and a convex-mirror proposal to make possible neighborhood improvements tangible.",
-      "genesis": "It is hard to get agreement on an abstract street improvement. A real photograph of the place gives everyone a shared starting point, whether the idea is a small alley safety mirror or a larger streetscape change.",
-      "experiment": "Soon takes a photo of a neglected place, selects a plausible intervention from a defined Chicago-oriented catalog, visualizes the potential change and identifies whom to ask. The convex-mirror idea is a practical example of the kind of small proposal to test.",
-      "outcome": "The Soon prototype and its photo-analysis/rendering workflow are documented in code. I have not documented approval or installation of the suggested physical changes here.",
-      "next": "Pair each before-and-after concept with the original photo, estimated cost, responsible agency, response received and eventual result.",
-      "image": null,
-      "imageAlt": null,
-      "imageFit": "cover",
-      "artifacts": [
-        {
-          "label": "Explore Soon's source",
-          "href": "https://github.com/caseyhudetz/soon"
-        }
-      ]
-    },
-    {
       "slug": "cross-broadway",
       "title": "Cross Broadway",
       "category": "Game + street safety",
@@ -131,26 +110,82 @@
     },
     {
       "slug": "civic-data-visualizations",
-      "title": "Neighborhood Data Visualizations",
-      "category": "Public data + storytelling",
-      "stage": "Data prototypes",
-      "question": "What patterns become visible when public records are shown block by block?",
-      "summary": "Experiments with making service requests, graffiti and rodent complaints understandable at street scale.",
-      "genesis": "City dashboards can show a large total without answering what is happening on one block. Mapping public records at a neighborhood scale can reveal questions worth asking.",
-      "experiment": "Built small visual explorations of 311 and related public records, including graffiti reports in the 44th Ward and rodent complaints in Lakeview.",
-      "outcome": "The visualization projects and their source code are public. These displays should not be mistaken for proof of causation or evidence of a policy change.",
-      "next": "Add source dates, methodology notes and specific questions to take back to city staff or neighbors.",
+      "title": "Seeing the Neighborhood",
+      "category": "Maps + public data",
+      "stage": "Six exploratory visualizations",
+      "question": "What can I see in the data that I couldn't see on the street?",
+      "summary": "Public records turned into neighborhood-scale maps. Useful knowledge, but not yet change.",
+      "genesis": "I wanted to see patterns hidden in the way a city records everyday problems: an unsafe bike corridor, a cluster of rodent complaints, a sidewalk full of scooters or the agencies responsible for one address. Citywide tables rarely make those patterns feel local.",
+      "experiment": "I used AI and public datasets, especially Chicago 311 and crash records, to build a series of visualizations. They made it easy to explore trends by block, place and time. Each one answered a different question about East Lakeview.",
+      "outcome": "These maps helped me understand my neighborhood and showed what one person could build with AI and public data. But they didn't, by themselves, fix a crossing, remove a scooter or solve a rodent problem. Knowledge without action is only the beginning.",
+      "next": "Use a finding to choose a specific location, check it in person, contact the right person and record what happened. That's the bridge to the Weekly Mission experiment.",
       "image": null,
       "imageAlt": null,
       "imageFit": "cover",
       "artifacts": [
         {
-          "label": "Graffiti data project",
-          "href": "https://github.com/caseyhudetz/graffiti-watch"
+          "label": "View the original Jurisdiction project",
+          "href": "https://github.com/caseyhudetz/jurisdiction"
         },
         {
-          "label": "Rodent complaints project",
-          "href": "https://github.com/caseyhudetz/rats"
+          "label": "Browse the source projects",
+          "href": "https://github.com/caseyhudetz?tab=repositories"
+        }
+      ],
+      "visualizations": [
+        {
+          "title": "Jurisdiction",
+          "focus": "Who actually owns this problem?",
+          "description": "Explore the layers of civic responsibility crossing a single East Lakeview address.",
+          "src": "https://jurisdiction.hudetz.workers.dev/",
+          "open": "https://jurisdiction.hudetz.workers.dev/",
+          "source": "https://github.com/caseyhudetz/jurisdiction",
+          "origin": "live"
+        },
+        {
+          "title": "Bike Crashes",
+          "focus": "When and where are cyclists getting hurt?",
+          "description": "Reported crashes mapped over time, including how danger shifts by day and hour.",
+          "src": "/neighborhood/visualizations/apps/bike/",
+          "open": "/neighborhood/visualizations/apps/bike/",
+          "source": "https://github.com/caseyhudetz/bike",
+          "origin": "snapshot"
+        },
+        {
+          "title": "Scoot",
+          "focus": "Where do sidewalk obstructions cluster?",
+          "description": "Poorly parked scooter complaints animated month by month from Chicago 311.",
+          "src": "/neighborhood/visualizations/apps/scoot/",
+          "open": "/neighborhood/visualizations/apps/scoot/",
+          "source": "https://github.com/caseyhudetz/scoot",
+          "origin": "snapshot"
+        },
+        {
+          "title": "The Rats of Lakeview",
+          "focus": "Which blocks report repeated rodent problems?",
+          "description": "311 rodent complaints examined at the block level, rather than as a citywide total.",
+          "src": "/neighborhood/visualizations/apps/rats/",
+          "open": "/neighborhood/visualizations/apps/rats/",
+          "source": "https://github.com/caseyhudetz/rats",
+          "origin": "snapshot"
+        },
+        {
+          "title": "Graffiti in the 44th Ward",
+          "focus": "What gets reported and what gets cleared?",
+          "description": "An exploration of graffiti requests and service responses drawn from Chicago 311.",
+          "src": "/neighborhood/visualizations/apps/graffiti/",
+          "open": "/neighborhood/visualizations/apps/graffiti/",
+          "source": "https://github.com/caseyhudetz/graffiti-watch",
+          "origin": "snapshot"
+        },
+        {
+          "title": "Lakeview Brain",
+          "focus": "What needs attention nearby?",
+          "description": "A neighborhood map and digest of visible service requests and local signals.",
+          "src": "/neighborhood/visualizations/apps/lakeview-brain/",
+          "open": "/neighborhood/visualizations/apps/lakeview-brain/",
+          "source": "https://github.com/caseyhudetz/lakeview-brain",
+          "origin": "snapshot"
         }
       ]
     },
@@ -182,18 +217,28 @@
     {
       "slug": "weekly-mission",
       "title": "The Weekly Mission",
-      "category": "Agents + civic follow-through",
-      "stage": "Ongoing experiment",
-      "question": "Can a recurring AI assistant turn local curiosity into civic follow-through?",
-      "summary": "A weekly research-and-action loop for East Lakeview rather than another passive briefing.",
-      "genesis": "Noticing a broken fountain or unsafe crossing is easy. Finding the right contact, writing a specific request and following up after the initial burst of energy is harder.",
-      "experiment": "Testing a scheduled AI-assisted mission that researches neighborhood issues, proposes a concrete field observation or outreach task and records what needs following up.",
-      "outcome": "The routine is ongoing. This page does not claim that its recommendations have already produced verified city improvements.",
-      "next": "Publish a representative mission, the action taken, any public reply and a dated follow-up.",
-      "image": null,
-      "imageAlt": null,
-      "imageFit": "cover",
-      "artifacts": []
+      "category": "Agents + real-world action",
+      "stage": "Ongoing field experiment",
+      "question": "What if I became an AI agent's hands and eyes in my neighborhood?",
+      "summary": "A human-in-the-loop civic experiment that asks AI to find what deserves attention, then sends me outside to do something about it.",
+      "genesis": "RentAHuman showed an interesting inversion: agents can ask people to complete work they cannot do themselves in the physical world. I wanted to try that relationship as a civic experiment. Instead of paying someone to do a task, I'd volunteer to be the person an agent could send into East Lakeview.",
+      "experiment": "I asked an AI agent to find small, overlooked neighborhood problems using public information, then give me specific weekly missions: visit a location, photograph what the data can't show, contact the right person and follow up. The agent researches and proposes; I supply the eyes, legs and judgment.",
+      "outcome": "One mission, sent October 2, 2026, flagged two reported cyclist-injury crashes at 2898 N. Broadway on June 18 and August 30. It asked me to observe the block and send the ward a grounded safety request. I shared the issue with ward staff, who offered to request a CDOT traffic study. This does not yet establish that an improvement was installed or that the study was completed.",
+      "next": "Keep a dated trail from mission → site visit → contact → response → outcome. The test is not whether the agent can spot a problem. It's whether the combination of agent and person helps resolve one.",
+      "image": "/images/neighborhood/weekly-mission-broadway-2026.png",
+      "imageAlt": "Screenshot of an AI-generated mission proposing a field check and outreach about repeat cyclist-injury crashes on Broadway",
+      "imageFit": "contain",
+      "artifacts": [
+        {
+          "label": "The RentAHuman inspiration",
+          "href": "https://rentahuman.ai/"
+        },
+        {
+          "label": "Explore Chicago traffic crash data",
+          "href": "https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if"
+        }
+      ],
+      "evidenceImages": []
     },
     {
       "slug": "gone",
