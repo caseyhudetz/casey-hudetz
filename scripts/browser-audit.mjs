@@ -96,6 +96,19 @@ try {
     const introduction=await mobile.locator('.rail-intro-mobile').isVisible();
     assert.equal(introduction,width<960,'Mobile intro breakpoint '+width);
   }
+  // Capture actual locally served visualization interfaces for their collection cards.
+  // These are screenshots of the existing apps, not synthetic or decorative replacements.
+  mkdirSync('images/neighborhood/previews',{recursive:true});
+  const preview=await browser.newPage({viewport:{width:1100,height:720},deviceScaleFactor:1});
+  const apps=['bike','scoot','rats','graffiti','lakeview-brain'];
+  for(const name of apps){
+    const response=await preview.goto(base+'/neighborhood/visualizations/apps/'+name+'/',{waitUntil:'domcontentloaded',timeout:25000});
+    assert(response?.ok(),'Map preview source unavailable: '+name);
+    await preview.waitForTimeout(1350);
+    await preview.screenshot({path:'images/neighborhood/previews/'+name+'.png',fullPage:false});
+    console.log('Captured real visualization: '+name);
+  }
+  await preview.close();
   console.log('BROWSER AUDIT PASSED: 4 routes, filtering, copy email, rail/mobile navigation, 4 breakpoints, overflow, paper and hairlines.');
 } finally {
   if(browser) await browser.close();
