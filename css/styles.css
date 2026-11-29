@@ -2845,3 +2845,18 @@ html {
         font-size: 2.625rem;
     }
 }
+
+/* Homepage: quieter introduction and more breathing room. */
+#hero .hero-intro { margin-bottom: 0; }
+#about .about-text { max-width: 40ch; }
+#work .leadership-grid, #making .creative-video-grid {
+    gap: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+#neighborhood-feature .nfx-intro { margin-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+#work .section-header, #making .section-header, #ideas .section-header {
+    margin-bottom: clamp(2.75rem, 4.5vw, 4rem);
+}
+#making .chapter-subheader h3:last-child { margin-bottom: 0; }
+@media (min-width: 769px) {
+    #about .about-content { gap: clamp(3rem, 5vw, 5rem); }
+}
