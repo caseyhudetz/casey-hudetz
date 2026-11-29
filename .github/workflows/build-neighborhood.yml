@@ -43,17 +43,18 @@ jobs:
         run: |
           node scripts/build-neighborhood.mjs
           node scripts/build-site.mjs
-      - name: Verify generated HTML and preserved content
+      - name: Verify generated HTML
         run: |
           node scripts/build-neighborhood.mjs --check
           node scripts/build-site.mjs --check
-          node scripts/site-audit.mjs
       - name: Install Playwright browser for visual smoke test
         run: |
           npm install --no-save playwright@1.57.0
           npx playwright install --with-deps chromium
       - name: Verify desktop/mobile layout and interactions
         run: node scripts/browser-audit.mjs
+      - name: Complete asset, link and behavior audit
+        run: node scripts/site-audit.mjs
       - name: Save review screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -65,7 +66,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html ideas/index.html stories/index.html neighborhood/index.html neighborhood/*/index.html
+          git add index.html ideas/index.html stories/index.html neighborhood/index.html neighborhood/*/index.html images/neighborhood/previews/*.png
           if ! git diff --cached --quiet; then
             git commit -m "Generate Editorial Split-Desk pages"
             git push
