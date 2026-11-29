@@ -1,551 +1,112 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#F7F7F5">
-    <meta name="description" content="Work by Casey Hudetz across product design, AI, film, talks, and community projects in Chicago.">
-    <meta name="keywords" content="Casey Hudetz, AI Strategy, UX Design, Product Design, Speaker, Filmmaker, Docusign">
-    <meta name="author" content="Casey Hudetz">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#F7F5F0">
+<meta name="description" content="Selected design work, civic tools, writing, films and public art by Casey Hudetz in Chicago.">
+<meta property="og:type" content="website"><meta property="og:title" content="Casey Hudetz | Selected Work">
+<meta property="og:description" content="Selected design work, civic tools, writing, films and public art by Casey Hudetz in Chicago.">
+<meta property="og:url" content="https://caseyhudetz.com/">
+<link rel="canonical" href="https://caseyhudetz.com/">
+<title>Casey Hudetz | Selected Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261129a">
+</head><body class="page page-home is-home">
+<a class="skip" href="#main">Skip to content</a>
+<aside class="rail" aria-label="Primary navigation">
+  <a class="rail-name" href="/">Casey Hudetz</a>
+  <p class="rail-role">Director of Product Design at Docusign.<br>Chicago, Illinois.</p>
+  <nav class="rail-nav" aria-label="Sections"><a href="/" aria-current="page">Selected Work</a>
+<a href="/neighborhood/">Neighborhood Lab</a>
+<a href="/ideas/">Talks, Writing & Stage</a>
+<a href="/stories/">Films, Stories & Art</a></nav>
+  <div class="rail-bottom">
+    <button type="button" data-copy-email="caseymhudetz@gmail.com">Copy email address</button>
+    <a href="https://www.linkedin.com/in/hudetz/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="/resume.html">Resume</a>
+    <p class="rail-note">Making, teaching and figuring things out.</p>
+  </div>
+</aside>
+<header class="mobile-header">
+  <div class="mobile-top"><a class="mobile-name" href="/">Casey Hudetz</a><button class="mobile-menu-button" type="button" data-menu-toggle aria-controls="mobile-navigation" aria-expanded="false">Menu</button></div>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+    <a href="/" aria-current="page">Selected Work</a>
+<a href="/neighborhood/">Neighborhood Lab</a>
+<a href="/ideas/">Talks, Writing & Stage</a>
+<a href="/stories/">Films, Stories & Art</a>
+    <a href="/resume.html">Resume</a>
+    <button type="button" data-copy-email="caseymhudetz@gmail.com">Copy email address</button>
+  </nav>
+</header>
+<main class="canvas" id="main"><div class="page-wrap">
+<div class="mobile-intro rail-intro-mobile"><h1>Casey Hudetz</h1><p>I'm a product design director in Chicago. I make things, teach what I'm learning and try to improve the places around me.</p></div>
 
-    <meta property="og:title" content="Casey Hudetz">
-    <meta property="og:description" content="Design work, experiments, films, talks, and community projects.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://caseyhudetz.com">
-
-    <title>Casey Hudetz | Design, AI, Film &amp; Community</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/styles.css?v=20261010-civic-repair-1">
-    <link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129d">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>C</text></svg>">
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Casey Hudetz",
-        "url": "https://caseyhudetz.com",
-        "sameAs": ["https://www.linkedin.com/in/hudetz/"],
-        "knowsAbout": ["AI Strategy", "UX Design", "Product Design", "Human-Computer Interaction", "Filmmaking", "Public Speaking"]
-    }
-    </script>
-</head>
-<body>
-    <header class="header">
-        <nav class="nav">
-            <a href="#" class="nav-logo">Casey Hudetz</a>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Hero Section -->
-        <section class="hero" id="hero">
-            <div class="hero-content">
-                <h1 class="hero-name-simple">Casey Hudetz</h1>
-                <p class="hero-intro">Things I’ve designed, made, taught, and tried.</p>
-                <div class="hero-contact">
-                    <button class="hero-email" id="copy-email" data-email="caseymhudetz@gmail.com" aria-label="Copy Casey’s email address">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <span>caseymhudetz@gmail.com</span>
-                    </button>
-                    <a href="https://www.linkedin.com/in/hudetz/" target="_blank" rel="noopener noreferrer" class="hero-linkedin">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        <span>LinkedIn</span>
-                    </a>
-                </div>
-                <div class="email-toast" id="email-toast" role="status" aria-live="polite">Email copied to clipboard</div>
-            </div>
-            <div class="scroll-indicator"><span></span></div>
-        </section>
-
-        <!-- About Section -->
-        <section class="about" id="about">
-            <div class="container">
-                <div class="about-content">
-                    <div class="about-photo fade-in">
-                        <img src="images/headshot.jpg" alt="Casey Hudetz">
-                    </div>
-                    <div class="about-bio">
-                        <p class="about-text fade-in">
-                            I live and work in Chicago. My work moves between product teams, AI, talks, films, and small projects close to home.
-                        </p>
-                        <p class="about-text fade-in">
-                            This site collects things I’ve made, tested, taught, and helped bring into the world.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Neighborhood Experiments: a prominent entry point into the living field notes. -->
-        <section class="nfx-home" id="neighborhood-feature" aria-labelledby="nfx-title">
-            <div class="container">
-                <div class="nfx-intro">
-                    <div>
-                        <h2 id="nfx-title">Little experiments.<br>Real places.</h2>
-                        <p>Small experiments with AI, design and civic life in East Lakeview. What worked, what didn't and what comes next.</p>
-                    </div>
-                    <a class="nfx-cta" href="/neighborhood/">Explore the experiments <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="nfx-preview">
-                    <a class="nfx-card" href="/neighborhood/stump/">
-                        <div class="nfx-card-media"><img src="images/neighborhood/stump.jpg" alt="Stump map comparing tree removals and planting requests" loading="lazy"></div>
-                        <div class="nfx-card-content"><h3>Stump</h3><p>Who starts the replacement when a tree disappears?</p></div>
-                    </a>
-                    <a class="nfx-card" href="/neighborhood/cross-broadway/">
-                        <div class="nfx-card-media"><img src="images/cross-broadway.png" alt="Cross Broadway playable street-crossing game" loading="lazy"></div>
-                        <div class="nfx-card-content"><h3>Cross Broadway</h3><p>Make street danger feel legible, not abstract.</p></div>
-                    </a>
-                    <a class="nfx-card" href="/neighborhood/east-lakeview-ledger/">
-                        <div class="nfx-card-media"><img src="https://raw.githubusercontent.com/caseyhudetz/ledger/main/site/november-thanksgiving.jpg" alt="Thanksgiving Out on Broadway image from the East Lakeview Ledger" loading="lazy"></div>
-                        <div class="nfx-card-content"><h3>East Lakeview Ledger</h3><p>What can an imaginary newspaper reveal about a real place?</p></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chapter 1: Design Leadership -->
-        <section class="work" id="work">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Design Leadership</h2>
-                    <p class="section-subtitle">Talks and projects about AI, product design, and how teams work.</p>
-                </div>
-                <div class="video-grid leadership-grid">
-                    <article class="video-item fade-in" data-video="https://www.youtube.com/watch?v=xftUuDSEw7U">
-                        <img src="https://img.youtube.com/vi/xftUuDSEw7U/hqdefault.jpg" alt="How AI Will Impact Day to Day Product Design" loading="lazy">
-                        <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                    </article>
-                    <article class="video-item fade-in" data-video="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/IxDA-web.mp4">
-                        <img src="https://vumbnail.com/988581789.jpg" alt="Craft & Creativity in the Age of AI" loading="lazy">
-                        <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                    </article>
-                    <article class="video-item fade-in" data-video="https://vimeo.com/757004803">
-                        <img src="https://vumbnail.com/757004803.jpg" alt="The BEAR Test" loading="lazy">
-                        <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                    </article>
-                    <article class="video-item fade-in" data-video="https://www.youtube.com/watch?v=ZZGVLPggVBQ">
-                        <img src="https://img.youtube.com/vi/ZZGVLPggVBQ/hqdefault.jpg" alt="Raising an AI Native" loading="lazy">
-                        <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                    </article>
-                    <article class="video-item fade-in" data-video="https://www.youtube.com/watch?v=R2w27TPQxDk">
-                        <img src="https://img.youtube.com/vi/R2w27TPQxDk/hqdefault.jpg" alt="Black Mirror and the Power of Speculative Design" loading="lazy">
-                        <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                    </article>
-                    <article class="video-item fade-in" data-video="https://www.youtube.com/watch?v=LIRUpfGBq_U">
-                        <img src="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/bug-free-workforce.png" alt="The Bug-Free Workforce — Nivan Conference 2026" loading="lazy">
-                        <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chapter 2: Experiments & Making -->
-        <section class="making" id="making">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Experiments &amp; Making</h2>
-                    <p class="section-subtitle">Small prototypes and films made to learn by doing.</p>
-                </div>
-                <div class="making-stream">
-                    <div class="chapter-block fade-in">
-                        <div class="chapter-subheader">
-                            <h3>Films and visual studies</h3>
-                            <p>Short films and visual work made outside product design.</p>
-                        </div>
-                        <div class="video-grid creative-video-grid">
-                            <article class="video-item fade-in" data-video="https://www.youtube.com/watch?v=WM2WLcx0w7g">
-                                <img src="https://img.youtube.com/vi/WM2WLcx0w7g/hqdefault.jpg" alt="Creative film portrait at Cloud Gate in Chicago" loading="lazy">
-                                <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                            </article>
-                            <article class="video-item fade-in" data-video="https://www.youtube.com/watch?v=1KRcJfqbw4M">
-                                <img src="https://img.youtube.com/vi/1KRcJfqbw4M/hqdefault.jpg" alt="Visual study of a lamp and architectural ceiling" loading="lazy">
-                                <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                            </article>
-                            <article class="video-item fade-in" data-video="https://www.youtube.com/watch?v=KXya1wdbLeA">
-                                <img src="https://img.youtube.com/vi/KXya1wdbLeA/hqdefault.jpg" alt="Still from a short comedy film" loading="lazy">
-                                <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                            </article>
-                            <article class="video-item fade-in" data-video="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/For%20The%20Ages%20Final.mp4">
-                                <img src="https://vumbnail.com/925929667.jpg" alt="For the Ages" loading="lazy">
-                                <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                            </article>
-                            <article class="video-item fade-in" data-video="https://vimeo.com/6251744">
-                                <img src="https://vumbnail.com/6251744.jpg" alt="Short film" loading="lazy">
-                                <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                            </article>
-                            <article class="video-item fade-in" data-video="https://vimeo.com/103379811">
-                                <img src="https://vumbnail.com/103379811.jpg" alt="Short film" loading="lazy">
-                                <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                            </article>
-                        </div>
-                    </div>
-                    <div class="chapter-block fade-in">
-                        <div class="chapter-subheader">
-                            <h3>Learning by making</h3>
-                            <p>Small experiments with AI, images, motion, and interaction.</p>
-                        </div>
-                        <div class="experiments-carousel fade-in">
-                    <div class="carousel-container">
-                        <div class="carousel-track" id="experiments-track">
-                            <div class="carousel-slide">
-                                <video class="experiment-video" id="experiment-video-1" playsinline muted>
-                                    <source src="videos/experiment-1.mp4" type="video/mp4">
-                                </video>
-                            </div>
-                            <div class="carousel-slide">
-                                <video class="experiment-video" controls playsinline>
-                                    <source src="videos/experiment-2.mp4" type="video/mp4">
-                                </video>
-                            </div>
-                            <div class="carousel-slide">
-                                <video class="experiment-video" controls playsinline>
-                                    <source src="videos/experiment-3.mp4" type="video/mp4">
-                                </video>
-                            </div>
-                            <div class="carousel-slide">
-                                <video class="experiment-video" controls playsinline preload="metadata">
-                                    <source src="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/AI.mp4" type="video/mp4">
-                                </video>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-nav">
-                        <button class="carousel-btn carousel-prev" aria-label="Previous video">
-                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M15 18l-6-6 6-6"/></svg>
-                        </button>
-                        <div class="carousel-dots">
-                            <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
-                            <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
-                            <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
-                            <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
-                        </div>
-                        <button class="carousel-btn carousel-next" aria-label="Next video">
-                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 18l6-6-6-6"/></svg>
-                        </button>
-                    </div>
-                </div>
-                    </div>
-                    <div class="chapter-block fade-in">
-                        <div class="chapter-subheader">
-                            <h3>Animated films and visual exercises</h3>
-                            <p>Short animation exercises from a graduate class.</p>
-                        </div>
-                        <div class="films-carousel fade-in">
-                    <div class="carousel-container">
-                        <div class="carousel-track" id="films-track">
-                            <div class="carousel-slide">
-                                <iframe class="film-embed" id="film-embed-1" src="https://player.vimeo.com/video/155846438?background=1&autoplay=0&loop=1&muted=1" frameborder="0" allow="autoplay; fullscreen" title="Animated Film 1"></iframe>
-                            </div>
-                            <div class="carousel-slide">
-                                <iframe class="film-embed" src="https://player.vimeo.com/video/155010249?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen" title="Animated Film 2"></iframe>
-                            </div>
-                            <div class="carousel-slide">
-                                <iframe class="film-embed" src="https://player.vimeo.com/video/159410930?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen" title="Animated Film 3"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-nav">
-                        <button class="carousel-btn films-prev" aria-label="Previous film">
-                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M15 18l-6-6 6-6"/></svg>
-                        </button>
-                        <div class="carousel-dots films-dots">
-                            <button class="carousel-dot active" data-slide="0" aria-label="Go to film 1"></button>
-                            <button class="carousel-dot" data-slide="1" aria-label="Go to film 2"></button>
-                            <button class="carousel-dot" data-slide="2" aria-label="Go to film 3"></button>
-                        </div>
-                        <button class="carousel-btn films-next" aria-label="Next film">
-                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 18l6-6-6-6"/></svg>
-                        </button>
-                    </div>
-                </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chapter 3: Ideas in Public -->
-        <section class="ideas-public" id="ideas">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Ideas in Public</h2>
-                    <p class="section-subtitle">Writing, talks, and conversations about AI, design, and work.</p>
-                </div>
-                <div class="ideas-stream">
-                    <div class="chapter-block ideas-writing">
-                        <div class="chapter-subheader fade-in">
-                            <h3>Essays</h3>
-                        </div>
-                        <div class="writing-grid">
-                    <a class="writing-card fade-in" href="https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/" target="_blank" rel="noopener noreferrer">
-                        <h3 class="writing-title">The “Bug-Free” Workforce: How AI Efficiency Is Subtly Disrupting The Interactions That Build Strong Teams</h3>
-                        <p class="writing-excerpt">AI cuts down on interruptions, but those small exchanges often build trust, belonging, and new ideas.</p>
-                        <span class="writing-cta">Read in Smashing Magazine <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                    </a>
-                    <article class="writing-card fade-in" data-article="oegads">
-                        <h3 class="writing-title">Oh Egads! Preserving Your Creative Voice in the Age of AI</h3>
-                        <p class="writing-excerpt">How do we keep a distinct creative voice when AI can easily flatten it?</p>
-                        <span class="writing-cta">Read essay <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                    </article>
-                    <article class="writing-card fade-in" data-article="managers">
-                        <h3 class="writing-title">In the Age of AI, We're All Managers Now</h3>
-                        <p class="writing-excerpt">With AI, more of us will guide imperfect tools instead of doing every task ourselves.</p>
-                        <span class="writing-cta">Read article <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                    </article>
-                    <article class="writing-card fade-in" data-article="edgar">
-                        <h3 class="writing-title">Edgar</h3>
-                        <p class="writing-excerpt">We were kids and didn't know any better. I'll never forget my mother's face as she put her hand to her mouth and slowly backed out of the room.</p>
-                        <span class="writing-cta">Read story <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                    </article>
-                </div>
-                    </div>
-                    <div class="chapter-block ideas-speaking">
-                        <div class="chapter-subheader fade-in">
-                            <h3>On stage</h3>
-                            <p>Talks, teaching, and hosting in Chicago and around the world.</p>
-                        </div>
-                        <div class="speaking-grid">
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇺🇸</span><span class="speaking-name">SXSW</span><span class="speaking-detail">2018, 2019 & 2022</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇩🇰</span><span class="speaking-name">Design Matters Copenhagen</span><span class="speaking-detail">2023</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇺🇸</span><span class="speaking-name">UX STRAT</span><span class="speaking-detail">Keynote, 2023 & 2024</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇩🇪</span><span class="speaking-name">DDX Munich</span><span class="speaking-detail">Keynote, 2024</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇦🇹</span><span class="speaking-name">uxcon Vienna</span><span class="speaking-detail">2024</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇺🇸</span><span class="speaking-name">Nivan Conference Chicago</span><span class="speaking-detail">2026</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇸🇪</span><span class="speaking-name">Gather Festival Stockholm</span><span class="speaking-detail">Keynote, 2022</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇺🇸</span><span class="speaking-name">IxDA Chicago</span><span class="speaking-detail">Host</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇺🇸</span><span class="speaking-name">General Assembly</span><span class="speaking-detail">Instructor</span></div>
-                    <div class="speaking-item fade-in"><span class="speaking-flag">🇺🇸</span><span class="speaking-name">Stanford d.school</span><span class="speaking-detail">Apprentice</span></div>
-                </div>
-                    </div>
-                    <div class="chapter-block ideas-interviews">
-                        <div class="chapter-subheader fade-in">
-                            <h3>Conversations</h3>
-                        </div>
-                        <div class="podcasts-grid">
-                    <div class="podcast-embed fade-in podcast-video-embed" data-video="https://www.youtube.com/watch?v=GTbPWaMTnsQ">
-                        <img src="https://img.youtube.com/vi/GTbPWaMTnsQ/hqdefault.jpg" alt="Fuego UX Interview" loading="lazy">
-                        <div class="video-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg></div>
-                        <p class="podcast-label">Fuego UX: Integrating New Generative AI Models</p>
-                    </div>
-                    <div class="podcast-embed fade-in">
-                        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/7JbtXSEqggVHz4RrThFoUo?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                    </div>
-                    <div class="podcast-embed fade-in">
-                        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/3PGbFJvdOPo94aSC5rYCA4?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                    </div>
-                </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chapter 4: Neighborhood Stewardship -->
-        <section class="community" id="community">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Neighborhood Stewardship</h2>
-                    <p class="section-subtitle">Small tools, public art, and local projects in East Lakeview.</p>
-                </div>
-                <div class="community-block community-tools" id="neighborhood-experiments">
-                    <div class="chapter-subheader fade-in">
-                        <h3>Who owns what?</h3>
-                        <p>A small map for finding the public agencies and responsibilities behind a specific place.</p>
-                    </div>
-                    <div class="neighborhood-projects">
-                        <a class="neighborhood-project" href="https://jurisdiction.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">
-                            <div class="neighborhood-project-copy">
-                                <h4>Jurisdiction</h4>
-                                <p class="neighborhood-description">One address. Every overlapping layer of civic responsibility.</p>
-                                <span class="neighborhood-link">Explore the map <span aria-hidden="true">↗</span></span>
-                            </div>
-                            <div class="neighborhood-project-media">
-                                <img src="images/neighborhood/jurisdiction.jpg" alt="Jurisdiction interface showing overlapping civic boundaries in East Lakeview" loading="lazy">
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <div class="community-layout-v2">
-                    <div class="community-mural-story">
-                        <div class="chapter-subheader fade-in">
-                            <h3>A mural for Wendt Park</h3>
-                            <p>I helped bring a new mural to Wendt Park. The Chicago Sun-Times covered how the project came together.</p>
-                        </div>
-                        <a href="https://chicago.suntimes.com/murals-mosaics/2024/08/30/chicago-murals-ryan-tova-katz-wendt-park-nettelhorst-school" target="_blank" rel="noopener noreferrer" class="community-murals-featured fade-in">
-                            <img src="images/murals.jpg" alt="Wendt Park mural featured by the Chicago Sun-Times" loading="lazy">
-                            <span class="article-badge">Read the Sun-Times story</span>
-                        </a>
-                        <div class="community-murals-row fade-in">
-                            <div class="gallery-item" data-index="0" data-image="images/murals-2.jpg">
-                                <img src="images/murals-2.jpg" alt="Detail from the Wendt Park mural project" loading="lazy">
-                            </div>
-                            <div class="gallery-item" data-index="1" data-image="images/murals-3.jpg">
-                                <img src="images/murals-3.jpg" alt="The Wendt Park mural in its neighborhood setting" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section class="contact" id="contact">
-            <div class="container">
-                <div class="contact-content">
-                    <div class="contact-info fade-in">
-                        <h2 class="section-title">Say hello</h2>
-                        <p class="contact-intro">Have a project, talk, or neighborhood idea? Send me a note.</p>
-                        <div class="contact-links">
-                            <button class="contact-link contact-link-primary contact-email-btn" id="contact-copy-email" data-email="caseymhudetz@gmail.com" aria-label="Copy Casey’s email address">
-                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                                <span>caseymhudetz@gmail.com</span>
-                            </button>
-                            <a href="https://www.linkedin.com/in/hudetz/" target="_blank" rel="noopener noreferrer" class="contact-link"><span>LinkedIn</span><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
-                            <a href="resume.html" class="contact-link"><span>Resume</span><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></a>
-                        </div>
-                        <div class="email-toast" id="contact-email-toast" role="status" aria-live="polite">Email copied to clipboard</div>
-                    </div>
-                    <div class="contact-photo fade-in">
-                        <img src="images/headshot.jpg" alt="Casey Hudetz">
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Casey Hudetz</p>
-        </div>
-    </footer>
-
-    <!-- Video Modal -->
-    <div class="modal" id="video-modal" aria-hidden="true">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close" aria-label="Close video"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-            <div class="modal-video" id="modal-video-container"></div>
-        </div>
-    </div>
-
-    <!-- Image Lightbox Modal with Gallery Navigation -->
-    <div class="lightbox" id="image-lightbox" aria-hidden="true">
-        <div class="lightbox-overlay"></div>
-        <button class="lightbox-close" aria-label="Close image"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-        <button class="lightbox-nav lightbox-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <img class="lightbox-image" id="lightbox-image" src="" alt="">
-        <button class="lightbox-nav lightbox-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 18l6-6-6-6"/></svg></button>
-        <div class="lightbox-counter" id="lightbox-counter"></div>
-    </div>
-
-    <!-- Article Reader Modal - Full Overlay -->
-    <div class="reader-modal" id="reader-modal" aria-hidden="true">
-        <div class="reader-overlay"></div>
-        <div class="reader-content">
-            <div class="reader-header">
-                <button class="reader-close" aria-label="Close reader"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-                <button class="reader-share" aria-label="Share article"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span>Share</span></button>
-            </div>
-            <article class="reader-article" id="reader-article"></article>
-        </div>
-    </div>
-
-    <!-- Article Templates -->
-    <template id="article-oegads">
-        <h1>Oh Egads! Preserving Your Creative Voice in the Age of AI</h1>
-        <p class="article-lead">Before any formal event I have to Google: How to Tie a Tie. I check Google Maps before heading to places I've been countless times. The reason I admit to this slightly embarrassing trait is because I know I'm not alone. There's actually a scientific term for this phenomenon of outsourcing memory to the internet: Digital Amnesia, or The Google Effect.</p>
-        <p>I really don't mind that my hippocampus is part cloud-based now. But lately I've noticed something else that is being impacted by new technology: My creative process.</p>
-        <p>Generative AI tools are undeniably incredible: they churn out essays, illustrations, videos, music, user interfaces, code and more in seconds. They're slowly becoming indispensable collaborators in many ways in many roles and many industries. But as I lean on them more in my own life, I begin to wonder: Am I losing something essential in this shift? What do I lose by outsourcing the creative parts of my brain to a rack of blinking servers in a remote Texas warehouse? Is my creative process becoming less my own? Less human?</p>
-        <p>I call this phenomenon of AI encroaching on my creative process the Overly Excessive Generative AI Dependency Syndrome. Or, perhaps more memorably, <strong>O-EGADS</strong>. Coincidentally, that's the same exclamation I make when I see AI generate something particularly impressive: "Oh, Egads!"</p>
-        <p>Falling into the O-EGADS trap doesn't just risk dulling our craft of creativity. It risks eroding the satisfaction and value that comes from creating something deeply, uniquely yours. So how do we stay human in the age of AI? How do we retain our unique voice as AI tools can easily drown us out?</p>
-        <p>Here are three strategies that I use to avoid the O-EGADS trap.</p>
-        <h2>Create First, Compute Later: The Analog Advantage</h2>
-        <p>When I started writing this article I asked a few Large Language Models (LLMs) for help brainstorming and even drafting a paragraph or two. Very quickly I felt lost and overwhelmed by the outputs. The suggestions started making me question my thesis, my writing ability and blocked any flow-state induced dopamine drip, replaced by creativity-blocking cortisol. I eventually grabbed a notebook and pen and started again.</p>
-        <p>When outlining, drafting, mind-mapping, and rewriting by hand I enter into my messy flow state more quickly. Slowing down forces me to distill my vision and prevents AI tools from intimidating me with its capabilities and polishing my ideas to the point of being no longer recognizable as my own.</p>
-        <p>So one way to avoid the O-EGADS trap is to simply sketch your ideas by hand first. Whether it's an article, a UI design or a film storyboard, build a messy rough draft without digital assistance. Once your concept feels like you and serves the purpose you want, then engage with AI to help refine or enhance what you've already started.</p>
-        <h2>Let AI Be Your Muse, Not the Artist: Use AI for Ideas, Not Decisions</h2>
-        <p>Now on the other hand, when your ideas are not flowing and the blank page tortures you, AI's endless outputs can be an asset rather than a liability.</p>
-        <p>AI is incredible at ideation and there's actually science to back it up. The Alternative Uses Test (AUT) is a measure of divergent thinking. It asks the participants to think of alternative uses for common objects. On average, humans are able to generate 5-10 alternative uses for a toothbrush in two minutes. In one experiment, AI generated a whopping 122. AI can be wonderful at kick starting or unblocking a project, but, again, I need to reiterate the risks of the O-EGADS trap.</p>
-        <p>Creativity isn't only about generating ideas (although that's a big part of it). It's about having the taste, intuition and confidence to choose which ideas are worth taking forward and which ones to jettison. In addition to killing our own darlings, as Faulkner would recommend, we need to have the confidence and wisdom to edit, refine or kill any AI suggestions that don't lead to more authentic expressions of ourselves.</p>
-        <p>So use AI to jumpstart your creative engine, but once it's running, take the wheel.</p>
-        <h2>Reflect and Refine: Audit Your Creative Process</h2>
-        <p>In <em>Digital Minimalism</em>, Cal Newport introduces the idea of the "Craftsman Approach to tool selection", advocating for intentional technology adoption, remaining skeptical of automatic adoption of the next thing without considering its consequences. I believe we should apply this same principle to AI tools: carefully evaluate each AI resource to ensure it truly enhances your creative work.</p>
-        <p>To think like a craftsman to choose which tools actually help your process, I recommend an <strong>AI Flow Audit</strong>. After completing each project, pause and reflect with these critical questions:</p>
-        <ul>
-            <li><strong>Amplification:</strong> When did AI genuinely boost your creativity?</li>
-            <li><strong>Friction:</strong> Where did AI create unnecessary complexity or interrupt your workflow?</li>
-            <li><strong>Effectiveness:</strong> What's working well in your current AI integration?</li>
-            <li><strong>Limitations:</strong> What aspects of your process feel hindered by AI intervention?</li>
-        </ul>
-        <p>By consistently performing this audit, you transform AI from a potential distraction into an intentional collaborator. The goal isn't to accumulate tools, but to cultivate a thoughtful, purpose-driven approach to technological assistance.</p>
-        <h2>Avoiding the O-EGADS Trap</h2>
-        <p>It might seem strange to read an article about limiting your use of AI in a book about AI adoption. But I argue that if we fully outsource our creative processes we risk falling into the trap of Overly Excessive Generative AI Dependency Syndrome. Ethan Mollick encourages us to "always invite AI to the table" in his book <em>Co-Intelligence</em>. I agree, for the most part, but recommend you determine when is the right time to pull out the chair and wave them over.</p>
-        <p>As we navigate this exciting new era, let's embrace AI as a tool to amplify our creativity, not to diminish it. By striking the right balance, we can ensure that our work remains authentic, innovative and truly our own.</p>
-        <p>Remember, "Oh, Egads!" doesn't have to be a cry of alarm. It can also be an exclamation of surprise and delight as we uncover new and exciting ways to bring our unique creative ideas to life.</p>
-        <div class="article-references">
-            <h3>References</h3>
-            <p>Sparrow, B., Liu, J., & Wegner, D. M. (2011). Google effects on memory: Cognitive consequences of having information at our fingertips. <em>Science</em>, 333(6043), 776–778.</p>
-            <p>Mollick, Ethan. <em>Co-Intelligence: Living and Working with AI</em>. Harvard Business Review Press, 2023.</p>
-            <p>Newport, Cal. <em>Deep Work: Rules for Focused Success in a Distracted World</em>. Grand Central Publishing, 2016.</p>
-        </div>
-        <div class="article-author"><p><strong>Casey Hudetz</strong> is a designer, speaker, educator and award-winning filmmaker based in Chicago. With over a decade of experience, he specializes in creating digital products and services that leverage emerging technologies, including AI, AR and Voice. Currently, he leads the AI and Design team at Docusign.</p></div>
-    </template>
-
-    <template id="article-managers">
-        <h1>In the Age of AI, We're All Managers Now</h1>
-        <p class="article-lead">Over coffee recently a friend described using new AI tools as kind of like leading a team of interns. "They know a lot, but don't know exactly what they're doing," he said. "It requires us, the ones with experience and judgment, to guide them and review their work closely."</p>
-        <p>We will all be leading our own team of AI interns very soon. With each passing week, the average worker's daily tasks are being transformed by AI, from writing to presenting to chatting with colleagues and this is just the beginning. Even if you have avoided using any of these tools, perhaps out of fear of being considered lazy, it's only a matter of time before an AI assistant will be working alongside you.</p>
-        <p>So if my friend is correct, that our roles will be transitioning from the hands-on doing of individual contributors to the guiding, supporting and strategizing of managers, I began to wonder:</p>
-        <p><strong>What might we learn from the principles of effective people management in order to excel as AI managers?</strong></p>
-        <p>I believe we can harness the power of our new AI team members by doing what successful managers do well: build the best teams, set clear direction and help their team reach their potential.</p>
-        <h2>Build the Best Team</h2>
-        <p>In a recent interview, the CEO of OpenAI Sam Altman explained the importance of becoming comfortable with new AI tools:</p>
-        <blockquote>"[It's] always the right bet to just get good at the most powerful new tools, most capable new tools. We're not going back. Getting fluent [with AI], I think it's really important."</blockquote>
-        <p>His point gets to my first principle of how I believe we can become effective AI managers: Build the Best Team.</p>
-        <p>Just as a people manager interviews candidates to assess if they can bring the most value to the team, we should all be experimenting with AI tools to determine their strengths and weaknesses.</p>
-        <p>The choice of a human candidate can mean the difference between a high performing or dysfunctional team. The selection of the right AI tool can mean the difference between executing effectively or falling behind.</p>
-        <h2>Set Clear Direction</h2>
-        <blockquote>"The role of managers is to transform the complex situation into small pieces and prioritize them." — Carla Harris, Vice Chairman at Morgan Stanley</blockquote>
-        <p>Just as a people manager would guide their team towards the company's broader objectives, an AI manager needs to define the right problems and set the right goals. It's about knowing where you want to go and ensuring the AI is aligned with that direction.</p>
-        <p>So how do we do that? As a people manager, it's through individual conversations, coaching and goal setting. As AI managers it's through effectively prompting your AI team member to generate helpful and appropriate outputs.</p>
-        <p><strong>Your AI outputs are only as good as the prompts you give and the attention you put into reviewing them.</strong></p>
-        <h2>Help Them Reach Their Potential</h2>
-        <blockquote>"There is one quality that sets truly great managers apart from the rest: they discover what is unique about each employee and then capitalize on it." — Julie Zhuo, author of The Making of a Manager</blockquote>
-        <p>Just as managers learn their employees' strengths and preferences to assign them to suitable projects and set them up for success, AI managers should understand their tools' capabilities and use them effectively for the right tasks.</p>
-        <p>An exercise I've been doing lately is reflecting on tasks I've completed in my career, and then considering how modern AI tools could have helped me. This reflection exercise is an easy, low-stakes way to imagine a new working relationship with AI.</p>
-        <h2>The Way Forward</h2>
-        <p>It is undeniable that AI is here to stay and we're just getting started. Within the coming year, the average knowledge worker will interface with these new tools natively within their normal working applications. AI will not be a place you go to (like ChatGPT or Bard), but rather sits right next to you and helps you with your work in the applications you use everyday.</p>
-        <p>Like a responsible manager who cares about the well-being of both their team and their company's goals, I believe we all need to adopt a new working mindset in order to thrive professionally. This mindset should balance the efficient and innovative use of AI tools with a commitment to ethical considerations, accuracy, and the broader implications of our work.</p>
-        <div class="article-author"><p><strong>Casey Hudetz</strong> is a designer, speaker, educator and award-winning filmmaker based in Chicago. Currently, he leads the AI and Design team at Docusign.</p></div>
-    </template>
-
-    <template id="article-edgar">
-        <h1>Edgar</h1>
-        <p class="article-lead">We were kids and didn't know any better.</p>
-        <p>I'll never forget my mother's face as she put her hand to her mouth and slowly backed out of the room. Had I known the consequences of our practical joke, I wouldn't have done it.</p>
-        <p>A few weeks before the incident, my mother came back from a party in town.</p>
-        <p>"I met a man. I told him where we lived and he said, 'Oh, the ghost house on Eldamain.' I didn't know what he meant. 'You didn't hear all the stories before you moved in? I suppose the realtors would have left that out of the listing.' What stories? 'That three people have died on your property. One drowned in your pond. One was hit by a tractor. And the other, well, the other hung himself in his cabin.' There was a cabin? 'Right where your house sits now.' Are you sure? 'Positive. Plus the people before you moved out, claiming they heard voices at night and even had an unexplained house fire. It spooked 'em good.'"</p>
-        <p>We were 13, 10, 7 and 2, mouths agape, eyes wide, the hair on our arms standing up. Could it be true? Our imaginations ran wild. Our very own ghost! A spectral roommate!</p>
-        <p>We named him Edgar.</p>
-        <p>When a door would slam unexpectedly, we'd roll our eyes and say: "Looks like Edgar's in a bad mood!" Our Christmas tree would fall over: "Looks like Edgar hates the holidays!" Laughter and laughter. We embraced him and welcomed him to the family.</p>
-        <p>It was a tradition growing up to frighten each other whenever possible; grab ankles through banisters while coming down stairs; jump out of the woods or around dark corners just to hear a sibling shriek and, if executed properly, cry. Now with Edgar on our team, we made a plan for the Big One.</p>
-        <p>We put a baggy t-shirt over a pillow and used a leather belt to hold up the pants. We wrapped a rope around a soft corner and pulled it tight to make it look like a noose. We threw the rope over a rafter in the back playroom and hoisted him up. A snapshot of our dear friend Edgar in his last moments.</p>
-        <p>"Mom! Can you come help us with something." Stifled, conspiratorial laughter. "Hurry!" We held our breaths as we heard her footsteps approaching. We're gonna get her so good.</p>
-        <p>How does a parent feel when they see such morbid acts from their young children? After the initial terror wears off, do they feel like they failed them somehow? Do they chalk it up to childhood innocence or is it something else? I don't know.</p>
-        <p>We never spoke of it again.</p>
-        <p>Weeks later when the alarms went off and we were shaken out of bed and we fled the house and our mom ran back in to save the pets and my older sister drove us kids on the four-wheeler to the neighbor's farm and we saw the front of our house aflame and we endured countless nightmares and the doctors checked our lungs for smoke damage and the fire department told us that they couldn't determine a cause, we realized we should not have fucked with Edgar.</p>
-        <div class="article-author"><p><strong>Casey Hudetz</strong> is a designer, speaker, educator and award-winning filmmaker based in Chicago.</p></div>
-    </template>
-
-    <script src="js/main.js?v=20261009-modern-1"></script>
-
-    <!-- GoatCounter Analytics (privacy-friendly, no cookies) -->
-    <script data-goatcounter="https://chudetz.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
-
+<section class="filter-area" aria-labelledby="work-title">
+  <div class="filters" data-filter-controls="work-grid" aria-label="Filter selected work">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="built" aria-pressed="false">Built</button>
+    <button type="button" data-filter="ideas" aria-pressed="false">Ideas</button>
+    <button type="button" data-filter="creative" aria-pressed="false">Films &amp; Art</button>
+    <span class="filter-status" data-filter-status aria-live="polite"></span>
+  </div>
+  <div class="page-top"><div><h1 class="page-title" id="work-title">Selected Work</h1>
+  <p class="page-lead">I lead product design teams and make things outside work. These are six that tell the story better than a job title.</p></div><span class="page-top-note">Six selections / Chicago</span></div>
+  <div id="work-grid" class="work-grid"><article class="work-card" data-category="built">
+      <a href="/neighborhood/stump/" class="card-media"><img src="/images/neighborhood/stump.jpg" alt="Stump tool mapping tree removals and planting requests in East Lakeview" loading="lazy"></a>
+      <div class="card-copy"><span class="meta">BUILT · CHICAGO</span>
+      <h2><a href="/neighborhood/stump/">Stump</a></h2>
+      <p>A tree comes down. Why doesn&#39;t a replacement request go up? Pairs city removal and planting records to show where the handoff breaks in East Lakeview.</p>
+      <div class="card-actions"><a class="action-link" href="https://stump.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">Open Stump ↗</a></div>
+      </div></article>
+<article class="work-card" data-category="ideas">
+      <a href="/ideas/#bug-free" class="card-media"><img src="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/bug-free-workforce.png" alt="Title image for The Bug-Free Workforce talk" loading="lazy"></a>
+      <div class="card-copy"><span class="meta">IDEAS · SMASHING MAG &amp; NIVAN 2026</span>
+      <h2><a href="/ideas/#bug-free">The &quot;Bug-Free&quot; Workforce</a></h2>
+      <p>How AI efficiency quietly strips out the small exchanges that build trust and strong teams.</p>
+      <div class="card-actions"><a class="action-link" href="https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/" target="_blank" rel="noopener noreferrer">Read in Smashing Magazine ↗</a><a class="action-link action-link--quiet" href="/ideas/#bug-free">Talk details</a></div>
+      </div></article>
+<article class="work-card" data-category="built">
+      <a href="/neighborhood/gone/" class="card-media"><img src="/images/neighborhood/gone.jpg" alt="Gone prototype interface for a Chicago 311 request" loading="lazy"></a>
+      <div class="card-copy"><span class="meta">BUILT · AI &amp; 311</span>
+      <h2><a href="/neighborhood/gone/">Gone</a></h2>
+      <p>Turn one street photo into the right 311 report without making residents learn municipal bureaucracy first.</p>
+      <div class="card-actions"><a class="action-link" href="https://gone.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">Try Gone ↗</a></div>
+      </div></article>
+<article class="work-card" data-category="built">
+      <a href="/neighborhood/cross-broadway/" class="card-media"><img src="/images/cross-broadway.png" alt="Cross Broadway game screenshot" loading="lazy"></a>
+      <div class="card-copy"><span class="meta">BUILT · GAME &amp; DATA</span>
+      <h2><a href="/neighborhood/cross-broadway/">Cross Broadway</a></h2>
+      <p>Make it from Cornelia to Belmont as traffic accelerates at every corner, then see the real crash data behind it.</p>
+      <div class="card-actions"><a class="action-link" href="https://crossing-broadway.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">Play the game ↗</a></div>
+      </div></article>
+<article class="work-card" data-category="creative built">
+      <a href="/stories/#wendt-mural" class="card-media"><img src="/images/murals.jpg" alt="Photograph of the completed Wendt Park mural" loading="lazy"></a>
+      <div class="card-copy"><span class="meta">PUBLIC ART · CHICAGO SUN-TIMES</span>
+      <h2><a href="/stories/#wendt-mural">A Mural for Wendt Park</a></h2>
+      <p>Helping bring permanent public art to a neighborhood park in East Lakeview.</p>
+      <div class="card-actions"><a class="action-link" href="https://chicago.suntimes.com/murals-mosaics/2024/08/30/chicago-murals-ryan-tova-katz-wendt-park-nettelhorst-school" target="_blank" rel="noopener noreferrer">Read Sun-Times story ↗</a></div>
+      </div></article>
+<article class="work-card" data-category="creative">
+      <a href="/stories/#edgar" class="card-media card-media--quote"><span class="quote-art">We were kids and didn&#39;t know any better.</span></a>
+      <div class="card-copy"><span class="meta">STORY · PERSONAL</span>
+      <h2><a href="/stories/#edgar">Edgar</a></h2>
+      <p>We were kids and didn&#39;t know any better. I&#39;ll never forget my mother&#39;s face as she put her hand to her mouth and slowly backed out of the room.</p>
+      <div class="card-actions"><a class="action-link action-link--quiet" href="/stories/#edgar">Read story ↗</a></div>
+      </div></article></div>
+</section>
+<section class="section-block" aria-labelledby="more-title"><hr class="hr">
+  <h2 class="section-heading" id="more-title">More Across the Site</h2>
+  <div class="index-list"><a class="index-row" href="/neighborhood/"><span class="index-row-title">All Neighborhood Lab Experiments</span><span class="tag">Collection</span><span class="go" aria-hidden="true">↗</span></a>
+<a class="index-row" href="https://jurisdiction.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer"><span class="index-row-title">Jurisdiction</span><span class="tag">Civic tool</span><span class="go" aria-hidden="true">↗</span></a>
+<a class="index-row" href="/ideas/#bear-test"><span class="index-row-title">The BEAR Test</span><span class="tag">AI framework</span><span class="go" aria-hidden="true">↗</span></a>
+<a class="index-row" href="/ideas/#oh-egads"><span class="index-row-title">Oh Egads! Preserving Your Creative Voice in the Age of AI</span><span class="tag">Essay</span><span class="go" aria-hidden="true">↗</span></a>
+<a class="index-row" href="/stories/#for-the-ages"><span class="index-row-title">For the Ages</span><span class="tag">Short film</span><span class="go" aria-hidden="true">↗</span></a>
+<a class="index-row" href="/ideas/#stage"><span class="index-row-title">Keynotes, Talks &amp; Stage Record</span><span class="tag">Speaking</span><span class="go" aria-hidden="true">↗</span></a></div>
+</section>
+<footer class="site-footer"><span>© 2026 Casey Hudetz</span><span><a href="/casey-hudetz-resume.pdf">Resume PDF</a> · <a href="https://www.linkedin.com/in/hudetz/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <button type="button" class="footer-email-link" data-copy-email="caseymhudetz@gmail.com">Copy email</button></span></footer>
+</div></main>
+<p class="copy-feedback" data-copy-feedback role="status" aria-live="polite" hidden></p>
+<script src="/site.js?v=20261129a" defer></script>
+<script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
