@@ -1,4 +1,4 @@
-// Build the nine static pages from one editable source: neighborhood/projects.json.
+// Build the static collection and detail pages from neighborhood/projects.json.
 // node scripts/build-neighborhood.mjs           -> write pages
 // node scripts/build-neighborhood.mjs --check   -> compare with committed output
 import fs from 'node:fs';
@@ -53,23 +53,34 @@ ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--
   ps.forEach((p,i)=>{
     const next=i<ps.length-1 ? ps[i+1] : null;
     const links=p.artifacts.length?`<ul class="lab-artifact-list">${p.artifacts.map(a=>`<li><a href="${h(a.href)}" target="_blank" rel="noopener noreferrer">${h(a.label)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`:`<p class="lab-aside-note">No public artifact is linked yet. Evidence can be added here as this experiment develops.</p>`;
+    const isEssay=p.layout==="essay";
+    const aside=isEssay?"":`<aside class="lab-detail-aside" aria-label="Experiment details"><div class="lab-detail-aside-card">
+<p class="lab-aside-stage">${h(p.stage)}</p>
+${links}
+</div></aside>`;
+    const embeds=p.embeds?.length?`<section class="lab-prototype-gallery" aria-labelledby="prototype-artifacts-title">
+<h2 id="prototype-artifacts-title">From idea to prototype</h2>
+<p class="lab-prototype-lede">The interactive design and the assembly manual are works in progress. Neither replaces a physical build or engineering review.</p>
+${p.embeds.map((e,i)=>`<div class="lab-prototype-block">
+<div class="lab-prototype-heading"><div><h3>${h(e.title)}</h3><p>${h(e.description)}</p></div><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer">${h(e.label||"Open separately")}</a></div>
+<iframe title="${h(e.title)}" src="${h(e.src)}" class="lab-prototype-frame" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-downloads allow-modals allow-pointer-lock"></iframe>
+</div>`).join("")}
+</section>`:"";
     const metrics=p.metrics?.length?`<div class="lab-case-metrics" aria-label="Results so far">${p.metrics.map(m=>`<div class="lab-case-metric"><strong class="lab-metric-value">${h(m.value)}</strong><span class="lab-metric-label">${h(m.label)}</span><small class="lab-metric-note">${h(m.note||"")}</small></div>`).join("")}</div>`:"";
     const evidence=p.evidenceImages?.length?`<div class="lab-case-evidence" aria-label="Original project evidence">${p.evidenceImages.map(e=>`<figure><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer" aria-label="View full size: ${h(e.caption)}"><img src="${h(e.src)}" alt="${h(e.alt)}" loading="lazy" decoding="async"></a><figcaption>${h(e.caption)}</figcaption></figure>`).join("")}</div>`:"";
     const main=`<main class="lab-main" id="main-content"><div class="lab-wrap">
 <article>
 <header class="lab-detail-hero">
-<h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p>${metrics}</header>
+<h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p>${isEssay?`<p class="lab-essay-status">${h(p.stage)}</p>`:""}${metrics}</header>
 ${p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}">${visual(p,true)}</figure>`:""}
-<div class="lab-detail-layout"><div class="lab-detail-story">
+<div class="lab-detail-layout${isEssay?" lab-detail-layout--essay":""}"><div class="lab-detail-story">
 ${section("Where it began",p.genesis)}
 ${evidence}
 ${section("The experiment",p.experiment)}
 ${section("What happened",p.outcome,true)}
 ${section("What comes next",p.next)}
-</div><aside class="lab-detail-aside" aria-label="Experiment details"><div class="lab-detail-aside-card">
-<p class="lab-aside-stage">${h(p.stage)}</p>
-${links}
-</div></aside></div></article>
+</div>${aside}</div></article>
+${embeds}
 <nav class="lab-pagination" aria-label="Experiment navigation">
 <a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
