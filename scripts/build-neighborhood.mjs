@@ -76,7 +76,7 @@ ${p.visualizations.map((v,i)=>`<details class="lab-viz-item"${i===1?" open":""}>
 <p>${h(v.description)}</p>
 <div class="lab-viz-links"><a href="${h(v.open||v.src)}" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="${h(v.source)}" target="_blank" rel="noopener noreferrer">Source code</a></div>
 <iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
-${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>':""}
+${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>':'<p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>'}
 </div></details>`).join("")}
 </div>
 </section>`:"";
