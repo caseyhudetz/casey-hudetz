@@ -9,6 +9,8 @@ A growing field journal at [caseyhudetz.com/neighborhood/](https://caseyhudetz.c
 - `neighborhood/index.html`: generated collection page.
 - `neighborhood/<slug>/index.html`: generated experiment detail pages.
 - `neighborhood/neighborhood.css`: responsive styles shared by the homepage feature, collection and detail pages.
+- `neighborhood/litter-picker/viewer/` and `/manual/`: self-contained HTML artifacts supplied for the AeroReach concept and hosted directly on this site. The viewer's incomplete ending was repaired to initialize the 3D model.
+- `images/neighborhood/aeroreach-concept.svg`: cover illustration extracted from the supplied assembly manual.
 - `index.html`: a prominent feature near the start of the portfolio, plus a link from the existing Neighborhood Stewardship section.
 
 **Do not hand-edit generated page HTML.** Edit the JSON or the template in `scripts/build-neighborhood.mjs`, then regenerate and commit the output.
@@ -43,3 +45,7 @@ The original portfolio content, existing external project links and existing Goa
 ## Deployment
 
 GitHub Pages deploys the portfolio from the `main` branch. A successful merge to `main` should trigger its existing Pages workflow. Check the GitHub Pages deployment before claiming the live site has updated.
+
+## Experiments with interactive artifacts
+
+Projects can optionally set `layout: "essay"` and an `embeds` array in `projects.json`. The generator adds a full-width artifact section with sandboxed same-site iframes and separate full-page links, while keeping existing project pages unchanged. Review any externally sourced scripts in uploaded HTML before publishing. The AeroReach manual and interactive viewer are **concept/prototype materials, not validated manufacturing instructions**.
