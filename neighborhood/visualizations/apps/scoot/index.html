@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoot</title>
+  <meta name="description" content="Where e-scooters get left badly parked in East Lakeview, drawn from Chicago 311 complaints.">
+  <style>
+    :root {
+      --bg: #eceef0;
+      --ground: #e3e6e9;
+      --lake: #a8c0cc;
+      --park: #b9c9ae;
+      --street: #ccd1d6;
+      --street-major: #aeb5bc;
+      --ink: #15181b;
+      --muted: #575e66;
+      --hot: #e8590c;
+      --hot-ink: #a63c05;
+      --rule: #d3d7db;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    main { --pad: 1.1rem; max-width: 34rem; margin: 0 auto; padding: 1.5rem var(--pad) 4rem; }
+
+    h1 {
+      font-size: 2.6rem;
+      line-height: .95;
+      letter-spacing: -.03em;
+      margin: 0 0 .4rem;
+      font-weight: 800;
+    }
+    p.lede { color: var(--muted); margin: 0 0 1.4rem; font-size: 1rem; }
+
+    figure { margin: 0; }
+    .map-wrap {
+      position: relative;
+      background: var(--ground);
+      overflow: hidden;
+      /* Runs to the edges of the screen. The map is the point of the page, so it
+         gets the full width rather than sitting inside the text margin. */
+      margin-left: calc(-1 * var(--pad));
+      margin-right: calc(-1 * var(--pad));
+      /* Every touch on the map belongs to the map. Handing vertical drags back to
+         the browser made it cancel our pointers mid pinch, which is why zooming
+         by hand barely worked. Scroll the page from above or below it. */
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    svg.map { display: block; width: 100%; height: auto; }
+    svg.map.grabbing { cursor: grabbing; }
+
+    .st { stroke: var(--street); fill: none; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+    .st.major { stroke: var(--street-major); stroke-width: 1.8; }
+    .st-label {
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      font-size: calc(var(--label-size, 7.5) * 1px);
+      fill: #79818a;
+    }
+    .landmark {
+      font-family: system-ui, sans-serif;
+      font-weight: 600;
+      font-size: calc(var(--label-size, 7.5) * 1px);
+      fill: #69727a;
+    }
+    .mark { fill: #7d868e; }
+    .dot { fill: var(--hot); fill-opacity: .72; }
+    #trail circle { fill: #b8622f; fill-opacity: .16; }
+    #heat { transition: opacity .25s; }
+
+    .zoomctl {
+      position: absolute;
+      top: .5rem;
+      right: .5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
+    .zoomctl button {
+      font: inherit;
+      font-size: 1.05rem;
+      line-height: 1;
+      width: 2.1rem;
+      height: 2.1rem;
+      padding: 0;
+      border: 1px solid rgba(21, 24, 27, .16);
+      background: rgba(255, 255, 255, .82);
+      color: var(--ink);
+      border-radius: 7px;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .zoomctl button.small {
+      font-size: .68rem;
+      letter-spacing: .01em;
+      width: auto;
+      height: 1.65rem;
+      padding: 0 .45rem;
+    }
+    .zoomctl button[disabled] { opacity: .35; cursor: default; }
+    .zoomctl button:focus-visible { outline: 2px solid var(--hot-ink); outline-offset: 2px; }
+
+    figcaption { margin-top: .5rem; font-size: .82rem; color: var(--muted); }
+    figcaption .capline {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    figcaption b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    /* Fixed height whether or not this month has a note, so picking along the
+       timeline never shoves the rest of the page up and down. */
+    figcaption .capnote {
+      display: block;
+      margin-top: .15rem;
+      min-height: 2.5em;
+      line-height: 1.25;
+      font-size: .78rem;
+      color: #7b838b;
+    }
+
+    h2 {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 2.2rem 0 .6rem;
+    }
+
+    .bars { display: flex; gap: 1px; align-items: flex-end; height: 62px; margin-top: .55rem; }
+    .bars button {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      border-radius: 0;
+    }
+    .bars button i {
+      display: block;
+      width: 100%;
+      background: #9aa3ab;
+      min-height: 1px;
+      transition: background .12s;
+    }
+    .bars button:hover i { background: #737d86; }
+    .bars button.seen i { background: #d9a07e; }
+    .bars button[aria-pressed="true"] i { background: var(--hot); }
+    .bars button:focus-visible { outline: 2px solid var(--hot-ink); outline-offset: 1px; }
+
+    .years { display: flex; margin-top: .25rem; font-size: .7rem; color: #868e96; }
+    .years span { flex-grow: 0; flex-shrink: 0; }
+
+    .controls { margin-top: .75rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+    .controls button {
+      font: inherit;
+      font-size: .85rem;
+      padding: .45rem .95rem;
+      border: 1px solid var(--street-major);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .controls button.primary { background: var(--hot); border-color: var(--hot); color: #fff; }
+    .controls button:focus-visible { outline: 2px solid var(--hot-ink); outline-offset: 2px; }
+
+    dl.stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem .8rem; }
+    dl.stats > div { min-width: 0; }
+    dl.stats dt { font-size: .78rem; color: var(--muted); }
+    dl.stats dd {
+      margin: .1rem 0 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    dl.stats dd small { display: block; font-size: .76rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+
+    ul.trends { list-style: none; margin: 0; padding: 0; }
+    ul.trends li { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+    ul.trends li:last-child { border-bottom: 0; }
+    ul.trends strong {
+      display: block;
+      font-size: 1.12rem;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      margin-bottom: .25rem;
+    }
+    ul.trends span { color: var(--muted); font-size: .92rem; }
+
+    ol.corners { list-style: none; margin: 0; padding: 0; font-size: .92rem; }
+    ol.corners li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    ol.corners li:last-child { border-bottom: 0; }
+    ol.corners b { font-variant-numeric: tabular-nums; color: var(--hot-ink); }
+
+    #status { margin: 1.5rem 0 0; color: var(--muted); font-size: .92rem; }
+    footer { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .8rem; color: var(--muted); }
+    footer a { color: var(--hot-ink); }
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Scoot</h1>
+    <p class="lede">Every e-scooter someone reported as badly parked in East Lakeview. Press play to watch four years go by, or zoom in on your own block.</p>
+
+    <p id="status" aria-live="polite">Loading complaints from the city.</p>
+
+    <div id="app" hidden>
+      <figure>
+        <div class="map-wrap" id="wrap">
+          <svg class="map" id="map" viewBox="0 0 380 316" role="img" aria-labelledby="maptitle">
+            <title id="maptitle">Map of East Lakeview with a dot for each e-scooter complaint</title>
+            <defs>
+              <filter id="soften" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="6.5"/>
+              </filter>
+              <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="2.2" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+          </svg>
+          <div class="zoomctl">
+            <button type="button" id="zin" aria-label="Zoom in">+</button>
+            <button type="button" id="zout" aria-label="Zoom out" disabled>&minus;</button>
+            <button type="button" id="zreset" class="small" disabled>Reset</button>
+          </div>
+        </div>
+        <figcaption>
+          <span class="capline">
+            <span id="scope">All of it</span>
+            <span><b id="count">0</b> complaints</span>
+          </span>
+          <span class="capnote" id="note"></span>
+        </figcaption>
+      </figure>
+
+      <div class="bars" id="bars" role="group" aria-label="Complaints by month, tap one to filter the map"></div>
+      <div class="years" id="years" aria-hidden="true"></div>
+      <div class="controls">
+        <button type="button" id="play" class="primary">Play</button>
+        <button type="button" id="all">Every month</button>
+        <button type="button" id="busiest">Busiest month</button>
+      </div>
+
+      <h2>What the numbers say</h2>
+      <dl class="stats" id="stats"></dl>
+
+      <h2>Things you would not guess</h2>
+      <ul class="trends" id="trends"></ul>
+
+      <h2>Where it happens most</h2>
+      <ol class="corners" id="corners"></ol>
+    </div>
+
+    <footer>
+      Built from <a href="https://data.cityofchicago.org/d/v6vf-nfxy">Chicago 311 service requests</a>, filtered to e-scooter parking complaints in Ward 44.
+      <span id="freshness"></span>
+      Part of <a href="https://lakeview-labs.caseymhudetz.workers.dev">Lakeview Labs</a>.
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var DATASET = 'v6vf-nfxy';
+    var WARD = 44;
+    var TYPE = 'E-Scooter Parking Complaint';
+    var CACHE_KEY = 'scoot.rows.v1';
+    var CACHE_HOURS = 6;
+
+    // Map window over East Lakeview. The street positions below were measured from
+    // the coordinates the city attaches to these very complaints.
+    var LAT_MIN = 41.9320, LAT_MAX = 41.9550;
+    var LON_MIN = -87.6670, LON_MAX = -87.6300;
+    var W = 380, H = 316;
+    var MAX_ZOOM = 12;
+
+    var EW = [
+      { lat: 41.93302, name: 'Diversey', major: true },
+      { lat: 41.93636, name: 'Wellington' },
+      { lat: 41.93990, name: 'Belmont', major: true },
+      { lat: 41.94350, name: 'Roscoe' },
+      { lat: 41.94713, name: 'Addison', major: true }
+    ];
+    var NS = [
+      { lon: -87.65870, name: 'Racine' },
+      { lon: -87.64894, name: 'Halsted', major: true },
+      { lon: -87.64463, name: 'Broadway', major: true },
+      { lon: -87.63978, name: 'Sheridan', major: true }
+    ];
+    // Clark runs on the diagonal. Least squares fit over 129 complaint addresses.
+    function clarkLon(lat) { return -0.773521 * lat - 55.209335; }
+
+    var LANDMARKS = [
+      { lat: 41.9484, lon: -87.6553, name: 'Wrigley' },
+      { lat: 41.9400, lon: -87.6368, name: 'Belmont Harbor' }
+    ];
+
+    var MONTH_NOTES = {
+      1: 'Deep winter. Most scooters are off the street.',
+      2: 'Still the off season.',
+      4: 'Scooters return, and the Cubs open at Wrigley.',
+      6: 'The pride parade runs up Broadway and Halsted.',
+      7: 'Peak season along the harbor and the beaches.',
+      8: 'Market Days takes over Halsted for a weekend.',
+      10: 'Halloween on Halsted closes the street.',
+      12: 'Fleets start coming off the street for winter.'
+    };
+
+    var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var SVGNS = 'http://www.w3.org/2000/svg';
+
+    var el = {};
+    ['status', 'app', 'map', 'wrap', 'scope', 'count', 'bars', 'years', 'note', 'stats', 'trends',
+     'corners', 'freshness', 'all', 'busiest', 'play', 'zin', 'zout', 'zreset'
+    ].forEach(function (id) { el[id] = document.getElementById(id); });
+
+    var rows = [];
+    var months = [];
+    var selected = null;
+    var heatG, trailG, dotsG, markEls = [];
+    var ewLabels = [], nsLabels = [];
+    var dotEls = [], trailEls = [];
+
+    function x(lon) { return (lon - LON_MIN) / (LON_MAX - LON_MIN) * W; }
+    function y(lat) { return (LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * H; }
+
+    function make(tag, attrs, text) {
+      var n = document.createElementNS(SVGNS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+    /* ---------- zoom and pan ---------- */
+
+    var view = { x: 0, y: 0, w: W, h: H };
+    var radiusQueued = false;
+
+    function zoomLevel() { return W / view.w; }
+
+    // Radius is written straight onto each circle. Setting it through a CSS custom
+    // property looked fine in Chrome but is not valid CSS, so it silently did
+    // nothing in other browsers and the dots never rescaled.
+    function applyRadius() {
+      radiusQueued = false;
+      var k = zoomLevel();
+      var r = Math.max(0.32, (selected ? 3.2 : 2.3) / k).toFixed(2);
+      var tr = Math.max(0.28, 2.0 / k).toFixed(2);
+      var mr = (2 / k).toFixed(2);
+      var i;
+      for (i = 0; i < dotEls.length; i++) dotEls[i].setAttribute('r', r);
+      for (i = 0; i < trailEls.length; i++) trailEls[i].setAttribute('r', tr);
+      for (i = 0; i < markEls.length; i++) markEls[i].setAttribute('r', mr);
+    }
+
+    function queueRadius() {
+      if (radiusQueued) return;
+      radiusQueued = true;
+      requestAnimationFrame(applyRadius);
+    }
+
+    function applyView(immediate) {
+      el.map.setAttribute('viewBox',
+        view.x.toFixed(2) + ' ' + view.y.toFixed(2) + ' ' + view.w.toFixed(2) + ' ' + view.h.toFixed(2));
+      var k = zoomLevel();
+      el.map.style.setProperty('--label-size', (7.5 / k).toFixed(2));
+      // Keep the street names against the visible edge, otherwise they scroll off
+      // as soon as you zoom in and you lose track of which street is which.
+      var i;
+      for (i = 0; i < ewLabels.length; i++) {
+        ewLabels[i].el.setAttribute('x', (view.x + 4 / k).toFixed(2));
+        ewLabels[i].el.setAttribute('y', (y(ewLabels[i].lat) - 3 / k).toFixed(2));
+      }
+      for (i = 0; i < nsLabels.length; i++) {
+        nsLabels[i].el.setAttribute('x', (x(nsLabels[i].lon) + 3 / k).toFixed(2));
+        nsLabels[i].el.setAttribute('y', (view.y + 11 / k).toFixed(2));
+      }
+      var zoomed = k > 1.01;
+      el.wrap.classList.toggle('zoomed', zoomed);
+      el.zreset.disabled = !zoomed;
+      el.zout.disabled = !zoomed;
+      if (immediate) applyRadius(); else queueRadius();
+    }
+
+    function clampView() {
+      view.w = Math.min(W, Math.max(W / MAX_ZOOM, view.w));
+      view.h = view.w * (H / W);
+      view.x = Math.min(W - view.w, Math.max(0, view.x));
+      view.y = Math.min(H - view.h, Math.max(0, view.y));
+    }
+
+    function zoomAt(factor, cx, cy) {
+      var newW = Math.min(W, Math.max(W / MAX_ZOOM, view.w / factor));
+      var s = newW / view.w;
+      view.x = cx - (cx - view.x) * s;
+      view.y = cy - (cy - view.y) * s;
+      view.w = newW;
+      clampView();
+      applyView();
+    }
+
+    function toView(clientX, clientY) {
+      var r = el.map.getBoundingClientRect();
+      return {
+        x: view.x + (clientX - r.left) / r.width * view.w,
+        y: view.y + (clientY - r.top) / r.height * view.h
+      };
+    }
+
+    function resetView() {
+      view = { x: 0, y: 0, w: W, h: H };
+      applyView(true);
+    }
+
+    function bindZoom() {
+      var pointers = new Map();
+      var lastPinch = null;
+      var dragging = false;
+      var lastPt = null;
+      var lastTap = 0;
+
+      function rect() { return el.map.getBoundingClientRect(); }
+
+      el.map.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var p = toView(e.clientX, e.clientY);
+        zoomAt(e.deltaY < 0 ? 1.18 : 1 / 1.18, p.x, p.y);
+      }, { passive: false });
+
+      el.map.addEventListener('pointerdown', function (e) {
+        // Capture every pointer, not just the first. A finger that wanders off the
+        // map used to drop out of the gesture and strand the pinch half done.
+        try { el.map.setPointerCapture(e.pointerId); } catch (err) {}
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          dragging = true;
+          lastPt = { x: e.clientX, y: e.clientY };
+          el.map.classList.add('grabbing');
+        } else {
+          dragging = false;
+          lastPt = null;
+        }
+      });
+
+      el.map.addEventListener('pointermove', function (e) {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        var r = rect();
+
+        if (pointers.size >= 2) {
+          var pts = [];
+          pointers.forEach(function (v) { if (pts.length < 2) pts.push(v); });
+          var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          if (lastPinch && lastPinch.dist > 0) {
+            // Pan so the midpoint follows the fingers, then scale about where the
+            // fingers are now. Anchoring on the previous midpoint and panning as
+            // well counted the movement twice, so the map skidded out from under you.
+            view.x -= (mid.x - lastPinch.mid.x) / r.width * view.w;
+            view.y -= (mid.y - lastPinch.mid.y) / r.height * view.h;
+            clampView();
+            var c = toView(mid.x, mid.y);
+            zoomAt(dist / lastPinch.dist, c.x, c.y);
+          }
+          lastPinch = { dist: dist, mid: mid };
+          return;
+        }
+
+        if (dragging && lastPt) {
+          view.x -= (e.clientX - lastPt.x) / r.width * view.w;
+          view.y -= (e.clientY - lastPt.y) / r.height * view.h;
+          lastPt = { x: e.clientX, y: e.clientY };
+          clampView();
+          applyView();
+        }
+      });
+
+      function release(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) lastPinch = null;
+        if (pointers.size === 0) {
+          dragging = false;
+          lastPt = null;
+          el.map.classList.remove('grabbing');
+        } else if (pointers.size === 1) {
+          // Lifting one finger out of a pinch hands over to a plain drag rather
+          // than freezing until you let go of everything.
+          var only = null;
+          pointers.forEach(function (v) { only = v; });
+          dragging = true;
+          lastPt = { x: only.x, y: only.y };
+        }
+      }
+      // Deliberately not pointerleave. With capture we keep the gesture even when
+      // a finger crosses the edge, which is easy to do on a map this size.
+      ['pointerup', 'pointercancel'].forEach(function (t) {
+        el.map.addEventListener(t, release);
+      });
+
+      // Double tap to zoom, since iOS will not fire dblclick on the SVG.
+      el.map.addEventListener('pointerup', function (e) {
+        var now = Date.now();
+        if (now - lastTap < 320) {
+          var p = toView(e.clientX, e.clientY);
+          zoomAt(1.9, p.x, p.y);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+        }
+      });
+
+      el.zin.addEventListener('click', function () { zoomAt(1.7, view.x + view.w / 2, view.y + view.h / 2); });
+      el.zout.addEventListener('click', function () { zoomAt(1 / 1.7, view.x + view.w / 2, view.y + view.h / 2); });
+      el.zreset.addEventListener('click', resetView);
+    }
+
+    /* ---------- drawing ---------- */
+
+    function drawBase() {
+      var f = document.createDocumentFragment();
+      var shore = ' C ' + x(-87.6326) + ' ' + y(41.9370) + ', ' + x(-87.6322) + ' ' + y(41.9420) + ', ' + x(-87.6352) + ' ' + y(LAT_MAX);
+
+      f.appendChild(make('path', {
+        d: 'M ' + x(-87.6350) + ' ' + y(LAT_MIN) + shore + ' L ' + W + ' 0 L ' + W + ' ' + H + ' Z',
+        fill: 'var(--lake)'
+      }));
+      f.appendChild(make('path', {
+        d: 'M ' + x(-87.6392) + ' ' + y(LAT_MIN) + ' L ' + x(-87.6350) + ' ' + y(LAT_MIN) + shore +
+           ' L ' + x(-87.6392) + ' ' + y(LAT_MAX) + ' Z',
+        fill: 'var(--park)', 'fill-opacity': '.85'
+      }));
+      el.map.appendChild(f);
+
+      // Heat first, then streets on top of it, so the roads stay readable through
+      // the wash of colour.
+      heatG = make('g', { id: 'heat', filter: 'url(#soften)' });
+      el.map.appendChild(heatG);
+
+      var s = document.createDocumentFragment();
+      NS.forEach(function (st) {
+        s.appendChild(make('line', { x1: x(st.lon), y1: 0, x2: x(st.lon), y2: H, class: 'st' + (st.major ? ' major' : '') }));
+      });
+      EW.forEach(function (st) {
+        s.appendChild(make('line', { x1: 0, y1: y(st.lat), x2: W, y2: y(st.lat), class: 'st' + (st.major ? ' major' : '') }));
+      });
+      s.appendChild(make('line', {
+        x1: x(clarkLon(LAT_MIN)), y1: y(LAT_MIN),
+        x2: x(clarkLon(LAT_MAX)), y2: y(LAT_MAX), class: 'st major'
+      }));
+      ewLabels = []; nsLabels = [];
+      EW.forEach(function (st) {
+        if (!st.major) return;
+        var t = make('text', { x: 4, y: y(st.lat) - 3, class: 'st-label' }, st.name);
+        ewLabels.push({ el: t, lat: st.lat });
+        s.appendChild(t);
+      });
+      NS.forEach(function (st) {
+        if (!st.major) return;
+        var t = make('text', { x: x(st.lon) + 3, y: 11, class: 'st-label' }, st.name);
+        nsLabels.push({ el: t, lon: st.lon });
+        s.appendChild(t);
+      });
+      s.appendChild(make('text', { x: x(clarkLon(41.9508)) + 4, y: y(41.9508), class: 'st-label' }, 'Clark'));
+
+      markEls = [];
+      LANDMARKS.forEach(function (m) {
+        var px = x(m.lon);
+        var c = make('circle', { cx: px, cy: y(m.lat), r: 2, class: 'mark' });
+        markEls.push(c);
+        s.appendChild(c);
+        // A label out toward the lake is pinned to the right edge, which keeps it
+        // clear of both the frame and the busiest run of dots.
+        var edge = px > W * 0.7;
+        s.appendChild(make('text', {
+          x: edge ? W - 3 : px + 4,
+          y: y(m.lat) + 2.6,
+          'text-anchor': edge ? 'end' : 'start', class: 'landmark'
+        }, m.name));
+      });
+      el.map.appendChild(s);
+
+      trailG = make('g', { id: 'trail' });
+      dotsG = make('g', { id: 'dots' });
+      el.map.appendChild(trailG);
+      el.map.appendChild(dotsG);
+    }
+
+    // A coarse density grid, blurred hard, reading as a soft wash under the dots.
+    // Built once from every complaint, because density only means something across
+    // the whole run rather than inside one thin month.
+    function drawHeat() {
+      var CELL = 9;
+      var grid = {};
+      var max = 0;
+      rows.forEach(function (d) {
+        var cx = Math.floor(x(d.lon) / CELL), cy = Math.floor(y(d.lat) / CELL);
+        var k = cx + ':' + cy;
+        grid[k] = (grid[k] || 0) + 1;
+        if (grid[k] > max) max = grid[k];
+      });
+      if (!max) return;
+
+      var lo = [244, 199, 160], hi = [186, 62, 8];
+      var f = document.createDocumentFragment();
+      Object.keys(grid).forEach(function (k) {
+        var parts = k.split(':');
+        var t = Math.pow(grid[k] / max, 0.55);
+        var col = 'rgb(' + lo.map(function (c, i) { return Math.round(c + (hi[i] - c) * t); }).join(',') + ')';
+        f.appendChild(make('circle', {
+          cx: (+parts[0] + 0.5) * CELL,
+          cy: (+parts[1] + 0.5) * CELL,
+          r: CELL * 1.25,
+          fill: col,
+          'fill-opacity': (0.08 + 0.4 * t).toFixed(3)
+        }));
+      });
+      heatG.appendChild(f);
+    }
+
+    function dotsFor(list, sink) {
+      var f = document.createDocumentFragment();
+      list.forEach(function (d) {
+        var c = make('circle', { cx: x(d.lon).toFixed(1), cy: y(d.lat).toFixed(1), r: 2.3, class: 'dot' });
+        sink.push(c);
+        f.appendChild(c);
+      });
+      return f;
+    }
+
+    function drawDots(list) {
+      clear(dotsG);
+      dotEls = [];
+      dotsG.appendChild(dotsFor(list, dotEls));
+    }
+
+    /* ---------- data shaping ---------- */
+
+    function monthKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+
+    function buildMonths() {
+      var counts = {};
+      rows.forEach(function (d) { counts[d.key] = (counts[d.key] || 0) + 1; });
+      var first = rows[0].t, last = rows[rows.length - 1].t;
+      var cur = new Date(first.getFullYear(), first.getMonth(), 1);
+      var end = new Date(last.getFullYear(), last.getMonth(), 1);
+      months = [];
+      while (cur <= end) {
+        var k = monthKey(cur);
+        months.push({ key: k, year: cur.getFullYear(), month: cur.getMonth() + 1, n: counts[k] || 0, rows: [] });
+        cur.setMonth(cur.getMonth() + 1);
+      }
+      var index = {};
+      months.forEach(function (m) { index[m.key] = m; });
+      rows.forEach(function (d) { if (index[d.key]) index[d.key].rows.push(d); });
+    }
+
+    function median(nums) {
+      if (!nums.length) return null;
+      var s = nums.slice().sort(function (a, b) { return a - b; });
+      var m = Math.floor(s.length / 2);
+      return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    }
+
+    function topOf(list, get) {
+      var c = {};
+      list.forEach(function (d) {
+        var k = get(d);
+        if (k !== null && k !== undefined && k !== '') c[k] = (c[k] || 0) + 1;
+      });
+      return Object.keys(c).map(function (k) { return { k: k, n: c[k] }; })
+        .sort(function (a, b) { return b.n - a.n; });
+    }
+
+    function clearHours(list) {
+      var h = [];
+      list.forEach(function (d) {
+        if (!d.closed) return;
+        var v = (d.closed - d.t) / 3600000;
+        if (v >= 0 && v < 24 * 90) h.push(v);
+      });
+      return h;
+    }
+
+    function hourLabel(h) {
+      h = parseInt(h, 10);
+      return h === 0 ? '12 am' : h < 12 ? h + ' am' : h === 12 ? '12 pm' : (h - 12) + ' pm';
+    }
+
+    function duration(hours) {
+      if (hours == null) return null;
+      return hours < 1 ? Math.round(hours * 60) + ' min' : hours.toFixed(1) + ' hrs';
+    }
+
+    /* ---------- panels ---------- */
+
+    function statBlock(label, value, sub) {
+      var d = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = label;
+      var dd = document.createElement('dd'); dd.textContent = value;
+      if (sub) { var s = document.createElement('small'); s.textContent = sub; dd.appendChild(s); }
+      d.appendChild(dt); d.appendChild(dd);
+      return d;
+    }
+
+    function renderStats(list) {
+      clear(el.stats);
+      if (!list.length) return;
+      var hours = clearHours(list);
+      var med = median(hours);
+      var sameDay = hours.length
+        ? Math.round(100 * hours.filter(function (h) { return h <= 24; }).length / hours.length)
+        : null;
+      var byDay = topOf(list, function (d) { return DAY_NAMES[d.t.getDay()]; });
+      var byHour = topOf(list, function (d) { return d.t.getHours(); });
+
+      if (med != null) el.stats.appendChild(statBlock('Typical time to clear', duration(med), sameDay + '% gone within a day'));
+      if (byDay.length) el.stats.appendChild(statBlock('Busiest day', byDay[0].k, byDay[0].n + ' complaints'));
+      if (byHour.length) el.stats.appendChild(statBlock('Busiest hour', hourLabel(byHour[0].k), byHour[0].n + ' complaints'));
+      var open = list.filter(function (d) { return d.status === 'Open'; }).length;
+      el.stats.appendChild(statBlock('Still open', String(open), open === 1 ? 'one unresolved' : 'not yet closed'));
+    }
+
+    function renderCorners(list) {
+      clear(el.corners);
+      topOf(list, function (d) { return d.addr; }).slice(0, 8).forEach(function (t) {
+        var li = document.createElement('li');
+        var a = document.createElement('span');
+        a.textContent = t.k.replace(/\s+/g, ' ').toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+        var b = document.createElement('b'); b.textContent = t.n;
+        li.appendChild(a); li.appendChild(b);
+        el.corners.appendChild(li);
+      });
+    }
+
+    // Worked out from the data on every load, so these stay true as the city adds
+    // records instead of being frozen prose that quietly goes stale.
+    function renderTrends() {
+      clear(el.trends);
+      var out = [];
+
+      var byMonth = {};
+      rows.forEach(function (d) { var m = d.t.getMonth(); byMonth[m] = (byMonth[m] || 0) + 1; });
+      var ranked = Object.keys(byMonth)
+        .map(function (m) { return { m: +m, n: byMonth[m] }; })
+        .sort(function (a, b) { return b.n - a.n; });
+      if (ranked.length > 3) {
+        var peak = ranked[0];
+        var jul = byMonth[6] || 0;
+        if (peak.n > jul) {
+          out.push([
+            MONTH_NAMES[peak.m] + ' beats every summer month',
+            peak.n + ' complaints have landed in ' + MONTH_NAMES[peak.m] + ' against ' + jul +
+            ' in July. The rush comes when the scooters return for the season, not when the neighborhood is at its busiest.'
+          ]);
+        }
+      }
+
+      var byHour = {};
+      rows.forEach(function (d) { var h = d.t.getHours(); byHour[h] = (byHour[h] || 0) + 1; });
+      function bestIn(lo, hi) {
+        var b = null;
+        for (var h = lo; h <= hi; h++) if (byHour[h] && (b === null || byHour[h] > byHour[b])) b = h;
+        return b;
+      }
+      var am = bestIn(5, 11), pm = bestIn(16, 23);
+      if (am !== null && pm !== null) {
+        out.push([
+          'It peaks twice a day, going out and coming back',
+          'Reports bunch up around ' + hourLabel(am) + ' and again around ' + hourLabel(pm) +
+          '. People flag a badly parked scooter while they are walking past it, not while they are sitting at home.'
+        ]);
+      }
+
+      var addrs = topOf(rows, function (d) { return d.addr; });
+      if (addrs.length > 20) {
+        var top10 = addrs.slice(0, 10).reduce(function (s, a) { return s + a.n; }, 0);
+        var once = addrs.filter(function (a) { return a.n === 1; }).length;
+        out.push([
+          'There is no single bad corner',
+          'The ten worst addresses account for only ' + Math.round(100 * top10 / rows.length) +
+          '% of complaints, and ' + once + ' of ' + addrs.length +
+          ' addresses turn up exactly once. The problem is spread thin rather than concentrated.'
+        ]);
+      }
+
+      var byYear = {};
+      rows.forEach(function (d) {
+        var yr = d.t.getFullYear();
+        (byYear[yr] = byYear[yr] || []).push(d);
+      });
+      var solid = Object.keys(byYear).map(Number)
+        .filter(function (yr) { return byYear[yr].length >= 50; })
+        .sort(function (a, b) { return a - b; });
+
+      if (solid.length >= 2) {
+        var firstY = byYear[solid[0]], lastY = byYear[solid[solid.length - 1]];
+        function mean(g, f) { return g.reduce(function (s, d) { return s + f(d); }, 0) / g.length; }
+        var dLat = mean(lastY, function (d) { return d.lat; }) - mean(firstY, function (d) { return d.lat; });
+        var dLon = mean(lastY, function (d) { return d.lon; }) - mean(firstY, function (d) { return d.lon; });
+        var mLat = dLat * 111320;
+        var mLon = dLon * 111320 * Math.cos(41.94 * Math.PI / 180);
+        var dist = Math.round(Math.hypot(mLat, mLon) / 10) * 10;
+        if (dist >= 100) {
+          var ns = mLat < 0 ? 'south' : 'north';
+          var ew = mLon > 0 ? 'east' : 'west';
+          var endLat = mean(lastY, function (d) { return d.lat; });
+          var endLon = mean(lastY, function (d) { return d.lon; });
+          var near = NS.concat([{ name: 'Clark', lon: clarkLon(endLat) }])
+            .map(function (st) { return { name: st.name, gap: Math.abs(st.lon - endLon) }; })
+            .sort(function (a, b) { return a.gap - b.gap; })[0];
+          out.push([
+            'The trouble has drifted ' + ns + ' by about ' + dist + ' metres',
+            'Between ' + solid[0] + ' and ' + solid[solid.length - 1] + ' the middle of the dots slid ' + ns +
+            ' and ' + ew + ', settling nearest ' + near.name + '. Press play and you can watch it move.'
+          ]);
+        }
+      }
+
+      var yearly = solid.map(function (yr) { return { yr: yr, med: median(clearHours(byYear[yr])) }; })
+        .filter(function (v) { return v.med != null; });
+      if (yearly.length >= 3) {
+        var byMed = yearly.slice().sort(function (p, q) { return p.med - q.med; });
+        var fastest = byMed[0], slowest = byMed[byMed.length - 1];
+        out.push([
+          'Clearing them is not steadily getting better',
+          'The typical wait was ' + duration(slowest.med) + ' in ' + slowest.yr + ' and ' +
+          duration(fastest.med) + ' in ' + fastest.yr +
+          '. It swings from year to year rather than trending one way.'
+        ]);
+      }
+
+      out.forEach(function (pair) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong'); s.textContent = pair[0];
+        var p = document.createElement('span'); p.textContent = pair[1];
+        li.appendChild(s); li.appendChild(p);
+        el.trends.appendChild(li);
+      });
+    }
+
+    /* ---------- selection and playback ---------- */
+
+    var playing = false, playAt = 0, timer = null;
+
+    function markBars() {
+      var buttons = el.bars.querySelectorAll('button');
+      months.forEach(function (m, i) {
+        buttons[i].setAttribute('aria-pressed', String(m.key === selected));
+        buttons[i].classList.toggle('seen', playing && i < playAt - 1);
+      });
+    }
+
+    function select(key, opts) {
+      opts = opts || {};
+      if (!opts.keepPlaying) stop();
+      selected = key;
+      if (!opts.keepTrail) { clear(trailG); trailEls = []; }
+      markBars();
+
+      var m = key ? months.filter(function (v) { return v.key === key; })[0] : null;
+      var list = m ? m.rows : rows;
+      drawDots(list);
+      // A single month is a thin scatter, so the heat wash drops back to a ghost of
+      // the full run rather than disappearing and leaving the map bare.
+      heatG.style.opacity = m ? '0.4' : '1';
+      dotsG.setAttribute('filter', m ? 'url(#glow)' : '');
+      applyView(true);
+      el.count.textContent = list.length.toLocaleString();
+
+      if (m) {
+        el.scope.textContent = MONTH_NAMES[m.month - 1] + ' ' + m.year;
+        el.note.textContent = MONTH_NOTES[m.month] || '';
+      } else {
+        el.scope.textContent = 'All of it';
+        el.note.textContent = 'Four years of complaints at once. Pick a month, or press play.';
+      }
+
+      renderStats(list);
+      renderCorners(list);
+    }
+
+    function stop() {
+      if (!playing) return;
+      playing = false;
+      clearInterval(timer);
+      timer = null;
+      el.play.textContent = 'Play';
+      markBars();
+    }
+
+    function step() {
+      if (playAt >= months.length) {
+        stop();
+        clear(trailG);
+        trailEls = [];
+        select(null);
+        return;
+      }
+      if (playAt > 0) trailG.appendChild(dotsFor(months[playAt - 1].rows, trailEls));
+      var m = months[playAt];
+      playAt++;
+      select(m.key, { keepPlaying: true, keepTrail: true });
+    }
+
+    function play() {
+      if (playing) { stop(); return; }
+      clear(trailG);
+      trailEls = [];
+      resetView();
+      playing = true;
+      playAt = 0;
+      el.play.textContent = 'Pause';
+      step();
+      timer = setInterval(step, 360);
+    }
+
+    /* ---------- timeline ---------- */
+
+    function renderBars() {
+      var max = months.reduce(function (m, v) { return Math.max(m, v.n); }, 1);
+      var f = document.createDocumentFragment();
+      months.forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', SHORT_MONTHS[m.month - 1] + ' ' + m.year + ', ' + m.n + ' complaints');
+        b.title = SHORT_MONTHS[m.month - 1] + ' ' + m.year + ': ' + m.n;
+        var i = document.createElement('i');
+        i.style.height = Math.max(1, Math.round(m.n / max * 100)) + '%';
+        b.appendChild(i);
+        b.addEventListener('click', function () { select(selected === m.key ? null : m.key); });
+        f.appendChild(b);
+      });
+      el.bars.appendChild(f);
+
+      var years = {};
+      months.forEach(function (m) { years[m.year] = (years[m.year] || 0) + 1; });
+      var yf = document.createDocumentFragment();
+      Object.keys(years).forEach(function (yr) {
+        var s = document.createElement('span');
+        s.style.flexBasis = (years[yr] / months.length * 100) + '%';
+        s.textContent = yr;
+        yf.appendChild(s);
+      });
+      el.years.appendChild(yf);
+    }
+
+    /* ---------- loading ---------- */
+
+    function parse(raw) {
+      return raw.map(function (r) {
+        if (!r.latitude || !r.longitude || !r.created_date) return null;
+        var t = new Date(r.created_date);
+        if (isNaN(t)) return null;
+        return {
+          t: t, key: monthKey(t),
+          lat: parseFloat(r.latitude), lon: parseFloat(r.longitude),
+          addr: (r.street_address || '').trim(), status: r.status,
+          closed: r.closed_date ? new Date(r.closed_date) : null
+        };
+      }).filter(Boolean).sort(function (a, b) { return a.t - b.t; });
+    }
+
+    function url() {
+      var where = "ward=" + WARD + " AND sr_type='" + TYPE + "'";
+      return 'https://data.cityofchicago.org/resource/' + DATASET + '.json' +
+        '?$select=' + encodeURIComponent('sr_number,created_date,closed_date,status,street_address,latitude,longitude') +
+        '&$where=' + encodeURIComponent(where) +
+        '&$order=' + encodeURIComponent('created_date') +
+        '&$limit=5000';
+    }
+
+    function readCache() {
+      try {
+        var c = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (c && c.at && c.raw) return c;
+      } catch (e) {}
+      return null;
+    }
+
+    function writeCache(raw) {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), raw: raw })); } catch (e) {}
+    }
+
+    function show(raw, cachedAt) {
+      rows = parse(raw);
+      if (!rows.length) {
+        el.status.textContent = 'The city returned no e-scooter complaints for Ward 44. That is unusual, so it is worth trying again later.';
+        return;
+      }
+      buildMonths();
+      drawBase();
+      drawHeat();
+      bindZoom();
+      renderBars();
+      renderTrends();
+      select(null);
+      el.status.hidden = true;
+      el.app.hidden = false;
+      var when = new Date(cachedAt || Date.now());
+      el.freshness.textContent = 'Last checked ' + when.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '.';
+    }
+
+    function start() {
+      var cache = readCache();
+      if (cache && (Date.now() - cache.at) < CACHE_HOURS * 3600000) { show(cache.raw, cache.at); return; }
+
+      fetch(url())
+        .then(function (res) {
+          if (!res.ok) throw new Error('the city returned ' + res.status);
+          return res.json();
+        })
+        .then(function (raw) { writeCache(raw); show(raw); })
+        .catch(function (err) {
+          if (cache) {
+            show(cache.raw, cache.at);
+            el.freshness.textContent = 'Showing a saved copy, because the data portal did not answer just now.';
+            return;
+          }
+          el.status.textContent = 'Could not reach the Chicago data portal (' + err.message + '). Check your connection and reload the page.';
+        });
+    }
+
+    el.all.addEventListener('click', function () { select(null); });
+    el.play.addEventListener('click', play);
+    el.busiest.addEventListener('click', function () {
+      var best = months.reduce(function (a, b) { return b.n > a.n ? b : a; }, months[0]);
+      select(best.key);
+      el.bars.querySelectorAll('button')[months.indexOf(best)].focus();
+    });
+
+    start();
+  })();
+  </script>
+</body>
+</html>

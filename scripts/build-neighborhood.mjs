@@ -23,7 +23,7 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129b">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129c">
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -66,6 +66,21 @@ ${p.embeds.map((e,i)=>`<div class="lab-prototype-block">
 <iframe title="${h(e.title)}" src="${h(e.src)}" class="lab-prototype-frame" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-downloads allow-modals allow-pointer-lock"></iframe>
 </div>`).join("")}
 </section>`:"";
+    const visualizations=p.visualizations?.length?`<section class="lab-viz-gallery" aria-labelledby="viz-gallery-title">
+<h2 id="viz-gallery-title">Explore the maps</h2>
+<p class="lab-viz-lede">Six ways I tried to make the neighborhood more legible. Open a visualization here or explore it on its own page. These are explorations, not evidence of changed city outcomes.</p>
+<div class="lab-viz-list">
+${p.visualizations.map((v,i)=>`<details class="lab-viz-item"${i===1?" open":""}>
+<summary><span class="lab-viz-summary"><strong>${h(v.title)}</strong><span>${h(v.focus)}</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+<div class="lab-viz-content">
+<p>${h(v.description)}</p>
+<div class="lab-viz-links"><a href="${h(v.open||v.src)}" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="${h(v.source)}" target="_blank" rel="noopener noreferrer">Source code</a></div>
+<iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>':'<p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>'}
+</div></details>`).join("")}
+</div>
+</section>`:"";
+    const richContent=Boolean(embeds||visualizations);
     const metrics=p.metrics?.length?`<div class="lab-case-metrics" aria-label="Results so far">${p.metrics.map(m=>`<div class="lab-case-metric"><strong class="lab-metric-value">${h(m.value)}</strong><span class="lab-metric-label">${h(m.label)}</span><small class="lab-metric-note">${h(m.note||"")}</small></div>`).join("")}</div>`:"";
     const evidence=p.evidenceImages?.length?`<div class="lab-case-evidence" aria-label="Original project evidence">${p.evidenceImages.map(e=>`<figure><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer" aria-label="View full size: ${h(e.caption)}"><img src="${h(e.src)}" alt="${h(e.alt)}" loading="lazy" decoding="async"></a><figcaption>${h(e.caption)}</figcaption></figure>`).join("")}</div>`:"";
     const main=`<main class="lab-main" id="main-content"><div class="lab-wrap">
@@ -78,10 +93,11 @@ ${section("Where it began",p.genesis)}
 ${evidence}
 ${section("The experiment",p.experiment)}
 ${section("What happened",p.outcome,true)}
-${embeds?"":section("What comes next",p.next)}
+${richContent?"":section("What comes next",p.next)}
 </div>${aside}</div></article>
 ${embeds}
-${embeds?`<div class="lab-essay-followup">${section("What comes next",p.next)}</div>`:""}
+${visualizations}
+${richContent?`<div class="lab-essay-followup">${section("What comes next",p.next)}</div>`:""}
 <nav class="lab-pagination" aria-label="Experiment navigation">
 <a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
