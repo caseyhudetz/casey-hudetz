@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Bike Crashes — East Lakeview</title>
+<meta name="description" content="Every reported bike crash in East Lakeview since 2018. Track the yearly trend, then see how danger shifts by hour and by day.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12151a; --bg-2:#1b1f27; --bg-3:#282e39;
+  --line:#3d4552; --line-lo:#2a303a;
+  --ink:#f6f4ee; --ink-2:#c6cdd6; --ink-dim:#93a0ac;
+  --day:#ffc233; --night:#5b8dff; --green:#16de6c;
+  --hivis:#ecf50c; --signal:#ff3b30; --amber:#ff9f1c;
+  --water:#0d1820;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Overpass",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button{font-family:inherit;color:inherit}
+.mono{font-family:"Overpass Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--hivis);outline-offset:2px}
+
+/* ============ DESKTOP SHELL ============ */
+#shell{display:grid;grid-template-columns:404px 1fr;height:100dvh;overflow:hidden}
+#rail{background:var(--bg-2);border-right:1px solid var(--line-lo);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+#stage{position:relative;display:flex;flex-direction:column;min-width:0}
+#map{flex:1;width:100%;background:var(--water)}
+.leaflet-container{background:var(--water);font-family:"Overpass",sans-serif}
+
+.mast{padding:24px 26px 20px;border-bottom:1px solid var(--line-lo)}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 11px}
+h1{font-size:29px;line-height:.98;font-weight:900;letter-spacing:-.025em;margin:0 0 12px;text-transform:uppercase}
+.dek{font-size:13px;line-height:1.55;color:var(--ink-2);margin:0;max-width:36ch}
+
+/* ============ MODE SWITCH ============ */
+.modeswitch{display:flex;padding:16px 26px 0;gap:0;border-bottom:1px solid var(--line-lo)}
+.modeswitch button{flex:1;background:none;border:0;border-bottom:2.5px solid transparent;padding:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.01em;color:var(--ink-dim);cursor:pointer;transition:color .15s,border-color .15s;text-transform:uppercase}
+.modeswitch button[aria-selected="true"]{color:var(--ink);border-color:var(--day)}
+
+/* ============ READOUT (the big current-frame answer) ============ */
+.readout{padding:22px 26px;border-bottom:1px solid var(--line-lo);background:linear-gradient(180deg,rgba(255,194,51,.05),transparent 96px)}
+.readout .big{font-size:27px;font-weight:900;letter-spacing:-.02em;line-height:1.02;margin:0}
+.readout .big .accent{color:var(--hivis)}
+.readout .sub{font-family:"Overpass Mono",monospace;font-size:12px;font-weight:600;color:var(--ink-dim);margin:7px 0 0}
+.readout p{font-size:12.5px;line-height:1.5;color:var(--ink-2);margin:11px 0 0}
+.readout b{color:var(--ink);font-weight:700}
+
+/* ============ CONTROL DECK (shared by both modes) ============ */
+.deck{padding:20px 26px;border-bottom:1px solid var(--line-lo)}
+.deck-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.deck-head h2{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0}
+.deck-head .badge{display:flex;align-items:center;gap:6px;font-family:"Overpass Mono",monospace;font-size:11px;font-weight:700;color:var(--ink-2)}
+.deck-head .badge .ic{width:13px;height:13px}
+
+/* histogram / sparkbars */
+.spark{display:flex;align-items:flex-end;gap:2px;height:52px;margin-bottom:7px}
+.spark button{flex:1 1 0;border:0;padding:0;background:var(--bg-3);border-radius:1.5px 1.5px 0 0;min-height:3px;cursor:pointer;transition:background .12s,transform .12s;transform-origin:bottom;position:relative}
+.spark button:hover{transform:scaleY(1.05)}
+.axis{display:flex;justify-content:space-between;font-family:"Overpass Mono",monospace;font-size:9px;color:var(--ink-dim);letter-spacing:.03em;margin-bottom:15px}
+.axis.sparse span{flex:0 0 auto}
+
+/* transport controls */
+.transport{display:grid;grid-template-columns:46px 1fr;gap:15px;align-items:center}
+#play{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--day);background:transparent;color:var(--day);cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+#play:hover{background:var(--day);color:var(--bg)}
+#play svg{width:16px;height:16px;fill:currentColor}
+#scrub{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;margin:0;cursor:pointer;background:var(--bg-3)}
+#scrub.day-tint{background:linear-gradient(90deg,var(--night) 0,#3a4a6b 22%,var(--day) 45%,var(--day) 72%,#6b5a9b 88%,var(--night) 100%)}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--hivis);border:3px solid var(--bg-2);box-shadow:0 0 0 1px var(--hivis);cursor:pointer}
+#scrub::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--hivis);border:3px solid var(--bg-2);box-shadow:0 0 0 1px var(--hivis);cursor:pointer}
+
+/* pattern sub-toggle (hour vs weekday) */
+.subtoggle{display:flex;background:var(--bg);border:1px solid var(--line-lo);border-radius:8px;padding:3px;gap:2px;margin-bottom:18px}
+.subtoggle button{flex:1;padding:9px 4px;border:0;background:transparent;border-radius:6px;font-size:12px;font-weight:700;color:var(--ink-dim);cursor:pointer;transition:background .13s,color .13s}
+.subtoggle button[aria-pressed="true"]{background:var(--bg-3);color:var(--ink)}
+
+/* ============ AREA FILTER ============ */
+.filters{padding:20px 26px;border-bottom:1px solid var(--line-lo)}
+.filters h2{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 11px}
+.segbar{display:flex;background:var(--bg);border:1px solid var(--line-lo);border-radius:8px;padding:3px;gap:2px}
+.segbar button{flex:1;padding:9px 4px;border:0;background:transparent;border-radius:6px;font-size:11.5px;font-weight:700;color:var(--ink-dim);cursor:pointer;transition:background .13s,color .13s;white-space:nowrap}
+.segbar button[aria-pressed="true"]{background:var(--bg-3);color:var(--ink)}
+
+/* ============ WORST PLACES ============ */
+.worst{padding:22px 26px;border-bottom:1px solid var(--line-lo)}
+.worst h2{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 4px}
+.worst .h2sub{font-size:11px;color:var(--ink-dim);margin:0 0 13px;font-weight:400}
+.wp{display:grid;grid-template-columns:24px 1fr auto;gap:13px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line-lo);padding:12px 0;text-align:left;cursor:pointer}
+.wp:first-of-type{border-top:0}
+.wp .rk{font-family:"Overpass Mono",monospace;font-size:16px;font-weight:700;color:var(--line);line-height:1}
+.wp:hover .rk{color:var(--signal)}
+.wp .nm{font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.wp:hover .nm{color:var(--hivis)}
+.wp .mt{font-size:10px;color:var(--ink-dim);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-family:"Overpass Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 5px;border-radius:3px;border:1px solid var(--line)}
+.tag.none{color:#e0b46a;border-color:#5c4d30}
+.tag.ser{color:var(--signal);border-color:rgba(255,59,48,.4);background:rgba(255,59,48,.1)}
+.wp .ct{font-family:"Overpass Mono",monospace;font-size:20px;font-weight:700;line-height:1;text-align:right}
+.wp .ct em{display:block;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.09em;color:var(--ink-dim);margin-top:3px}
+.worst-empty{font-size:12.5px;color:var(--ink-dim);padding:14px 0;line-height:1.5}
+
+/* ============ LEGEND ============ */
+.block{padding:21px 26px;border-bottom:1px solid var(--line-lo)}
+.block h2{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 14px}
+.legend{display:flex;flex-direction:column}
+.lg{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:13px;padding:8px 0;cursor:pointer;border:0;background:none;width:100%;text-align:left;border-bottom:1px solid var(--line-lo)}
+.lg:last-child{border-bottom:0}
+.lg[data-on="false"]{opacity:.32}
+.swatch{height:15px;border-radius:2px;background:var(--bg-3);position:relative;overflow:hidden}
+.swatch::after{content:"";position:absolute;inset:0}
+.sw-prot::after{background:var(--green);border-left:4px solid var(--ink)}
+.sw-buff::after{background:linear-gradient(90deg,var(--hivis) 0 4px,transparent 4px 8px) 0/8px 100% repeat-x,var(--bg-3);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sw-lane::after{background:linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 19px) center/19px 3px repeat-x}
+.sw-green::after{background:linear-gradient(90deg,#84e0ac 0 4px,transparent 4px 10px) center/10px 2.5px repeat-x}
+.sw-shar::after{background:radial-gradient(circle,#a4b3bf 0 1.6px,transparent 1.8px) center/9px 9px repeat}
+.sw-none::after{background:repeating-linear-gradient(135deg,#6e5c3e,#6e5c3e 5px,#544631 5px,#544631 10px)}
+.lg .name{font-size:12.5px;line-height:1.2;color:var(--ink-2)}
+.lg[data-on="true"] .name{color:var(--ink)}
+.lg .ct{font-family:"Overpass Mono",monospace;font-size:12px;font-weight:700;color:var(--ink-dim)}
+.sev{display:flex;flex-direction:column;gap:11px}
+.sv{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--ink-2)}
+.dot{border-radius:50%;flex:0 0 auto}
+
+.caveat{padding:20px 26px;border-bottom:1px solid var(--line-lo);border-left:3px solid var(--day);background:rgba(255,194,51,.05)}
+.caveat h2{color:var(--day);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.caveat p{font-size:12px;line-height:1.6;color:var(--ink-2);margin:0 0 9px}
+.caveat p:last-child{margin-bottom:0}
+.caveat b{color:var(--ink)}
+footer{padding:20px 26px calc(34px + var(--safe-b));font-size:11px;line-height:1.65;color:var(--ink-dim);margin-top:auto}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--ink)}
+
+/* ============ MAP OVERLAYS ============ */
+#status{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:1200;background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:11px 18px;font-family:"Overpass Mono",monospace;font-size:12px;color:var(--ink-2)}
+#status[hidden]{display:none}
+/* the map badge now lives BOTTOM-CENTER, not top-left */
+#mapbadge{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:800;background:rgba(18,21,26,.93);border:1px solid var(--line);border-radius:22px;padding:9px 18px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#mapbadge .ic{width:18px;height:18px;flex:0 0 auto}
+#mapbadge .lab{font-family:"Overpass Mono",monospace;font-size:14px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+#mapbadge .cnt{font-size:11px;color:var(--ink-dim);font-weight:600;border-left:1px solid var(--line);padding-left:10px}
+#mapbadge .cnt b{color:var(--hivis);font-family:"Overpass Mono",monospace}
+.leaflet-popup-content-wrapper{background:var(--bg-2);color:var(--ink);border-radius:7px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.7)}
+.leaflet-popup-tip{background:var(--bg-2);border:1px solid var(--line)}
+.leaflet-popup-content{margin:13px 16px;font-size:12.5px;line-height:1.5}
+.leaflet-popup-close-button{color:var(--ink-dim)!important;top:9px!important;right:9px!important}
+.pop-h{font-weight:900;font-size:13.5px;text-transform:uppercase;margin-bottom:3px}
+.pop-r{display:flex;justify-content:space-between;gap:22px;border-top:1px solid var(--line-lo);margin-top:7px;padding-top:7px}
+.pop-r span:first-child{color:var(--ink-dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
+.pop-r span:last-child{font-family:"Overpass Mono",monospace;font-size:11.5px;text-align:right;color:var(--ink)}
+.leaflet-control-attribution{background:rgba(18,21,26,.9)!important;color:var(--ink-dim)!important;font-size:10px!important}
+.leaflet-control-attribution a{color:var(--ink-2)!important}
+.leaflet-bar a{background:var(--bg-2)!important;color:var(--ink)!important;border-color:var(--line)!important;width:34px!important;height:34px!important;line-height:34px!important}
+.leaflet-bar a:hover{background:var(--bg-3)!important}
+.watermark{font-size:10px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#324c5e;white-space:nowrap;pointer-events:none}
+
+/* ============ MOBILE ============ */
+#m-sheet-handle{display:none}
+@media (max-width:920px){
+  html,body{height:auto;overflow-x:hidden}
+  #shell{display:flex;flex-direction:column;height:auto}
+
+  /* ORDER on mobile: masthead → mode tabs → readout → MAP → controls → rest.
+     The map and its scrubber sit next to each other in normal flow, and the
+     map is capped in height so controls are visible without scrolling. */
+  #rail{border-right:0;overflow:visible;display:contents}
+
+  .mast{order:0;padding:16px 18px 14px;background:var(--bg-2)}
+  h1{font-size:23px;margin-bottom:9px}
+  .dek{font-size:12.5px}
+
+  .modeswitch{order:1;padding:14px 18px 0;background:var(--bg-2);position:sticky;top:0;z-index:20}
+
+  /* readout sits right above the map so the headline answer frames it */
+  .readout{order:2;padding:16px 18px}
+  .readout .big{font-size:21px}
+
+  /* MAP: capped height, not fullscreen, so it shares the viewport with controls */
+  #stage{order:3;height:40vh;min-height:240px;position:relative}
+  #map{height:100%}
+  .leaflet-control-zoom{display:none}
+  .leaflet-control-attribution{font-size:9px!important}
+  #mapbadge{bottom:12px;padding:7px 13px}
+  #mapbadge .lab{font-size:12px}
+  #status{top:10px}
+
+  /* CONTROL DECK: immediately under the map, always reachable */
+  .deck{order:4;padding:16px 18px;background:var(--bg-2);border-top:1px solid var(--line)}
+  .deck-head{margin-bottom:11px}
+  .subtoggle button{padding:12px 4px;font-size:12.5px}
+  .spark{height:48px}
+  #play{width:50px;height:50px}
+  #scrub{height:7px}
+  #scrub::-webkit-slider-thumb{width:24px;height:24px}
+
+  /* everything else scrolls below */
+  .filters{order:5}.worst{order:6}.block{order:7}.caveat{order:8}footer{order:9}
+  .filters,.worst,.block,.caveat{padding-left:18px;padding-right:18px}
+  .segbar button{padding:12px 4px;font-size:12px}
+  footer{padding:18px 18px calc(40px + var(--safe-b))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="shell">
+  <aside id="rail">
+    <div class="mast">
+      <p class="eyebrow">East Lakeview · Chicago · since 2018</p>
+      <h1>Bike crashes,<br>block by block</h1>
+      <p class="dek">Every police-reported bike crash between Diversey, Addison, Racine and the lake. Watch the yearly trend, then see how the danger shifts by hour and by day.</p>
+    </div>
+
+    <div class="modeswitch" role="tablist">
+      <button id="mode-history" role="tab" aria-selected="true">History</button>
+      <button id="mode-pattern" role="tab" aria-selected="false">Time &amp; day</button>
+    </div>
+
+    <div class="readout">
+      <p class="big" id="ro-big">—</p>
+      <p class="sub" id="ro-sub">Loading crash records…</p>
+      <p id="ro-copy"></p>
+    </div>
+
+    <div class="deck">
+      <div class="deck-head">
+        <h2 id="deck-title">Year</h2>
+        <span class="badge" id="deck-badge"></span>
+      </div>
+      <!-- pattern-only sub-toggle -->
+      <div class="subtoggle" id="subtoggle" style="display:none">
+        <button data-view="hour" aria-pressed="true">By hour</button>
+        <button data-view="dow" aria-pressed="false">By day of week</button>
+      </div>
+      <div class="spark" id="spark"></div>
+      <div class="axis" id="axis"></div>
+      <div class="transport">
+        <button id="play" aria-label="Play"><svg id="play-icon" viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></button>
+        <input type="range" id="scrub" min="0" max="1" value="0" step="1" aria-label="Scrub">
+      </div>
+    </div>
+
+    <div class="filters">
+      <h2>Injury severity</h2>
+      <div class="segbar" id="sev-seg">
+        <button data-sev="all" aria-pressed="true">All</button>
+        <button data-sev="2" aria-pressed="true">Serious</button>
+        <button data-sev="1" aria-pressed="true">Minor</button>
+        <button data-sev="0" aria-pressed="true">None</button>
+      </div>
+    </div>
+
+    <div class="worst">
+      <h2>Worst places to ride</h2>
+      <p class="h2sub" id="worst-sub">All years</p>
+      <div id="worst-list"></div>
+    </div>
+
+    <div class="block">
+      <h2>Nearest bike facility to crash</h2>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="block">
+      <h2>Injury severity</h2>
+      <div class="sev">
+        <div class="sv"><span class="dot" style="width:15px;height:15px;background:var(--signal);box-shadow:0 0 0 1.5px rgba(255,255,255,.55)"></span>Incapacitating injury</div>
+        <div class="sv"><span class="dot" style="width:11px;height:11px;background:var(--amber)"></span>Non-incapacitating injury</div>
+        <div class="sv"><span class="dot" style="width:8px;height:8px;background:var(--ink-2)"></span>No injury reported</div>
+      </div>
+    </div>
+
+    <div class="caveat">
+      <h2>Read before you cite</h2>
+      <p>No ridership denominator. This shows where and when crashes happen, not risk per rider. Busier streets and busier hours will show more crashes partly because more people are riding.</p>
+      <p>What holds regardless: the <b>afternoon is the danger window</b>, and the worst street <b>changes between day and night</b>.</p>
+    </div>
+
+    <footer>
+      Crashes: Chicago Traffic Crashes, first-crash-type PEDALCYCLIST, 2018 to present, clipped to East Lakeview (Diversey–Addison, Racine–lake). Lanes: CDOT Bike Routes. Streets &amp; parks: city centerline and park files. Pulled live from the <a href="https://data.cityofchicago.org" target="_blank" rel="noopener">Chicago Data Portal</a>. Only CPD-attended crashes appear, so real totals run higher.
+    </footer>
+  </aside>
+
+  <div id="stage">
+    <div id="map"></div>
+    <div id="status">Pulling live data from the city…</div>
+    <div id="mapbadge" hidden>
+      <span class="ic" id="badge-ic"></span>
+      <span class="lab" id="badge-lab">All years</span>
+      <span class="cnt"><b id="badge-cnt">0</b> shown</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* East Lakeview: Diversey(S)–Addison(N), Racine(W)–Lake(E) */
+const BOX={s:41.9325,n:41.9465,w:-87.6585,e:-87.636};
+const API="https://data.cityofchicago.org/resource/";
+const NEAR_FT=120;
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DAYS_LONG=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+const FAC={
+  "Protected Bike Lane":{sw:"sw-prot",color:"#16de6c",weight:6,dash:null,order:1},
+  "Buffered Bike Lane":{sw:"sw-buff",color:"#ecf50c",weight:4.5,dash:null,order:2},
+  "Bike Lane":{sw:"sw-lane",color:"#f6f4ee",weight:3,dash:"11 7",order:3},
+  "Neighborhood Greenway":{sw:"sw-green",color:"#84e0ac",weight:2.5,dash:"4 7",order:4},
+  "Marked Shared Lane":{sw:"sw-shar",color:"#a4b3bf",weight:2.2,dash:"1 7",order:5},
+  "No bike facility":{sw:"sw-none",color:null,weight:0,dash:null,order:6}
+};
+const STStyle={"1":{color:"#5a646f",weight:3},"2":{color:"#4e5862",weight:2.2},"3":{color:"#424b55",weight:1.5},"4":{color:"#363e47",weight:1},"9":{color:"#363e47",weight:1},"E":{color:"#363e47",weight:1}};
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="#ffc233" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#ffc233" stroke="none"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="#5b8dff" stroke="#5b8dff" stroke-width="1.5" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5z"/></svg>';
+const CAL='<svg viewBox="0 0 24 24" fill="none" stroke="#ffc233" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>';
+
+const map=L.map("map",{zoomControl:true,preferCanvas:true,minZoom:13,maxZoom:18,tap:true})
+  .setView([(BOX.s+BOX.n)/2,(BOX.w+BOX.e)/2],14);
+map.attributionControl.setPrefix(false).addAttribution("Data: City of Chicago open data");
+const parkL=L.layerGroup().addTo(map),streetL=L.layerGroup().addTo(map),laneL=L.layerGroup().addTo(map),crashL=L.layerGroup().addTo(map);
+
+let crashes=[],segments=[],streetIndex=[],markers=[];
+let activeFac=new Set(),activeSev=new Set([0,1,2]);
+let mode="history";          // "history" | "pattern"
+let patternView="hour";      // "hour" | "dow"
+let frame=-1;                // -1 = all; else index within current axis
+let years=[],timer=null,playing=false;
+
+/* ---- geometry ---- */
+const FT_LAT=364000,FT_LON=271000;
+function p2s(py,px,ay,ax,by,bx){const Ay=(ay-py)*FT_LAT,Ax=(ax-px)*FT_LON,By=(by-py)*FT_LAT,Bx=(bx-px)*FT_LON,dy=By-Ay,dx=Bx-Ax,L=dx*dx+dy*dy;if(L===0)return Math.hypot(Ax,Ay);const t=Math.max(0,Math.min(1,-(Ax*dx+Ay*dy)/L));return Math.hypot(Ax+t*dx,Ay+t*dy);}
+const bbox=f=>[Math.min(...f.map(p=>p[0])),Math.max(...f.map(p=>p[0])),Math.min(...f.map(p=>p[1])),Math.max(...f.map(p=>p[1]))];
+function nearestFac(lat,lon){let best="No bike facility",bd=NEAR_FT;for(const s of segments){if(lat<s.bb[0]-.002||lat>s.bb[1]+.002||lon<s.bb[2]-.002||lon>s.bb[3]+.002)continue;for(const line of s.lines)for(let i=0;i<line.length-1;i++){const d=p2s(lat,lon,line[i][0],line[i][1],line[i+1][0],line[i+1][1]);if(d<bd){bd=d;best=s.type;}}}return best;}
+function crossStreets(lat,lon,rad){const hits={};for(const s of streetIndex){if(lat<s.bb[0]-.003||lat>s.bb[1]+.003||lon<s.bb[2]-.003||lon>s.bb[3]+.003)continue;let m=Infinity;for(const line of s.lines)for(let i=0;i<line.length-1;i++){const d=p2s(lat,lon,line[i][0],line[i][1],line[i+1][0],line[i+1][1]);if(d<m)m=d;}if(m<rad)hits[s.name]=Math.min(hits[s.name]??Infinity,m);}return Object.entries(hits).sort((a,b)=>a[1]-b[1]).map(e=>e[0]);}
+const title=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+function fmtHour(h){const ap=h<12?"a":"p";let hh=h%12;if(hh===0)hh=12;return`${hh}${ap}m`;}
+const isNight=h=>h<6||h>=19;
+
+/* ---- fetch ---- */
+const q=(res,params)=>fetch(API+res+".json?"+new URLSearchParams(params)).then(r=>{if(!r.ok)throw new Error(res);return r.json();});
+async function load(){
+  const pad={s:BOX.s-.004,n:BOX.n+.004,w:BOX.w-.004,e:BOX.e+.004};
+  const box=`within_box(the_geom,${pad.n},${pad.w},${pad.s},${pad.e})`;
+  const [cRaw,rRaw,stRaw,pkRaw]=await Promise.all([
+    q("85ca-t3if",{"$select":"crash_date,crash_hour,crash_day_of_week,latitude,longitude,street_direction,street_no,street_name,most_severe_injury,prim_contributory_cause","$where":`first_crash_type='PEDALCYCLIST' and crash_date>'2018-01-01' and latitude between ${BOX.s} and ${BOX.n} and longitude between ${BOX.w} and ${BOX.e}`,"$limit":"6000"}),
+    q("hvv9-38ut",{"$where":box,"$limit":"600"}),
+    q("pr57-gg9e",{"$select":"street_nam,class,simplify(the_geom,0.00007) as the_geom","$where":box,"$limit":"3000"}),
+    q("ejsh-fztr",{"$select":"park,simplify(the_geom,0.0003) as the_geom","$where":`intersects(the_geom,'POLYGON((${pad.w} ${pad.s},${pad.e} ${pad.s},${pad.e} ${pad.n},${pad.w} ${pad.n},${pad.w} ${pad.s}))')`,"$limit":"60"})
+  ]);
+  for(const p of pkRaw){if(!p.the_geom)continue;L.polygon(p.the_geom.coordinates.map(poly=>poly.map(r=>r.map(c=>[c[1],c[0]]))),{color:"#2c4430",weight:1,fillColor:"#182619",fillOpacity:1,interactive:false}).addTo(parkL);}
+  for(const s of stRaw){if(!s.the_geom)continue;const lines=s.the_geom.coordinates.map(l=>l.map(p=>[p[1],p[0]]));const st=STStyle[s.class]||STStyle["4"];lines.forEach(l=>L.polyline(l,{...st,opacity:.95,interactive:false}).addTo(streetL));if(s.street_nam)streetIndex.push({name:title(s.street_nam),lines,bb:bbox(lines.flat())});}
+  for(const r of rRaw){if(!r.the_geom||!FAC[r.displayrou])continue;const lines=r.the_geom.coordinates.map(l=>l.map(p=>[p[1],p[0]]));const flat=lines.flat();const inside=flat.filter(p=>p[0]>=BOX.s&&p[0]<=BOX.n&&p[1]>=BOX.w&&p[1]<=BOX.e).length;segments.push({type:r.displayrou,street:title(r.street||""),lines,miles:(parseFloat(r.mi_ctrline)||0)*(inside/flat.length),bb:bbox(flat)});}
+  crashes=cRaw.filter(c=>c.latitude&&c.longitude).map(c=>{const lat=+c.latitude,lon=+c.longitude,sev=c.most_severe_injury||"",hr=c.crash_hour!=null?+c.crash_hour:-1,dw=c.crash_day_of_week!=null?+c.crash_day_of_week-1:-1;return{lat,lon,hr,dw,year:c.crash_date.slice(0,4),date:new Date(c.crash_date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),street:title([c.street_direction,c.street_name].filter(Boolean).join(" ")),cause:(c.prim_contributory_cause||"Not recorded").toLowerCase(),sev,tier:sev==="INCAPACITATING INJURY"?2:(sev.includes("NONINCAPACITATING")||sev.includes("REPORTED"))?1:0,fac:nearestFac(lat,lon)};});
+  years=[...new Set(crashes.map(c=>c.year))].sort();
+}
+
+/* ---- filter predicates ---- */
+const sevPass=c=>activeSev.has(c.tier);
+const facPass=c=>activeFac.has(c.fac);
+const base=c=>sevPass(c)&&facPass(c);
+/* frame predicate depends on mode */
+function framePass(c){
+  if(frame<0)return true;
+  if(mode==="history")return c.year===years[frame];
+  if(patternView==="hour")return c.hr===frame;
+  return c.dw===frame;
+}
+const visible=c=>base(c)&&framePass(c);
+
+/* ---- lanes ---- */
+function drawLanes(){laneL.clearLayers();[...segments].sort((a,b)=>FAC[b.type].order-FAC[a.type].order).forEach(s=>{if(!activeFac.has(s.type))return;const f=FAC[s.type];s.lines.forEach(line=>{if(s.type==="Protected Bike Lane")L.polyline(line,{color:"#f6f4ee",weight:f.weight+4,opacity:.32}).addTo(laneL);L.polyline(line,{color:f.color,weight:f.weight,opacity:1,dashArray:f.dash,lineCap:"butt"}).bindPopup(`<div class="pop-h">${s.street}</div><div style="color:var(--ink-dim);font-size:12px">${s.type}</div>`).addTo(laneL);});});}
+
+/* ---- markers ---- */
+const R=[3.4,5,7.6],COL=["#c6cdd6","#ff9f1c","#ff3b30"];
+function styleFor(c,state){const b={radius:R[c.tier],color:COL[c.tier],fillColor:COL[c.tier],weight:c.tier===2?1.6:0,opacity:.95,fillOpacity:c.tier===2?.9:.66};if(state==="hidden")return{radius:0,opacity:0,fillOpacity:0,weight:0};if(state==="now")return{...b,radius:R[c.tier]+3.5,color:"#ecf50c",weight:2.4,fillOpacity:.95};return b;}
+function buildMarkers(){crashL.clearLayers();markers=[];[...crashes].sort((a,b)=>a.tier-b.tier).forEach(c=>{const m=L.circleMarker([c.lat,c.lon],styleFor(c,"hidden")).bindPopup(`<div class="pop-h">${c.street}</div><div style="color:var(--ink-dim);font-size:11.5px">${c.date} · ${c.hr>=0?fmtHour(c.hr):"time n/a"}${c.dw>=0?" · "+DAYS[c.dw]:""}</div><div class="pop-r"><span>Injury</span><span>${c.sev.toLowerCase()||"none reported"}</span></div><div class="pop-r"><span>Bike lane</span><span>${c.fac==="No bike facility"?"none within 120 ft":c.fac}</span></div><div class="pop-r"><span>Cause</span><span>${c.cause}</span></div>`);m._c=c;m._st=null;markers.push(m);m.addTo(crashL);});}
+
+/* ---- current axis definition ---- */
+function axisLen(){return mode==="history"?years.length:(patternView==="hour"?24:7);}
+function frameLabel(i){
+  if(mode==="history")return years[i];
+  if(patternView==="hour")return `${fmtHour(i)}–${fmtHour((i+1)%24)}`;
+  return DAYS_LONG[i];
+}
+function frameShort(i){
+  if(mode==="history")return years[i];
+  if(patternView==="hour")return fmtHour(i);
+  return DAYS[i];
+}
+
+/* ---- counts for the current axis (respect area+fac, ignore frame) ---- */
+function axisCounts(){
+  const n=axisLen();const arr=Array(n).fill(0);
+  crashes.forEach(c=>{if(!base(c))return;let idx;if(mode==="history")idx=years.indexOf(c.year);else if(patternView==="hour")idx=c.hr;else idx=c.dw;if(idx>=0&&idx<n)arr[idx]++;});
+  return arr;
+}
+
+/* ---- render everything ---- */
+function render(){
+  let shown=0;
+  markers.forEach(m=>{const c=m._c;let st;if(!base(c))st="hidden";else if(frame<0)st="on";else st=framePass(c)?"now":"hidden";if(st!=="hidden")shown++;if(m._st!==st){m._st=st;m.setStyle(styleFor(c,st));}});
+  paintSpark();
+  updateBadge(shown);
+  updateReadout();
+  buildWorst();
+}
+
+/* ---- sparkbars ---- */
+function paintSpark(){
+  const counts=axisCounts();const peak=Math.max(1,...counts);
+  const bars=document.querySelectorAll("#spark button");
+  bars.forEach((el,i)=>{
+    el.style.height=Math.max(3,counts[i]/peak*52)+"px";
+    let col;
+    if(i===frame)col="#ecf50c";
+    else if(frame>=0)col="var(--bg-3)";
+    else if(mode==="pattern"&&patternView==="hour")col=isNight(i)?"#5b8dff":"#ffc233";
+    else col="#7f8a97";
+    el.style.background=col;
+    el.style.transform=i===frame?"scaleY(1.05)":"scaleY(1)";
+    el.setAttribute("aria-label",`${frameLabel(i)}: ${counts[i]} crashes`);
+  });
+}
+
+/* ---- map badge (bottom center) ---- */
+function updateBadge(shown){
+  const ic=document.getElementById("badge-ic"),lab=document.getElementById("badge-lab"),cnt=document.getElementById("badge-cnt");
+  cnt.textContent=shown;
+  if(frame<0){
+    lab.textContent = mode==="history" ? `${years[0]}–${years.at(-1)}` : "All "+(patternView==="hour"?"hours":"days");
+    ic.innerHTML = mode==="history"?CAL:(patternView==="hour"?SUN:CAL);
+  }else{
+    lab.textContent=frameLabel(frame);
+    ic.innerHTML = mode==="pattern"&&patternView==="hour" ? (isNight(frame)?MOON:SUN) : CAL;
+  }
+}
+
+/* ---- readout (the headline answer for the current frame) ---- */
+function topStreet(pred){const cnt={};crashes.forEach(x=>{if(pred(x))cnt[x.street]=(cnt[x.street]||0)+1;});const e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);return e[0]||null;}
+function updateReadout(){
+  const big=document.getElementById("ro-big"),sub=document.getElementById("ro-sub"),copy=document.getElementById("ro-copy");
+  const scoped=c=>base(c)&&framePass(c);
+  const total=crashes.filter(scoped).length;
+  const serious=crashes.filter(c=>scoped(c)&&c.tier===2).length;
+
+  if(mode==="history"){
+    if(frame<0){
+      const curYear=String(new Date().getFullYear());
+      const fullYears=years.filter(y=>y!==curYear);
+      const y0=fullYears[0], y1=fullYears.at(-1);
+      const first=crashes.filter(c=>base(c)&&c.year===y0).length;
+      const last=crashes.filter(c=>base(c)&&c.year===y1).length;
+      const dir=last>first?"climbed":last<first?"fallen":"held roughly flat";
+      big.innerHTML=`<span class="accent">${total}</span> crashes since ${years[0]}`;
+      sub.textContent=`${serious} left someone seriously hurt`;
+      copy.innerHTML=`Full-year counts have <b>${dir}</b>, ${first} in ${y0} to ${last} in ${y1}. ${years.includes(curYear)?`(${curYear} is still partial.) `:""}Press play to watch them build, or switch to <b>Time &amp; day</b> for the when.`;
+    }else{
+      const partial = years[frame]===String(new Date().getFullYear());
+      big.innerHTML=`<span class="accent">${total}</span> crash${total===1?"":"es"} in ${years[frame]}${partial?"*":""}`;
+      const t=topStreet(c=>base(c)&&c.year===years[frame]);
+      sub.textContent=t?`Worst street: ${t[0]} (${t[1]})`:"—";
+      copy.innerHTML=(serious?`<b>${serious}</b> of them were incapacitating.`:`No incapacitating injuries logged this year.`)+(partial?` <span style="color:var(--ink-dim)">Year still in progress.</span>`:"");
+    }
+  }else{
+    if(frame<0){
+      const dayT=topStreet(c=>base(c)&&c.hr>=10&&c.hr<15);
+      const nightT=topStreet(c=>base(c)&&(c.hr>=19||c.hr<6));
+      big.innerHTML=`The danger window is <span class="accent">3–7pm</span>`;
+      sub.textContent=`${total} crashes total · ${serious} serious`;
+      if(dayT&&nightT&&dayT[0]!==nightT[0])
+        copy.innerHTML=`And the worst street flips: <b>${dayT[0]}</b> by day, <b>${nightT[0]}</b> after dark. Scrub the ${patternView==="hour"?"hours":"days"} to watch it move.`;
+      else copy.innerHTML=`Scrub through to see where crashes cluster ${patternView==="hour"?"at each hour":"each day"}.`;
+    }else{
+      const t=topStreet(c=>scoped(c));
+      big.innerHTML=`<span class="accent">${frameLabel(frame)}</span>`;
+      sub.textContent=`${total} crash${total===1?"":"es"}${mode==="pattern"&&patternView==="hour"&&isNight(frame)?" · night":""}`;
+      copy.innerHTML=t?`Worst street in this slice: <b>${t[0]}</b> (${t[1]} crash${t[1]===1?"":"es"}).`:`Too few crashes here to rank streets.`;
+    }
+  }
+}
+
+/* ---- worst places (recompute per frame) ---- */
+function buildWorst(){
+  const pool=crashes.filter(visible);
+  const sub=document.getElementById("worst-sub");
+  sub.textContent = frame<0 ? (mode==="history"?"All years":(patternView==="hour"?"All hours":"All days")) : frameLabel(frame);
+  const el=document.getElementById("worst-list");
+  if(pool.length<3){el.innerHTML=`<div class="worst-empty">Only ${pool.length} crash${pool.length===1?"":"es"} in this slice. Widen the frame or turn severities back on to see hotspots.</div>`;return;}
+  const bins={};
+  pool.forEach(c=>{const k=`${c.lat.toFixed(3)}|${c.lon.toFixed(3)}`;(bins[k]??={lat:0,lon:0,n:0,ser:0,fac:{}});const b=bins[k];b.lat+=c.lat;b.lon+=c.lon;b.n++;if(c.tier===2)b.ser++;b.fac[c.fac]=(b.fac[c.fac]||0)+1;});
+  const top=Object.values(bins).sort((a,b)=>b.n-a.n||b.ser-a.ser).slice(0,5);
+  el.innerHTML="";
+  top.forEach((b,i)=>{const lat=b.lat/b.n,lon=b.lon/b.n;const names=crossStreets(lat,lon,240);const label=names.length>=2?`${names[0]} & ${names[1]}`:(names[0]||"Unnamed block");const fac=Object.entries(b.fac).sort((x,y)=>y[1]-x[1])[0][0];const btn=document.createElement("button");btn.className="wp";btn.innerHTML=`<span class="rk">${i+1}</span><span><span class="nm">${label}</span><span class="mt"><span class="tag ${fac==="No bike facility"?"none":""}">${fac==="No bike facility"?"No bike lane":fac}</span>${b.ser?`<span class="tag ser">${b.ser} serious</span>`:""}</span></span><span class="ct">${b.n}<em>${b.n===1?"crash":"crashes"}</em></span>`;btn.onclick=()=>map.flyTo([lat,lon],17,{duration:.7});el.appendChild(btn);});
+}
+
+/* ---- axis + scrub rebuild when mode/view changes ---- */
+function rebuildAxis(){
+  const n=axisLen();
+  document.getElementById("spark").innerHTML=Array.from({length:n},()=>"<button></button>").join("");
+  document.querySelectorAll("#spark button").forEach((el,i)=>{el.onclick=()=>{pause();setFrame(i);};});
+  // axis labels
+  const ax=document.getElementById("axis");
+  if(mode==="history"){ax.className="axis sparse";ax.innerHTML=years.map(y=>`<span>${y.slice(2)}</span>`).join("");}
+  else if(patternView==="hour"){ax.className="axis";ax.innerHTML=`<span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>`;}
+  else{ax.className="axis";ax.innerHTML=DAYS.map(d=>`<span>${d[0]}</span>`).join("");}
+  const sc=document.getElementById("scrub");
+  sc.max=n; sc.value=n; // n = "all"
+  sc.classList.toggle("day-tint", mode==="pattern"&&patternView==="hour");
+  // deck title + badge
+  document.getElementById("deck-title").textContent = mode==="history"?"Year":(patternView==="hour"?"Hour of day":"Day of week");
+}
+function setFrame(i){frame=(i>=axisLen()||i<0)?-1:i;document.getElementById("scrub").value=frame<0?axisLen():frame;render();}
+
+/* ---- mode + view switching ---- */
+function setMode(m){
+  mode=m;frame=-1;pause();
+  document.getElementById("mode-history").setAttribute("aria-selected",String(m==="history"));
+  document.getElementById("mode-pattern").setAttribute("aria-selected",String(m==="pattern"));
+  document.getElementById("subtoggle").style.display = m==="pattern"?"flex":"none";
+  rebuildAxis();render();
+}
+function setView(v){patternView=v;frame=-1;pause();document.querySelectorAll("#subtoggle button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));rebuildAxis();render();}
+
+/* ---- legend ---- */
+function buildLegend(){const el=document.getElementById("legend");el.innerHTML="";Object.entries(FAC).sort((a,b)=>a[1].order-b[1].order).forEach(([name,f])=>{const n=crashes.filter(c=>c.fac===name).length;const b=document.createElement("button");b.className="lg";b.dataset.on="true";b.setAttribute("aria-pressed","true");b.innerHTML=`<span class="swatch ${f.sw}"></span><span class="name">${name}</span><span class="ct">${n}</span>`;b.onclick=()=>{const on=b.dataset.on==="true";if(on&&activeFac.size===1)return;b.dataset.on=String(!on);b.setAttribute("aria-pressed",String(!on));on?activeFac.delete(name):activeFac.add(name);drawLanes();render();};el.appendChild(b);});}
+
+/* ---- severity filter (All master + independent toggles) ---- */
+function syncSevUI(){
+  document.querySelectorAll("#sev-seg button").forEach(b=>{
+    if(b.dataset.sev==="all") b.setAttribute("aria-pressed",String(activeSev.size===3));
+    else b.setAttribute("aria-pressed",String(activeSev.has(+b.dataset.sev)));
+  });
+}
+function buildSev(){
+  document.querySelectorAll("#sev-seg button").forEach(b=>{
+    b.onclick=()=>{
+      if(b.dataset.sev==="all"){
+        activeSev=new Set([0,1,2]);
+      }else{
+        const t=+b.dataset.sev;
+        if(activeSev.has(t)){ if(activeSev.size>1) activeSev.delete(t); }
+        else activeSev.add(t);
+      }
+      syncSevUI();render();
+    };
+  });
+}
+
+/* ---- transport ---- */
+const IPLAY='<path d="M3 1.5v13l11-6.5z"/>',IPAUSE='<path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z"/>';
+function play(){playing=true;document.getElementById("play-icon").innerHTML=IPAUSE;document.getElementById("play").setAttribute("aria-label","Pause");const n=axisLen();if(frame<0||frame>=n-1)frame=-1;const speed=mode==="history"?620:400;timer=setInterval(()=>{frame=frame<0?0:frame+1;if(frame>=n){setFrame(-1);pause();return;}setFrame(frame);},speed);}
+function pause(){playing=false;clearInterval(timer);document.getElementById("play-icon").innerHTML=IPLAY;document.getElementById("play").setAttribute("aria-label","Play");}
+function wireTransport(){document.getElementById("scrub").oninput=e=>{pause();const v=+e.target.value;setFrame(v>=axisLen()?-1:v);};document.getElementById("play").onclick=()=>playing?pause():play();}
+
+/* ---- boot ---- */
+load().then(()=>{
+  document.getElementById("status").hidden=true;
+  document.getElementById("mapbadge").hidden=false;
+  Object.keys(FAC).forEach(k=>activeFac.add(k));
+  L.marker([41.9395,-87.638],{interactive:false,icon:L.divIcon({className:"watermark",html:"Lake Michigan",iconSize:[110,12]})}).addTo(map);
+  buildLegend();buildSev();wireTransport();
+  document.getElementById("mode-history").onclick=()=>setMode("history");
+  document.getElementById("mode-pattern").onclick=()=>setMode("pattern");
+  document.querySelectorAll("#subtoggle button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+  drawLanes();buildMarkers();
+  rebuildAxis();setFrame(-1);
+}).catch(err=>{document.getElementById("status").innerHTML="Chicago's data portal didn't respond. Reload to try again.";});
+</script>
+</body>
+</html>
