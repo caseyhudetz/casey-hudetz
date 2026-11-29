@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - feature/move-picker-prototypes-after-outcome
       - main
     paths:
       - "neighborhood/projects.json"
