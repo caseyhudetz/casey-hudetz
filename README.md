@@ -1,52 +1,94 @@
-# Casey Hudetz | Editorial Split-Desk
+# Casey Hudetz Portfolio
 
-A lightweight, four-page personal site on GitHub Pages.
+A modern, minimal portfolio website for Casey Hudetz — designer, speaker, teacher, and award-winning filmmaker.
 
-## Public pages
+**Live site:** [caseyhudetz.com](https://caseyhudetz.com)
 
-- `/` — Selected Work: six featured cards with All, Built, Ideas and Films & Art filters.
-- `/neighborhood/` — Neighborhood Lab: eight original experiments, six visualization experiences and the Wendt Park mural.
-- `/ideas/` — Talks, Writing & Stage: full essays, talks, interviews and speaking record.
-- `/stories/` — Films, Stories & Art: films, Edgar and public art.
+## Overview
 
-All existing `/neighborhood/<slug>/` detail pages and nested apps remain at their original URLs.
+This is a single-page portfolio website built for GitHub Pages. It showcases Casey's work in product design, AI strategy, documentary filmmaking, and international speaking engagements.
 
-## Files and editorial source
+## Features
 
-- `styles.css`: warm-paper design tokens, Newsreader/Inter/IBM Plex Mono typography and desktop rail/mobile header.
-- `site.js`: client-side filters, copy email and mobile navigation.
-- `scripts/build-site.mjs`: produces the four public pages from `neighborhood/projects.json` and `content/essays/*.html`.
-- `scripts/build-neighborhood.mjs`: produces the eight original experiment detail pages **only**. It no longer owns `neighborhood/index.html`.
-- `content/essays/`: the original Edgar, Oh Egads and Managers articles extracted without rewriting their text.
-- `archive/index-2026.html`: the original homepage preserved as a source archive.
-- `docs/repository-audit.md`: source inventory, preservation notes and all original project references.
-- `scripts/site-audit.mjs`: route, image, navigation, content and interaction tests.
-- `CNAME`: unchanged.
-- `resume.html` and `casey-hudetz-resume.pdf`: unchanged.
+- **Refined minimalist design** with editorial sensibility
+- **Video modal** for viewing work samples directly on the site
+- **Responsive layout** optimized for all devices
+- **Dark mode support** (respects system preference)
+- **Fast performance** with lazy loading and minimal dependencies
+- **Accessible** with semantic HTML, keyboard navigation, and ARIA support
 
-## Local development
+## Tech Stack
 
-Node 22 or later:
+- Pure HTML, CSS, and JavaScript (no build tools required)
+- Google Fonts (Cormorant Garamond, DM Sans)
+- Vimeo and YouTube embeds for video content
 
-```sh
-node scripts/build-neighborhood.mjs
-node scripts/build-site.mjs
-node scripts/build-neighborhood.mjs --check
-node scripts/build-site.mjs --check
-node scripts/site-audit.mjs
-python3 -m http.server 8000
+## Structure
+
+```
+/
+├── index.html          # Single page layout
+├── css/
+│   └── styles.css      # All styles with CSS custom properties
+├── js/
+│   └── main.js         # Interactions (modal, scroll, animations)
+├── images/             # Local images (if needed)
+├── CNAME               # Custom domain configuration
+└── README.md
 ```
 
-Edit the project data or essays, then regenerate. Do not edit generated HTML without updating its source.
+## Sections
+
+1. **Hero** — Name, tagline, and role
+2. **About** — Brief professional bio
+3. **Featured Work** — Video thumbnails with modal playback
+4. **Speaking** — Conference and event appearances
+5. **Projects & Publications** — Books, podcasts, articles
+6. **Contact** — Email and LinkedIn
+
+## Development
+
+No build tools required. Simply open `index.html` in a browser or use a local server:
+
+```bash
+# Using Python
+python -m http.server 8000
+
+# Using Node.js
+npx serve
+```
 
 ## Deployment
 
-GitHub Pages serves the `main` branch. The GitHub Actions workflow validates source and generated files. This redesign was prepared in a feature branch and presented through a pull request so it can be reviewed before merging.
+This site is configured for GitHub Pages with a custom domain:
 
-## Editorial rules
+1. Push to the `main` branch (or configured Pages branch)
+2. GitHub Pages will serve the site automatically
+3. The CNAME file configures `caseyhudetz.com` as the custom domain
 
-- Do not invent outcomes, counts, project links or inaccessible assets.
-- Show source-derived work rather than marketing language.
-- Preserve original neighborhood experiment URLs and external app launches.
-- No gradients, drop-shadow cards or decorative country flags.
-- Keep evergreen content short. The archive retains older material intentionally omitted from the four main pages.
+## Design Tokens
+
+The site uses CSS custom properties for easy theming:
+
+- `--color-bg`: Background color (#FDFBF7)
+- `--color-accent`: Accent color (#C4704A - warm terracotta)
+- `--font-display`: Cormorant Garamond (headings)
+- `--font-body`: DM Sans (body text)
+
+Dark mode is automatically applied based on system preference.
+
+## Credits
+
+- Design & Development: Built with Claude Code
+- Typography: Google Fonts
+- Video hosting: Vimeo, YouTube
+
+## License
+
+MIT License
+
+---
+
+**Casey Hudetz**
+Senior Manager, Product Design at DocuSign
+Chicago
