@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" role="img" aria-labelledby="title desc">
+<title id="title">AeroReach concept drawing</title>
+<desc id="desc">An AI-assisted technical concept showing forearm cradle, telescoping rail and picking claw.</desc>
+<style>
+.cad-line { stroke: #111; stroke-linecap: round; stroke-linejoin: round; }
+.cad-thin { stroke: #475569; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.cad-dash { stroke: #ff5a1f; stroke-width: 2; stroke-dasharray: 5 4; fill: none; stroke-linecap: round; }
+.cad-cyan { stroke: #0284c7; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+.cad-amber { stroke: #d97706; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+</style>
+
+            <!-- Subtle drafting grid -->
+            <defs>
+              <pattern id="coverGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+              </pattern>
+            </defs>
+            <rect width="700" height="280" fill="url(#coverGrid)" rx="4"/>
+
+            <!-- Forearm Cradle (P1) -->
+            <path d="M 65 90 Q 65 60 95 60 L 210 60 Q 225 60 225 90 L 225 112 L 65 112 Z" fill="#ffffff" class="cad-line" stroke-width="2.4"/>
+            <path d="M 75 68 L 215 68" class="cad-thin"/>
+            <!-- 2x Straps (H9) -->
+            <rect x="92" y="42" width="24" height="72" rx="4" fill="#111111" opacity="0.12" class="cad-line" stroke-width="2"/>
+            <rect x="172" y="42" width="24" height="72" rx="4" fill="#111111" opacity="0.12" class="cad-line" stroke-width="2"/>
+            <rect x="98" y="64" width="12" height="16" rx="2" fill="#ff5a1f" class="cad-line" stroke-width="1.5"/>
+            <rect x="178" y="64" width="12" height="16" rx="2" fill="#ff5a1f" class="cad-line" stroke-width="1.5"/>
+
+            <!-- 1" Outer Square Rail (A1) -->
+            <rect x="55" y="112" width="295" height="26" rx="3" fill="#ffffff" class="cad-line" stroke-width="2.5"/>
+            <line x1="55" y1="120" x2="350" y2="120" class="cad-thin"/>
+            <!-- Rear Twist Cap (P4) -->
+            <rect x="35" y="110" width="20" height="30" rx="3" fill="#111111" class="cad-line" stroke-width="2"/>
+            <line x1="52" y1="110" x2="52" y2="140" stroke="#ff5a1f" stroke-width="3"/>
+            <!-- Front Wiper Bushing (P5) -->
+            <rect x="348" y="111" width="10" height="28" rx="2" fill="#cbd5e1" class="cad-line" stroke-width="2"/>
+
+            <!-- Clamshell Grip (P2) -->
+            <path d="M 225 138 L 302 138 L 306 164 L 278 175 L 266 232 Q 248 240 232 232 L 228 164 Z" fill="#ffffff" class="cad-line" stroke-width="2.4"/>
+            <!-- Triggers -->
+            <path d="M 284 166 L 304 169 L 300 188 L 280 184 Z" fill="#f59e0b" class="cad-line" stroke-width="1.8"/>
+            <path d="M 276 190 L 296 194 L 290 222 L 270 218 Z" fill="#0ea5e9" class="cad-line" stroke-width="1.8"/>
+            <!-- Orange Thumb Detent -->
+            <circle cx="250" cy="154" r="6" fill="#ff5a1f" class="cad-line" stroke-width="1.6"/>
+
+            <!-- 3/4" Inner Square Rail (A2) -->
+            <rect x="358" y="116" width="188" height="18" rx="2" fill="#f8fafc" class="cad-line" stroke-width="2.3"/>
+            <!-- Linear Retract Motion Arrows -->
+            <path d="M 480 94 L 405 94" class="cad-dash"/>
+            <polygon points="405,94 415,89 415,99" fill="#ff5a1f"/>
+            <text x="442" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#ff5a1f">14&quot; PULL-IN</text>
+
+            <!-- Detent Adapter (P8) & Knurled Collar (P7) -->
+            <rect x="546" y="113" width="16" height="24" rx="2" fill="#e2e8f0" class="cad-line" stroke-width="2"/>
+            <rect x="562" y="111" width="22" height="28" rx="3" fill="#ffffff" class="cad-line" stroke-width="2.2"/>
+            <line x1="567" y1="112" x2="567" y2="138" class="cad-thin"/>
+            <line x1="573" y1="112" x2="573" y2="138" class="cad-thin"/>
+            <line x1="579" y1="112" x2="579" y2="138" class="cad-thin"/>
+            <circle cx="566" cy="117" r="2.5" fill="#ff5a1f"/>
+            <!-- Rotation Curved Arrow -->
+            <path d="M 573 97 Q 586 102 586 112" fill="none" stroke="#ff5a1f" stroke-width="1.8"/>
+            <text x="574" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#111111">0° / 90°</text>
+
+            <!-- Tapered Claw Jaws (P9) -->
+            <path d="M 584 115 L 612 115 L 642 96 L 672 104 L 668 112 L 642 106 L 610 123 L 584 123 Z" fill="#ffffff" class="cad-line" stroke-width="2.2"/>
+            <path d="M 584 135 L 612 135 L 642 154 L 672 146 L 668 138 L 642 144 L 610 127 L 584 127 Z" fill="#ffffff" class="cad-line" stroke-width="2.2"/>
+            <!-- Magnet Callout -->
+            <circle cx="662" cy="107" r="3" fill="#111111"/>
+
+            <!-- Overall Dimension Line -->
+            <line x1="35" y1="258" x2="672" y2="258" stroke="#111111" stroke-width="1.4"/>
+            <line x1="35" y1="251" x2="35" y2="265" stroke="#111111" stroke-width="1.4"/>
+            <line x1="672" y1="251" x2="672" y2="265" stroke="#111111" stroke-width="1.4"/>
+            <rect x="288" y="248" width="132" height="20" fill="#fafafa"/>
+            <text x="354" y="262" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#111111">40.0&quot; (1016 mm)</text>
+          </svg>
