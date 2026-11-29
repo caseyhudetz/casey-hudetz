@@ -33,3 +33,6 @@ Hyperlocal satire, criticize problems not people, never punch down. Long-scroll 
 
 ## Handoff
 In a new chat: "Read the Website Management hub at https://github.com/caseyhudetz/casey-hudetz/blob/main/PROJECT_CONTEXT.md and help me update [site]."
+
+## Homepage contact and copy preference
+Keep email and LinkedIn out of the opening hero; retain them in the bottom contact section. Keep the approved tagline, trim redundant supporting copy and favor generous but proportionate media spacing.
