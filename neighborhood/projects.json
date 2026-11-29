@@ -119,8 +119,8 @@
       "experiment": "I used AI and public datasets, especially Chicago 311 and crash records, to build a series of visualizations. They made it easy to explore trends by block, place and time. Each one answered a different question about East Lakeview.",
       "outcome": "These maps helped me understand my neighborhood and showed what one person could build with AI and public data. But they didn't, by themselves, fix a crossing, remove a scooter or solve a rodent problem. Knowledge without action is only the beginning.",
       "next": "Use a finding to choose a specific location, check it in person, contact the right person and record what happened. That's the bridge to the Weekly Mission experiment.",
-      "image": null,
-      "imageAlt": null,
+      "image": "/images/neighborhood/seeing-neighborhood.svg",
+      "imageAlt": "Abstract street map of East Lakeview with orange public-data points and small charts",
       "imageFit": "cover",
       "artifacts": [
         {
@@ -140,7 +140,8 @@
           "src": "https://jurisdiction.hudetz.workers.dev/",
           "open": "https://jurisdiction.hudetz.workers.dev/",
           "source": "https://github.com/caseyhudetz/jurisdiction",
-          "origin": "live"
+          "origin": "live",
+          "height": 900
         },
         {
           "title": "Bike Crashes",
@@ -149,7 +150,8 @@
           "src": "/neighborhood/visualizations/apps/bike/",
           "open": "/neighborhood/visualizations/apps/bike/",
           "source": "https://github.com/caseyhudetz/bike",
-          "origin": "snapshot"
+          "origin": "snapshot",
+          "height": 950
         },
         {
           "title": "Scoot",
@@ -158,7 +160,8 @@
           "src": "/neighborhood/visualizations/apps/scoot/",
           "open": "/neighborhood/visualizations/apps/scoot/",
           "source": "https://github.com/caseyhudetz/scoot",
-          "origin": "snapshot"
+          "origin": "snapshot",
+          "height": 920
         },
         {
           "title": "The Rats of Lakeview",
@@ -167,7 +170,8 @@
           "src": "/neighborhood/visualizations/apps/rats/",
           "open": "/neighborhood/visualizations/apps/rats/",
           "source": "https://github.com/caseyhudetz/rats",
-          "origin": "snapshot"
+          "origin": "snapshot",
+          "height": 900
         },
         {
           "title": "Graffiti in the 44th Ward",
@@ -176,7 +180,8 @@
           "src": "/neighborhood/visualizations/apps/graffiti/",
           "open": "/neighborhood/visualizations/apps/graffiti/",
           "source": "https://github.com/caseyhudetz/graffiti-watch",
-          "origin": "snapshot"
+          "origin": "snapshot",
+          "height": 950
         },
         {
           "title": "Lakeview Brain",
@@ -185,7 +190,8 @@
           "src": "/neighborhood/visualizations/apps/lakeview-brain/",
           "open": "/neighborhood/visualizations/apps/lakeview-brain/",
           "source": "https://github.com/caseyhudetz/lakeview-brain",
-          "origin": "snapshot"
+          "origin": "snapshot",
+          "height": 1080
         }
       ]
     },
@@ -225,9 +231,9 @@
       "experiment": "I asked an AI agent to find small, overlooked neighborhood problems using public information, then give me specific weekly missions: visit a location, photograph what the data can't show, contact the right person and follow up. The agent researches and proposes; I supply the eyes, legs and judgment.",
       "outcome": "One mission, sent October 2, 2026, flagged two reported cyclist-injury crashes at 2898 N. Broadway on June 18 and August 30. It asked me to observe the block and send the ward a grounded safety request. I shared the issue with ward staff, who offered to request a CDOT traffic study. This does not yet establish that an improvement was installed or that the study was completed.",
       "next": "Keep a dated trail from mission → site visit → contact → response → outcome. The test is not whether the agent can spot a problem. It's whether the combination of agent and person helps resolve one.",
-      "image": null,
-      "imageAlt": "Screenshot of an AI-generated mission proposing a field check and outreach about repeat cyclist-injury crashes on Broadway",
-      "imageFit": "contain",
+      "image": "/images/neighborhood/weekly-mission-flow.svg",
+      "imageAlt": "Simple three-part graphic showing an eye noticing an issue, a plan on a clipboard and a mission being sent",
+      "imageFit": "cover",
       "artifacts": [
         {
           "label": "The RentAHuman inspiration",

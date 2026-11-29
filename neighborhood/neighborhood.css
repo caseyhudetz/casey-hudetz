@@ -883,3 +883,48 @@
   .lab-page .lab-viz-content iframe { height:520px; }
   .lab-page .lab-viz-gallery { margin-top:2rem; }
 }
+
+
+/* Always-visible gallery: maps should be explored without opening accordions. */
+.lab-page .lab-viz-item {
+  border-bottom: 1px solid var(--color-border);
+  padding: clamp(2rem, 4.3vw, 3rem) 0;
+}
+.lab-page .lab-viz-header {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: .7rem;
+}
+.lab-page .lab-viz-header h3 {
+  font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.18 var(--font-display);
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.lab-page .lab-viz-header p {
+  color: var(--color-text-muted);
+  font: 400 1rem/1.5 var(--font-body);
+  margin: 0;
+}
+.lab-page .lab-viz-content {
+  padding: 0;
+}
+.lab-page .lab-viz-content iframe {
+  width: 100%;
+  max-height: none;
+  min-height: 720px;
+  height: auto;
+  background: #fff;
+}
+.lab-page .lab-card-media img[src$="seeing-neighborhood.svg"],
+.lab-page .lab-card-media img[src$="weekly-mission-flow.svg"] {
+  object-position: center center;
+}
+@media (max-width:680px) {
+  .lab-page .lab-viz-item { padding: 2rem 0; }
+  .lab-page .lab-viz-header { display:block; margin-bottom:.6rem; }
+  .lab-page .lab-viz-header h3 { font-size: 1.45rem; }
+  .lab-page .lab-viz-header p { margin-top:.35rem; font-size:.92rem; }
+  .lab-page .lab-viz-content iframe { min-height: 720px; }
+}

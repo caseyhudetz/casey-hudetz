@@ -23,7 +23,7 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129c">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129d">
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -70,16 +70,41 @@ ${p.embeds.map((e,i)=>`<div class="lab-prototype-block">
 <h2 id="viz-gallery-title">Explore the maps</h2>
 <p class="lab-viz-lede">Six ways I tried to make the neighborhood more legible. Open a visualization here or explore it on its own page. These are explorations, not evidence of changed city outcomes.</p>
 <div class="lab-viz-list">
-${p.visualizations.map((v,i)=>`<details class="lab-viz-item"${i===1?" open":""}>
-<summary><span class="lab-viz-summary"><strong>${h(v.title)}</strong><span>${h(v.focus)}</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+${p.visualizations.map(v=>`<section class="lab-viz-item" aria-label="${h(v.title)}">
+<div class="lab-viz-header"><h3>${h(v.title)}</h3><p>${h(v.focus)}</p></div>
 <div class="lab-viz-content">
 <p>${h(v.description)}</p>
 <div class="lab-viz-links"><a href="${h(v.open||v.src)}" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="${h(v.source)}" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+<iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:${h(v.height||900)}px" data-min-height="${h(v.height||900)}"${v.origin==="live"?"":' data-viz-autosize="true"'}></iframe>
 ${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>':'<p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>'}
-</div></details>`).join("")}
+</div></section>`).join("")}
 </div>
 </section>`:"";
+    const vizResizeScript=p.visualizations?.length?`<script>
+(() => {
+  for (const frame of document.querySelectorAll('iframe[data-viz-autosize]')) {
+    const minHeight = Number(frame.dataset.minHeight) || 900;
+    const resize = () => {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc?.body) return;
+        const needed = Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight) + 24;
+        frame.style.height = Math.min(3200,Math.max(minHeight,needed)) + 'px';
+      } catch (_) { /* external pages may not grant height access */ }
+    };
+    frame.addEventListener('load', () => {
+      resize();
+      try {
+        const doc=frame.contentDocument;
+        if (doc?.body && 'ResizeObserver' in window) {
+          const observer=new ResizeObserver(resize);
+          observer.observe(doc.body);
+        }
+      } catch (_) {}
+    });
+  }
+})();
+</script>`:"";
     const richContent=Boolean(embeds||visualizations);
     const metrics=p.metrics?.length?`<div class="lab-case-metrics" aria-label="Results so far">${p.metrics.map(m=>`<div class="lab-case-metric"><strong class="lab-metric-value">${h(m.value)}</strong><span class="lab-metric-label">${h(m.label)}</span><small class="lab-metric-note">${h(m.note||"")}</small></div>`).join("")}</div>`:"";
     const evidence=p.evidenceImages?.length?`<div class="lab-case-evidence" aria-label="Original project evidence">${p.evidenceImages.map(e=>`<figure><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer" aria-label="View full size: ${h(e.caption)}"><img src="${h(e.src)}" alt="${h(e.alt)}" loading="lazy" decoding="async"></a><figcaption>${h(e.caption)}</figcaption></figure>`).join("")}</div>`:"";
@@ -101,6 +126,7 @@ ${richContent?`<div class="lab-essay-followup">${section("What comes next",p.nex
 <nav class="lab-pagination" aria-label="Experiment navigation">
 <a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
+${vizResizeScript}
 </div></main>`;
     files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`)+main+foot;
   });
