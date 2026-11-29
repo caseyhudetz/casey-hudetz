@@ -1,37 +1,59 @@
-name: Build Neighborhood Experiments
+name: Validate and Build Editorial Site
 on:
   workflow_dispatch:
   push:
     branches:
       - main
+      - redesign/editorial-split-desk-2026
     paths:
       - "neighborhood/projects.json"
       - "scripts/build-neighborhood.mjs"
+      - "scripts/build-site.mjs"
+      - "scripts/site-audit.mjs"
+      - "content/essays/**"
+      - "styles.css"
+      - "site.js"
+      - "README.md"
       - ".github/workflows/build-neighborhood.yml"
+      - "index.html"
+      - "ideas/**"
+      - "stories/**"
+      - "neighborhood/index.html"
 permissions:
   contents: write
 jobs:
-  generate-pages:
+  build-and-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - uses: actions/setup-node@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate generator syntax
-        run: node --check scripts/build-neighborhood.mjs
-      - name: Generate static collection and detail pages
-        run: node scripts/build-neighborhood.mjs
-      - name: Verify generated pages match project data
-        run: node scripts/build-neighborhood.mjs --check
-      - name: Commit generated pages
+      - name: Validate JavaScript syntax
+        run: |
+          node --check scripts/build-neighborhood.mjs
+          node --check scripts/build-site.mjs
+          node --check scripts/site-audit.mjs
+          node --check site.js
+      - name: Generate all public pages
+        run: |
+          node scripts/build-neighborhood.mjs
+          node scripts/build-site.mjs
+      - name: Verify generated HTML and preserved content
+        run: |
+          node scripts/build-neighborhood.mjs --check
+          node scripts/build-site.mjs --check
+          node scripts/site-audit.mjs
+      - name: Commit generated pages for GitHub Pages
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add neighborhood/index.html neighborhood/*/index.html
+          git add index.html ideas/index.html stories/index.html neighborhood/index.html neighborhood/*/index.html
           if ! git diff --cached --quiet; then
-            git commit -m "Generate Neighborhood Experiments pages"
+            git commit -m "Generate Editorial Split-Desk pages"
             git push
           fi
