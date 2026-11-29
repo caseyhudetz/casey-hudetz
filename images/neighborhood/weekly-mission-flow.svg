@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">From noticing to doing</title><desc id="desc">Three connected pictograms represent noticing a neighborhood issue, drafting a plan and sending an AI-assisted mission.</desc>
+<rect width="960" height="640" fill="#F4F4F0"/>
+<rect x="40" y="40" width="880" height="560" rx="30" fill="#F8F9F6"/>
+<circle cx="184" cy="298" r="116" fill="#E1E9E7"/>
+<circle cx="479" cy="298" r="116" fill="#F5E4D8"/>
+<circle cx="771" cy="298" r="116" fill="#E1E9E7"/>
+<path d="M302 296H354M339 281L354 296L339 311M596 296H646M631 281L646 296L631 311" stroke="#E85D04" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<g stroke="#1D2524" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M102 295 Q184 194 266 295 Q184 398 102 295Z"/>
+<circle cx="184" cy="295" r="31"/>
+</g>
+<circle cx="184" cy="295" r="12" fill="#E85D04"/>
+<path d="M184 167V140M103 191L85 175M267 191L285 175" stroke="#E85D04" stroke-width="8" stroke-linecap="round"/><rect x="394" y="202" width="169" height="199" rx="14" fill="#FFF" stroke="#1D2524" stroke-width="9"/>
+<path d="M450 204V183Q450 171 462 171H496Q508 171 508 183V204Z" fill="#E85D04" stroke="#1D2524" stroke-width="8" stroke-linejoin="round"/>
+<path d="M428 267L440 279L456 256M428 316L440 328L456 304" stroke="#E85D04" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M473 269H527M473 317H527M427 355H528" stroke="#1D2524" stroke-width="7" stroke-linecap="round"/><path d="M687 307L849 219L801 390L764 334L728 348Z" fill="#FFF" stroke="#1D2524" stroke-width="10" stroke-linejoin="round"/>
+<path d="M764 334L849 219L728 348" fill="none" stroke="#E85D04" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M762 334L779 370" stroke="#1D2524" stroke-width="8" stroke-linecap="round"/>
+<path d="M91 483H275M388 483H572M680 483H865" stroke="#D2DCD6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="184" cy="483" r="7" fill="#E85D04"/><circle cx="480" cy="483" r="7" fill="#E85D04"/><circle cx="773" cy="483" r="7" fill="#E85D04"/>
+</svg>
