@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - feature/visualizations-mission-graphics
       - main
     paths:
       - "neighborhood/projects.json"
