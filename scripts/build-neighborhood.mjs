@@ -23,7 +23,7 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261128b">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129a">
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -72,7 +72,7 @@ ${p.embeds.map((e,i)=>`<div class="lab-prototype-block">
 <article>
 <header class="lab-detail-hero">
 <h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p>${isEssay?`<p class="lab-essay-status">${h(p.stage)}</p>`:""}${metrics}</header>
-${p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}">${visual(p,true)}</figure>`:""}
+${p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}${isEssay?" lab-detail-visual--essay":""}">${visual(p,true)}</figure>`:""}
 <div class="lab-detail-layout${isEssay?" lab-detail-layout--essay":""}"><div class="lab-detail-story">
 ${section("Where it began",p.genesis)}
 ${evidence}
