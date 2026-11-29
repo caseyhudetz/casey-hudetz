@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#FAFAFA">
-<meta name="description" content="What patterns become visible when public records are shown block by block?">
-<meta property="og:title" content="Neighborhood Data Visualizations | Neighborhood Experiments | Casey Hudetz"><meta property="og:description" content="What patterns become visible when public records are shown block by block?">
+<meta name="description" content="What can I see in the data that I couldn&#39;t see on the street?">
+<meta property="og:title" content="Seeing the Neighborhood | Neighborhood Experiments | Casey Hudetz"><meta property="og:description" content="What can I see in the data that I couldn&#39;t see on the street?">
 <meta property="og:type" content="website"><meta property="og:url" content="https://caseyhudetz.com/neighborhood/civic-data-visualizations/">
-<link rel="canonical" href="https://caseyhudetz.com/neighborhood/civic-data-visualizations/"><title>Neighborhood Data Visualizations | Neighborhood Experiments | Casey Hudetz</title>
+<link rel="canonical" href="https://caseyhudetz.com/neighborhood/civic-data-visualizations/"><title>Seeing the Neighborhood | Neighborhood Experiments | Casey Hudetz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129b">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129c">
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -18,24 +18,73 @@
 </div></header><main class="lab-main" id="main-content"><div class="lab-wrap">
 <article>
 <header class="lab-detail-hero">
-<h1>Neighborhood Data Visualizations</h1><p class="lab-detail-question">What patterns become visible when public records are shown block by block?</p></header>
+<h1>Seeing the Neighborhood</h1><p class="lab-detail-question">What can I see in the data that I couldn&#39;t see on the street?</p></header>
 
 <div class="lab-detail-layout"><div class="lab-detail-story">
 <section class="lab-detail-section">
-<div class="lab-detail-section-head"><h2>Where it began</h2></div><p>City dashboards can show a large total without answering what is happening on one block. Mapping public records at a neighborhood scale can reveal questions worth asking.</p></section>
+<div class="lab-detail-section-head"><h2>Where it began</h2></div><p>I wanted to see patterns hidden in the way a city records everyday problems: an unsafe bike corridor, a cluster of rodent complaints, a sidewalk full of scooters or the agencies responsible for one address. Citywide tables rarely make those patterns feel local.</p></section>
 
 <section class="lab-detail-section">
-<div class="lab-detail-section-head"><h2>The experiment</h2></div><p>Built small visual explorations of 311 and related public records, including graffiti reports in the 44th Ward and rodent complaints in Lakeview.</p></section>
+<div class="lab-detail-section-head"><h2>The experiment</h2></div><p>I used AI and public datasets, especially Chicago 311 and crash records, to build a series of visualizations. They made it easy to explore trends by block, place and time. Each one answered a different question about East Lakeview.</p></section>
 <section class="lab-detail-section lab-detail-section--outcome">
-<div class="lab-detail-section-head"><h2>What happened</h2></div><p>The visualization projects and their source code are public. These displays should not be mistaken for proof of causation or evidence of a policy change.</p></section>
-<section class="lab-detail-section">
-<div class="lab-detail-section-head"><h2>What comes next</h2></div><p>Add source dates, methodology notes and specific questions to take back to city staff or neighbors.</p></section>
+<div class="lab-detail-section-head"><h2>What happened</h2></div><p>These maps helped me understand my neighborhood and showed what one person could build with AI and public data. But they didn&#39;t, by themselves, fix a crossing, remove a scooter or solve a rodent problem. Knowledge without action is only the beginning.</p></section>
+
 </div><aside class="lab-detail-aside" aria-label="Experiment details"><div class="lab-detail-aside-card">
-<p class="lab-aside-stage">Data prototypes</p>
-<ul class="lab-artifact-list"><li><a href="https://github.com/caseyhudetz/graffiti-watch" target="_blank" rel="noopener noreferrer">Graffiti data project <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/caseyhudetz/rats" target="_blank" rel="noopener noreferrer">Rodent complaints project <span aria-hidden="true">↗</span></a></li></ul>
+<p class="lab-aside-stage">Six exploratory visualizations</p>
+<ul class="lab-artifact-list"><li><a href="https://github.com/caseyhudetz/jurisdiction" target="_blank" rel="noopener noreferrer">View the original Jurisdiction project <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/caseyhudetz?tab=repositories" target="_blank" rel="noopener noreferrer">Browse the source projects <span aria-hidden="true">↗</span></a></li></ul>
 </div></aside></div></article>
 
+<section class="lab-viz-gallery" aria-labelledby="viz-gallery-title">
+<h2 id="viz-gallery-title">Explore the maps</h2>
+<p class="lab-viz-lede">Six ways I tried to make the neighborhood more legible. Open a visualization here or explore it on its own page. These are explorations, not evidence of changed city outcomes.</p>
+<div class="lab-viz-list">
+<details class="lab-viz-item">
+<summary><span class="lab-viz-summary"><strong>Jurisdiction</strong><span>Who actually owns this problem?</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+<div class="lab-viz-content">
+<p>Explore the layers of civic responsibility crossing a single East Lakeview address.</p>
+<div class="lab-viz-links"><a href="https://jurisdiction.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/jurisdiction" target="_blank" rel="noopener noreferrer">Source code</a></div>
+<iframe title="Jurisdiction interactive neighborhood visualization" src="https://jurisdiction.hudetz.workers.dev/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+<p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>
+</div></details><details class="lab-viz-item" open>
+<summary><span class="lab-viz-summary"><strong>Bike Crashes</strong><span>When and where are cyclists getting hurt?</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+<div class="lab-viz-content">
+<p>Reported crashes mapped over time, including how danger shifts by day and hour.</p>
+<div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/bike/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/bike" target="_blank" rel="noopener noreferrer">Source code</a></div>
+<iframe title="Bike Crashes interactive neighborhood visualization" src="/neighborhood/visualizations/apps/bike/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
 
+</div></details><details class="lab-viz-item">
+<summary><span class="lab-viz-summary"><strong>Scoot</strong><span>Where do sidewalk obstructions cluster?</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+<div class="lab-viz-content">
+<p>Poorly parked scooter complaints animated month by month from Chicago 311.</p>
+<div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/scoot/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/scoot" target="_blank" rel="noopener noreferrer">Source code</a></div>
+<iframe title="Scoot interactive neighborhood visualization" src="/neighborhood/visualizations/apps/scoot/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+
+</div></details><details class="lab-viz-item">
+<summary><span class="lab-viz-summary"><strong>The Rats of Lakeview</strong><span>Which blocks report repeated rodent problems?</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+<div class="lab-viz-content">
+<p>311 rodent complaints examined at the block level, rather than as a citywide total.</p>
+<div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/rats/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/rats" target="_blank" rel="noopener noreferrer">Source code</a></div>
+<iframe title="The Rats of Lakeview interactive neighborhood visualization" src="/neighborhood/visualizations/apps/rats/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+
+</div></details><details class="lab-viz-item">
+<summary><span class="lab-viz-summary"><strong>Graffiti in the 44th Ward</strong><span>What gets reported and what gets cleared?</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+<div class="lab-viz-content">
+<p>An exploration of graffiti requests and service responses drawn from Chicago 311.</p>
+<div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/graffiti/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/graffiti-watch" target="_blank" rel="noopener noreferrer">Source code</a></div>
+<iframe title="Graffiti in the 44th Ward interactive neighborhood visualization" src="/neighborhood/visualizations/apps/graffiti/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+
+</div></details><details class="lab-viz-item">
+<summary><span class="lab-viz-summary"><strong>Lakeview Brain</strong><span>What needs attention nearby?</span></span><span class="lab-viz-toggle" aria-hidden="true"></span></summary>
+<div class="lab-viz-content">
+<p>A neighborhood map and digest of visible service requests and local signals.</p>
+<div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/lakeview-brain/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/lakeview-brain" target="_blank" rel="noopener noreferrer">Source code</a></div>
+<iframe title="Lakeview Brain interactive neighborhood visualization" src="/neighborhood/visualizations/apps/lakeview-brain/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+
+</div></details>
+</div>
+</section>
+<div class="lab-essay-followup"><section class="lab-detail-section">
+<div class="lab-detail-section-head"><h2>What comes next</h2></div><p>Use a finding to choose a specific location, check it in person, contact the right person and record what happened. That&#39;s the bridge to the Weekly Mission experiment.</p></section></div>
 <nav class="lab-pagination" aria-label="Experiment navigation">
 <a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
 <a class="lab-pagination-next" href="/neighborhood/east-lakeview-ledger/"><span>Next experiment</span><strong>The East Lakeview Ledger</strong></a></nav>
