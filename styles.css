@@ -164,3 +164,57 @@ img {height:auto}
  html {scroll-behavior:auto}
  *,*::before,*::after {transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* Make existing experiment detail routes feel like part of the editorial site.
+   All original content and embedded applications remain in place. */
+.lab-page {
+  --color-bg:#F7F5F0;
+  --color-bg-alt:#EFECE4;
+  --color-text:#171715;
+  --color-text-muted:#5F5E58;
+  --color-border:#E2DDD3;
+  --color-accent:#1F563E;
+  --font-display:'Newsreader',Georgia,serif;
+  --font-body:'Inter',sans-serif;
+  --shadow-sm:none;
+  --shadow-md:none;
+  --shadow-lg:none;
+  background:var(--paper);
+  color:var(--ink);
+}
+.lab-page * {box-shadow:none!important}
+.lab-page .lab-header {background:var(--paper);border-bottom:1px solid var(--hairline)}
+.lab-page .lab-brand {font-family:var(--serif);font-size:25px;font-weight:500}
+.lab-page .lab-nav {display:flex;flex-wrap:wrap;gap:10px 17px}
+.lab-page .lab-nav a {color:var(--ink-secondary);font-size:12px}
+.lab-page .lab-nav a[aria-current="page"] {color:var(--green)}
+.lab-page .lab-detail-hero h1 {font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
+.lab-page .lab-detail-question {font-family:var(--sans)}
+.lab-page .lab-detail-section h2,.lab-page .lab-prototype-gallery h2,
+.lab-page .lab-viz-gallery h2 {font-family:var(--serif);font-weight:500}
+.lab-page .lab-detail-section--outcome {background:transparent;border-radius:0}
+.lab-page .lab-prototype-block,.lab-page .lab-case-metric,.lab-page .lab-detail-aside-card {
+  border-radius:3px;
+  background:var(--card);
+}
+.lab-page .lab-detail-visual {border-radius:3px;background:var(--card)}
+.lab-page .lab-essay-followup,.lab-page .lab-next-item,.lab-page .lab-pagination {border-color:var(--hairline)}
+.lab-page .lab-footer {background:var(--paper)}
+@media (max-width:650px) {
+  .lab-page .lab-header-row {align-items:flex-start;gap:13px}
+  .lab-page .lab-nav {justify-content:flex-end;gap:7px 11px}
+  .lab-page .lab-nav a {font-size:11px}
+  .lab-page .lab-brand {font-size:21px}
+  .lab-page .lab-detail-hero h1 {line-height:1.04}
+}
+.site-footer .footer-email-link {
+  border:0;
+  padding:0;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+  font:inherit;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.site-footer .footer-email-link:hover {color:var(--green)}
