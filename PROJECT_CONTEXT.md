@@ -1,0 +1,35 @@
+# Website management hub
+Updated: 2026-11-29
+
+Start here for any website task. This is the shared, public-safe project handoff; actual repository files and deployment settings override historical notes. Never store credentials, private conversations or personal data here.
+
+## Sites
+- Personal: https://caseyhudetz.com — https://github.com/caseyhudetz/casey-hudetz. GitHub Pages per prior project history. Work against main after verifying deployment; main index.html verified 2026-11-29. GitHub default is currently claude/strengthen-types-mkab8idsafr8sf0j-D2OdT, not main.
+- Ledger: https://eastlakeviewledger.com — https://github.com/caseyhudetz/ledger. Default main; Cloudflare deployment per prior history. Current layout and deployment configuration need discovery; older README/Wrangler paths were not found on main.
+- Lakeview Labs: https://lakeviewlabs.org — https://github.com/caseyhudetz/lakeview-labs. Default claude/repo-setup-h8fxqf; main does not exist as of this check. README describes static index.html, css/styles.css, js/main.js, assets/ and design/ reference files. Hosting/publish branch needs confirmation. Do not confuse earlier 311 map experiments with current Labs homepage.
+
+## Personal site baseline
+- Approved tagline (verified in main homepage and metadata): I'm a product design director in Chicago. I make things, teach what I'm learning and try to improve the places around me.
+- Prior work: combined neighborhood sections; mobile improvements across experiments; broad redesign PR #13 rolled back. Verify current code before relying on these historical notes.
+- Preserve existing homepage, video labels, navigation behavior, typography and neighborhood routes unless explicitly requested.
+- Prefer small targeted improvements. No arrow emojis, duplicate visible name/branding or gratuitous redesign. Do not invent video titles. Check responsive layouts.
+
+## Ledger editorial and design
+Hyperlocal satire, criticize problems not people, never punch down. Long-scroll reading experience per prior decisions. Preserve existing stories, newsletter/contact behavior and URLs; shop paused. Verify current implementation before edits. Keep deployment secrets outside source code.
+
+## Workflow for every update
+1. Identify target site and exact requested outcome. Read this file and relevant current code, confirm deployment branch and inspect open related PRs.
+2. Scope the smallest change; preserve unrelated files and behavior. For broad work audit dependencies and routes before editing.
+3. Use a branch and PR for site changes. Include a concise diff summary, tests and mobile/desktop checks. Obtain merge approval unless explicitly authorized to publish.
+4. After approval merge to verified production branch, check deployment and live page; distinguish merged from deployed and disclose checks not performed.
+5. Update this hub when durable decisions, unresolved tasks or deployment details change. Use GitHub PR history for individual changes instead of accumulating long chat transcripts.
+6. Never force push, delete branches, change hosting or expose secrets as incidental cleanup.
+
+## Backlog (not authorization to implement)
+- Personal: verify exact video titles with owner/source; fix only requested labels. Check whether duplicate visible name remains (main has nav name and hero name; CSS visibility not inspected). Consider Cloudflare R2 video hosting only if requested.
+- All: confirm actual production branch and hosting settings; consider correcting misleading default branches separately with owner approval.
+- Ledger: locate current deployment configuration and verify newsletter/contact workflow before modifications.
+- Labs: verify actual live deployment and current site architecture before changes.
+
+## Handoff
+In a new chat: "Read the Website Management hub at https://github.com/caseyhudetz/casey-hudetz/blob/main/PROJECT_CONTEXT.md and help me update [site]."
