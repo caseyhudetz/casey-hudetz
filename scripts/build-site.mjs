@@ -157,7 +157,7 @@ ${content}
   const jurisdiction=visualization.visualizations.find(v=>v.title==="Jurisdiction");
   labs.push({title:"Jurisdiction",cat:"tools",meta:"Civic responsibility",desc:"Which agency is responsible for this particular place?",src:"/images/neighborhood/jurisdiction.jpg",alt:"Jurisdiction tool showing Chicago civic boundaries",detail:jurisdiction.open,action:["Open Jurisdiction ↗",jurisdiction.open]});
   for(const v of visualization.visualizations.filter(v=>v.title!=="Jurisdiction")){
-    labs.push({title:v.title,cat:"tools",meta:"Public data",desc:v.focus,src:"/images/neighborhood/seeing-neighborhood.svg",alt:"Neighborhood map graphic representing the linked interactive data visualization",detail:v.open,action:["Open visualization ↗",v.open],contain:true});
+    labs.push({title:v.title,cat:"tools",meta:"Public data",desc:v.focus,src:"/images/neighborhood/previews/"+({"Bike Crashes":"bike","Scoot":"scoot","The Rats of Lakeview":"rats","Graffiti in the 44th Ward":"graffiti","Lakeview Brain":"lakeview-brain"}[v.title])+".png",alt:v.title+" original interactive map screenshot",detail:v.open,action:["Open visualization ↗",v.open],contain:true});
   }
   const muralURL="https://chicago.suntimes.com/murals-mosaics/2024/08/30/chicago-murals-ryan-tova-katz-wendt-park-nettelhorst-school";
   labs.push({title:"A Mural for Wendt Park",cat:"art",meta:"Public art",desc:"Helping bring permanent public art to a neighborhood park.",src:"/images/murals.jpg",alt:"Wendt Park mural",detail:"/stories/#wendt-mural",action:["Read Sun-Times story ↗",muralURL]});
