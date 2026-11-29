@@ -72,7 +72,9 @@ try {
   assert.equal(await mobile.locator('[data-menu-toggle]').getAttribute('aria-expanded'),'true');
   await mobile.locator('.mobile-nav [data-copy-email]').click();
   await mobile.waitForFunction(()=>window.__copied==='caseymhudetz@gmail.com');
+  await mobile.locator('[data-menu-toggle]').click();
   await mobile.screenshot({path:'artifacts/previews/mobile-home.png',fullPage:true});
+  await mobile.locator('[data-menu-toggle]').click();
   await mobile.locator('.mobile-nav a[href="/ideas/"]').click();
   await mobile.waitForURL('**/ideas/');
   await noOverflow(mobile,'Mobile Ideas');
