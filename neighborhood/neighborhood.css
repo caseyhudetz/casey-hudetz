@@ -750,3 +750,26 @@
   .lab-page .lab-prototype-heading a { margin-top: .1rem; }
   .lab-page .lab-prototype-frame { height: 520px; }
 }
+
+
+/* Keep the real-world making artifacts directly after the observed outcome. */
+.lab-page .lab-detail-layout--essay .lab-detail-section--outcome {
+  margin-bottom: 0;
+  padding-bottom: 0 !important;
+  border-bottom: 0;
+}
+.lab-page .lab-prototype-gallery {
+  margin-top: 1.4rem;
+  padding-top: 1.8rem;
+}
+.lab-page .lab-essay-followup {
+  max-width: 800px;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--color-border);
+}
+.lab-page .lab-essay-followup .lab-detail-section {
+  padding: 0 !important;
+  margin: 0;
+  border: 0;
+}

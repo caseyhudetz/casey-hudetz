@@ -23,7 +23,7 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129a">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129b">
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -59,8 +59,8 @@ ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--
 ${links}
 </div></aside>`;
     const embeds=p.embeds?.length?`<section class="lab-prototype-gallery" aria-labelledby="prototype-artifacts-title">
-<h2 id="prototype-artifacts-title">From idea to prototype</h2>
-<p class="lab-prototype-lede">The interactive design and the assembly manual are works in progress. Neither replaces a physical build or engineering review.</p>
+<h2 id="prototype-artifacts-title">${h(p.embedHeading||"The prototypes")}</h2>
+<p class="lab-prototype-lede">${h(p.embedIntro||"These are exploratory artifacts, not completed or tested products.")}</p>
 ${p.embeds.map((e,i)=>`<div class="lab-prototype-block">
 <div class="lab-prototype-heading"><div><h3>${h(e.title)}</h3><p>${h(e.description)}</p></div><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer">${h(e.label||"Open separately")}</a></div>
 <iframe title="${h(e.title)}" src="${h(e.src)}" class="lab-prototype-frame" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-downloads allow-modals allow-pointer-lock"></iframe>
@@ -78,9 +78,10 @@ ${section("Where it began",p.genesis)}
 ${evidence}
 ${section("The experiment",p.experiment)}
 ${section("What happened",p.outcome,true)}
-${section("What comes next",p.next)}
+${embeds?"":section("What comes next",p.next)}
 </div>${aside}</div></article>
 ${embeds}
+${embeds?`<div class="lab-essay-followup">${section("What comes next",p.next)}</div>`:""}
 <nav class="lab-pagination" aria-label="Experiment navigation">
 <a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
