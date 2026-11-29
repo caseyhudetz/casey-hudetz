@@ -225,7 +225,7 @@
       "experiment": "I asked an AI agent to find small, overlooked neighborhood problems using public information, then give me specific weekly missions: visit a location, photograph what the data can't show, contact the right person and follow up. The agent researches and proposes; I supply the eyes, legs and judgment.",
       "outcome": "One mission, sent October 2, 2026, flagged two reported cyclist-injury crashes at 2898 N. Broadway on June 18 and August 30. It asked me to observe the block and send the ward a grounded safety request. I shared the issue with ward staff, who offered to request a CDOT traffic study. This does not yet establish that an improvement was installed or that the study was completed.",
       "next": "Keep a dated trail from mission → site visit → contact → response → outcome. The test is not whether the agent can spot a problem. It's whether the combination of agent and person helps resolve one.",
-      "image": "/images/neighborhood/weekly-mission-broadway-2026.png",
+      "image": null,
       "imageAlt": "Screenshot of an AI-generated mission proposing a field check and outreach about repeat cyclist-injury crashes on Broadway",
       "imageFit": "contain",
       "artifacts": [
@@ -238,7 +238,13 @@
           "href": "https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if"
         }
       ],
-      "evidenceImages": []
+      "evidenceImages": [
+        {
+          "src": "/images/neighborhood/weekly-mission-broadway-2026.png",
+          "alt": "AI-generated October 2 mission: two reported cyclist-injury crashes at 2898 N. Broadway and a request for on-site observation and ward outreach.",
+          "caption": "October 2, 2026 · An AI mission to investigate a repeat bike-crash location on Broadway"
+        }
+      ]
     },
     {
       "slug": "gone",
