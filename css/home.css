@@ -77,6 +77,8 @@ main .container, .nfx-home .container { max-width: var(--container-max); }
     box-shadow: none;
     transform: none;
 }
+.nfx-preview .nfx-card:first-child { display: block; grid-column: auto; }
+.nfx-preview .nfx-card:first-child .nfx-card-media { min-height: 0; height: auto; }
 .nfx-card .nfx-card-media { height: auto; aspect-ratio: 1.6; }
 .nfx-card-content { padding: 1rem 0 0; }
 .nfx-card-content h3, main .chapter-subheader h3, main .writing-title {
@@ -91,13 +93,9 @@ main .contact-links { margin-top: 1.5rem; }
 
 @media (max-width: 680px) {
     #intro { grid-template-columns: 1fr 4.25rem; align-items: center; gap: 1.25rem; }
-    #intro img { grid-row: 1; }
     #intro p, #intro nav { grid-column: 1 / -1; }
-    #intro nav { column-gap: clamp(.6rem, 3.5vw, 1rem); }
     #intro a { font-size: .85rem; }
     .nfx-preview { grid-template-columns: 1fr; gap: 2rem; }
-    .nfx-preview .nfx-card:first-child { display: block; }
-    .nfx-preview .nfx-card:first-child .nfx-card-media { height: auto; min-height: 0; }
     #neighborhood-feature .nfx-intro { margin-bottom: 1rem; flex-direction: column; }
 }
 
@@ -112,6 +110,7 @@ main .contact-links { margin-top: 1.5rem; }
 .selection { align-items: center; margin-top: clamp(2rem, 5vw, 4rem); }
 .selection:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
 .selection:nth-of-type(even) .selection-image { order: 1; }
+.selection-image { display: block; min-width: 0; }
 .selection-image img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
 .selection h3 {
     font: 500 clamp(1.4rem, 2.3vw, 1.8rem)/1.2 var(--font-body);
@@ -153,10 +152,12 @@ main .contact-links { margin-top: 1.5rem; }
 .biography { grid-template-columns: 1fr 2fr; }
 .biography p { max-width: 62ch; font-size: 1.08rem; }
 .biography p + p { margin-top: 1em; }
-#contact .contact-content { display: block; min-height: 0; }
+#contact .contact-content { display: block; text-align: left; min-height: 0; }
 #contact .contact-links { justify-content: flex-start; }
 #contact .contact-link { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 850px) {
+    #intro nav { grid-column: 1 / -1; }
+    #intro img { grid-row: 1 / 3; }
     .selection, .selection:nth-of-type(even), .disciplines, .biography {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
@@ -166,7 +167,8 @@ main .contact-links { margin-top: 1.5rem; }
     .selection + .selection { margin-top: 3.5rem; }
 }
 @media (max-width: 680px) {
-    #intro nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 1.5rem; }
+    #intro nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: clamp(.75rem, 5vw, 1.5rem); }
+    #intro img { grid-row: 1; }
     #intro a { justify-self: start; }
     #contact .contact-links { flex-direction: column; align-items: flex-start; }
 }
