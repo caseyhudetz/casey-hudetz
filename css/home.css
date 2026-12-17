@@ -132,7 +132,7 @@ main .contact-links { margin-top: 1.5rem; }
 .portfolio a:hover, .essay-list article:hover h3 { text-decoration-color: currentColor; }
 #work { scroll-margin-top: 6rem; }
 .disciplines h2 { margin-bottom: 1.5rem; }
-.essay-list .writing-card, .talk-list a {
+.essay-list .writing-card, .talk-list > a {
     display: block;
     padding: 1.15rem 0;
     border-top: 1px solid var(--color-border);
@@ -238,3 +238,35 @@ main .contact-links { margin-top: 1.5rem; }
     #selected { padding-top: 2rem; }
     #contact .contact-links { flex-direction: column; align-items: flex-start; }
 }
+
+/* One player expands in the page without covering nearby work. */
+#inline-player {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    scroll-margin-block: 5.5rem 1rem;
+}
+#inline-player :is(video, iframe) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 72svh;
+    border: 0;
+    background: #111;
+}
+.player-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    font-size: .875rem;
+}
+.player-actions button, .player-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font: inherit;
+}
+.talk-list > #inline-player { padding-bottom: 1.25rem; }

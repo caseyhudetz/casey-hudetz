@@ -42,3 +42,5 @@ The homepage uses a compact introduction with the portrait, approved tagline and
 Keep the homepage introduction in normal flow at every width. Only the compact name bar stays fixed. Scroll past Stump on desktop and mobile when checking for overlap.
 
 At 680px and below, keep the portrait and name together with a Menu disclosure. Reuse the desktop section links and leave them visible if JavaScript is unavailable. Check both menu states and scroll to a section before signing off.
+
+Featured videos, recorded talks and film thumbnails share an inline player. Keep their source URLs as working links. Check switching, Close video and returning to the same section on phones and desktop.

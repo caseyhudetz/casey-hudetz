@@ -118,10 +118,88 @@
     // Video embed URL helper
     function getVideoEmbedUrl(url) {
         const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-        if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&title=0&byline=0&portrait=0`;
+        if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&playsinline=1&title=0&byline=0&portrait=0`;
         const youtubeMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
-        if (youtubeMatch) return `https://www.youtube.com/embed/${youtubeMatch[1]}?autoplay=1&rel=0`;
+        if (youtubeMatch) return `https://www.youtube.com/embed/${youtubeMatch[1]}?autoplay=1&playsinline=1&rel=0`;
         return null;
+    }
+
+    // Keep the source links usable without scripts and for modified clicks.
+    const inlinePlayer = document.getElementById('inline-player');
+    if (inlinePlayer) {
+        const closeButton = inlinePlayer.querySelector('button');
+        const original = inlinePlayer.querySelector('a');
+        let trigger = null;
+
+        function closeInline(restoreFocus = true) {
+            if (!trigger) return;
+            const media = inlinePlayer.querySelector('video, iframe');
+            if (media.tagName === 'VIDEO') {
+                media.pause();
+                media.removeAttribute('src');
+                media.load();
+            }
+            media.remove();
+            inlinePlayer.hidden = true;
+            inlinePlayer.remove();
+            if (restoreFocus) trigger.focus();
+            trigger = null;
+        }
+
+        function showInline(event) {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const link = event.currentTarget;
+            const embed = getVideoEmbedUrl(link.href);
+            if (!embed && !/\.mp4$/i.test(link.pathname)) return;
+            event.preventDefault();
+            if (trigger?.href === link.href) return closeInline();
+            closeInline(false);
+            trigger = link;
+            const feature = link.closest('.selection');
+            const label = feature?.querySelector('h3').textContent || link.querySelector('img')?.alt || link.textContent;
+            const media = document.createElement(embed ? 'iframe' : 'video');
+            if (embed) {
+                media.title = label;
+                media.allow = 'autoplay; fullscreen; picture-in-picture';
+                media.allowFullscreen = true;
+            } else {
+                media.setAttribute('aria-label', label);
+                media.controls = true;
+                media.playsInline = true;
+                media.autoplay = true;
+            }
+
+            if (feature) {
+                feature.append(inlinePlayer);
+            } else {
+                // Finish the current thumbnail row before spanning all columns.
+                let end = link;
+                while (end.nextElementSibling?.matches('.video-item') &&
+                       end.nextElementSibling.offsetTop === link.offsetTop) {
+                    end = end.nextElementSibling;
+                }
+                end.after(inlinePlayer);
+            }
+            original.href = link.href;
+            inlinePlayer.hidden = false;
+            media.src = embed || link.href;
+            inlinePlayer.append(media);
+            closeButton.focus({ preventScroll: true });
+            inlinePlayer.scrollIntoView({ block: 'nearest' });
+        }
+
+        document.querySelectorAll('a[data-inline-video]').forEach(link => {
+            link.addEventListener('click', showInline);
+        });
+        closeButton.addEventListener('click', () => closeInline());
+        inlinePlayer.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !document.fullscreenElement) closeInline();
+        });
+        document.querySelectorAll('.film-collections details').forEach(group => {
+            group.addEventListener('toggle', () => {
+                if (!group.open && group.contains(inlinePlayer)) closeInline(false);
+            });
+        });
     }
 
     // Video Modal
