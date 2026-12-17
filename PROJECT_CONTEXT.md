@@ -1,5 +1,5 @@
 # Website management hub
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 Start here for any website task. This is the shared, public-safe project handoff; actual repository files and deployment settings override historical notes. Never store credentials, private conversations or personal data here.
 
@@ -37,4 +37,4 @@ In a new chat: "Read the Website Management hub at https://github.com/caseyhudet
 ## Homepage contact and copy preference
 Keep email and LinkedIn out of the opening hero; retain them in the bottom contact section. Keep the approved tagline, trim redundant supporting copy and favor generous but proportionate media spacing.
 
-The homepage uses a compact introduction with the portrait, approved tagline and section links. Keep project captions concrete. Load css/home.css after shared styles so portfolio refinements stay local to the homepage. The compact fixed name appears on scroll. Keep #about on the introduction for existing links.
+The homepage uses a compact introduction with the portrait, approved tagline and section links. Use Inter for both headings and body text on the homepage. Keep project captions concrete. Load css/home.css after shared styles so portfolio refinements stay local to the homepage. The compact fixed name appears on scroll. Keep #about on the introduction for existing links.
