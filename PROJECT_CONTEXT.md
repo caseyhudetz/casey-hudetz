@@ -1,5 +1,5 @@
 # Website management hub
-Updated: 2026-11-29
+Updated: 2026-12-16
 
 Start here for any website task. This is the shared, public-safe project handoff; actual repository files and deployment settings override historical notes. Never store credentials, private conversations or personal data here.
 
@@ -26,7 +26,7 @@ Hyperlocal satire, criticize problems not people, never punch down. Long-scroll 
 6. Never force push, delete branches, change hosting or expose secrets as incidental cleanup.
 
 ## Backlog (not authorization to implement)
-- Personal: verify exact video titles with owner/source; fix only requested labels. Check whether duplicate visible name remains (main has nav name and hero name; CSS visibility not inspected). Consider Cloudflare R2 video hosting only if requested.
+- Personal: verify exact video titles with owner/source; fix only requested labels. Consider Cloudflare R2 video hosting only if requested.
 - All: confirm actual production branch and hosting settings; consider correcting misleading default branches separately with owner approval.
 - Ledger: locate current deployment configuration and verify newsletter/contact workflow before modifications.
 - Labs: verify actual live deployment and current site architecture before changes.
@@ -36,3 +36,5 @@ In a new chat: "Read the Website Management hub at https://github.com/caseyhudet
 
 ## Homepage contact and copy preference
 Keep email and LinkedIn out of the opening hero; retain them in the bottom contact section. Keep the approved tagline, trim redundant supporting copy and favor generous but proportionate media spacing.
+
+The homepage uses a compact introduction with the portrait, approved tagline and section links. Keep project captions concrete. Load css/home.css after shared styles so portfolio refinements stay local to the homepage. The compact fixed name appears on scroll. Keep #about on the introduction for existing links.
