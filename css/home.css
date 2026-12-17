@@ -228,38 +228,6 @@ main .contact-links { margin-top: 1.5rem; }
     #contact .contact-links { flex-direction: column; align-items: flex-start; }
 }
 
-/* One player expands in the page without covering nearby work. */
-#inline-player {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-width: 0;
-    scroll-margin-block: 5.5rem 1rem;
-}
-#inline-player :is(video, iframe) {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    max-height: 72svh;
-    border: 0;
-    background: #111;
-}
-.player-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: .5rem;
-    font-size: .875rem;
-}
-.player-actions button, .player-actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: inherit;
-    font: inherit;
-}
-.talk-list > #inline-player { padding-bottom: 1.25rem; }
-
 #contact .contact-content { display: flex; align-items: flex-start; gap: clamp(1rem, 3vw, 2rem); }
 #contact .contact-info { min-width: 0; }
 .contact-portrait { width: clamp(3.5rem, 12vw, 7rem); height: auto; flex: none; }

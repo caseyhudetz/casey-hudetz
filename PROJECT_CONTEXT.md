@@ -43,4 +43,4 @@ Keep the homepage introduction in normal flow at every width. Only the compact n
 
 At 680px and below, pair the name with a Menu disclosure. Reuse the desktop section links and leave them visible if JavaScript is unavailable. Check both menu states and scroll to a section before signing off.
 
-Featured videos, recorded talks and film thumbnails share an inline player. Keep their source URLs as working links. Check switching, Close video and returning to the same section on phones and desktop.
+Featured videos, recorded talks and film thumbnails open in the video overlay. Keep their source links usable without JavaScript. Keep the Ledger out of the portfolio project grids.
