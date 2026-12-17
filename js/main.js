@@ -57,6 +57,31 @@
         contactCopyEmailBtn.addEventListener('click', () => copyToClipboard(contactCopyEmailBtn.dataset.email, contactEmailToast));
     }
 
+    // On phones, enhance the existing links with a disclosure.
+    const sectionToggle = document.getElementById('section-toggle');
+    if (sectionToggle) {
+        const links = document.getElementById('section-links');
+        const isOpen = () => sectionToggle.getAttribute('aria-expanded') === 'true';
+        const setOpen = open => sectionToggle.setAttribute('aria-expanded', String(open));
+        sectionToggle.addEventListener('click', () => setOpen(!isOpen()));
+        document.addEventListener('click', event => {
+            if (isOpen() && !sectionToggle.contains(event.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && isOpen()) {
+                setOpen(false);
+                sectionToggle.focus();
+            }
+        });
+        links.addEventListener('focusout', event => {
+            if (event.relatedTarget && !links.contains(event.relatedTarget) && event.relatedTarget !== sectionToggle) {
+                setOpen(false);
+            }
+        });
+        window.matchMedia('(max-width: 680px)').addEventListener?.('change', () => setOpen(false));
+        sectionToggle.hidden = false;
+    }
+
     // Reveal the compact name header after the opening screen.
     let ticking = false;
     function updateHeader() {
