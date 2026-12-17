@@ -228,6 +228,8 @@ main .contact-links { margin-top: 1.5rem; }
     #contact .contact-links { flex-direction: column; align-items: flex-start; }
 }
 
-#contact .contact-content { display: flex; align-items: flex-start; gap: clamp(1rem, 3vw, 2rem); }
-#contact .contact-info { min-width: 0; }
-.contact-portrait { width: clamp(3.5rem, 12vw, 7rem); height: auto; flex: none; }
+#contact .contact-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+#contact .contact-heading h2 { margin: 0; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; }
+#contact .contact-portrait { width: clamp(3.5rem, 6vw, 5rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 25%; }
+#contact .contact-info { width: 100%; max-width: 44rem; min-width: 0; }
+#contact .contact-links { margin-top: 1rem; flex-wrap: wrap; gap: .5rem 1.25rem; }
