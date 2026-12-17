@@ -1,4 +1,5 @@
 /* Homepage only. Keep shared project and article styles intact. */
+:root { --font-display: var(--font-body); }
 body { --container-max: 1080px; }
 main > section { scroll-margin-top: 5rem; }
 .header .nav-logo { font-weight: 500; }
