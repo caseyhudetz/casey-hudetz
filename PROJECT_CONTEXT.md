@@ -40,3 +40,7 @@ Keep email and LinkedIn out of the opening hero; retain them in the bottom conta
 The homepage uses a compact introduction with the portrait, approved tagline and section links. Use Inter for both headings and body text on the homepage. Keep project captions concrete. Load css/home.css after shared styles so portfolio refinements stay local to the homepage. The compact fixed name appears on scroll. The opening (#intro) is followed by three selected projects, writing and talks, neighborhood work and film. Keep #about near the end with one portrait at the top of the page. Use brief speaking credits instead of a venue grid. Keep the talk and essay links together for The “Bug-Free” Workforce.
 
 Keep the homepage introduction in normal flow at every width. Only the compact name bar stays fixed. Scroll past Stump on desktop and mobile when checking for overlap.
+
+At 680px and below, keep the portrait and name together with a Menu disclosure. Reuse the desktop section links and leave them visible if JavaScript is unavailable. Check both menu states and scroll to a section before signing off.
+
+Featured videos, recorded talks and film thumbnails share an inline player. Keep their source URLs as working links. Check switching, Close video and returning to the same section on phones and desktop.
