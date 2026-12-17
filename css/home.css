@@ -228,8 +228,21 @@ main .contact-links { margin-top: 1.5rem; }
     #contact .contact-links { flex-direction: column; align-items: flex-start; }
 }
 
-#contact .contact-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-#contact .contact-heading h2 { margin: 0; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; }
-#contact .contact-portrait { width: clamp(3.5rem, 6vw, 5rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 25%; }
-#contact .contact-info { width: 100%; max-width: 44rem; min-width: 0; }
-#contact .contact-links { margin-top: 1rem; flex-wrap: wrap; gap: .5rem 1.25rem; }
+#contact .contact-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(7rem, 18vw, 13rem);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: clamp(1rem, 4vw, 3rem);
+    width: 100%;
+    min-width: 0;
+}
+#contact .section-title { grid-area: 1 / 1; align-self: end; margin: 0; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; }
+#contact .contact-portrait { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 25%; border-radius: 50%; }
+#contact .contact-links { grid-area: 2 / 1; align-self: start; margin-top: 1rem; flex-wrap: wrap; gap: .5rem 1.25rem; }
+@media (max-width: 440px) {
+    #contact .contact-info { grid-template-columns: minmax(0, 1fr) clamp(6rem, 27vw, 7rem); }
+    #contact .section-title { align-self: center; }
+    #contact .contact-portrait { grid-row: 1; }
+    #contact .contact-links { grid-column: 1 / -1; }
+}
