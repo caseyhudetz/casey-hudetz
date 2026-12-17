@@ -138,6 +138,18 @@ main .contact-links { margin-top: 1.5rem; }
     line-height: 1.55;
 }
 .essay-list .writing-title { font-size: 1.1rem; line-height: 1.5; margin: 0; }
+.essay-list .writing-card { display: flow-root; }
+.essay-list .essay-thumb {
+    float: right;
+    width: clamp(3.5rem, 9vw, 5.5rem);
+    height: auto;
+    margin: 0 0 .6rem 1rem;
+}
+.essay-list .essay-credit, .reader-article .essay-credit {
+    font: 400 .875rem/1.5 var(--font-body);
+    color: var(--color-text-muted);
+    margin: .35rem 0 0;
+}
 .essay-list .writing-excerpt { margin: .65rem 0 0; }
 .venues { margin-top: .5rem; }
 .collection summary {
