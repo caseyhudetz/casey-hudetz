@@ -20,7 +20,7 @@ main .container, .nfx-home .container { max-width: var(--container-max); }
 }
 #intro {
     display: grid;
-    grid-template-columns: 1fr clamp(9rem, 17vw, 12rem);
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem 6%;
     align-content: center;
     width: 100%;
@@ -31,13 +31,7 @@ main .container, .nfx-home .container { max-width: var(--container-max); }
     font: 500 1.35rem/1.2 var(--font-display);
     letter-spacing: -.03em;
 }
-#intro img {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    width: 100%;
-    height: auto;
-    align-self: center;
-}
+
 #intro p {
     max-width: 38ch;
     margin: 0;
@@ -170,7 +164,7 @@ main .contact-links { margin-top: 1.5rem; }
 #contact .contact-link { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 850px) {
     #intro nav { grid-column: 1 / -1; }
-    #intro img { grid-row: 1 / 3; }
+    
     .selection, .selection:nth-of-type(even), .disciplines, .biography {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
@@ -182,17 +176,12 @@ main .contact-links { margin-top: 1.5rem; }
 @media (max-width: 680px) {
     #hero { padding: 1.5rem 0 2rem; }
     #intro {
-        grid-template-columns: clamp(2.75rem, 12vw, 3.5rem) minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
         gap: 1.5rem .75rem;
     }
-    #intro img {
-        grid-area: 1 / 1;
-        aspect-ratio: 1;
-        object-fit: cover;
-        object-position: center 25%;
-    }
-    #intro h1 { grid-area: 1 / 2; font-size: clamp(1.05rem, 4.8vw, 1.25rem); }
+    
+    #intro h1 { grid-area: 1 / 1; font-size: clamp(1.05rem, 4.8vw, 1.25rem); }
     #intro p {
         grid-column: 1 / -1;
         max-width: none;
@@ -200,7 +189,7 @@ main .contact-links { margin-top: 1.5rem; }
         line-height: 1.4;
     }
     #section-toggle:not([hidden]) {
-        grid-area: 1 / 3;
+        grid-area: 1 / 2;
         display: inline-flex;
         align-items: center;
         gap: .55rem;
@@ -270,3 +259,7 @@ main .contact-links { margin-top: 1.5rem; }
     font: inherit;
 }
 .talk-list > #inline-player { padding-bottom: 1.25rem; }
+
+#contact .contact-content { display: flex; align-items: flex-start; gap: clamp(1rem, 3vw, 2rem); }
+#contact .contact-info { min-width: 0; }
+.contact-portrait { width: clamp(3.5rem, 12vw, 7rem); height: auto; flex: none; }
