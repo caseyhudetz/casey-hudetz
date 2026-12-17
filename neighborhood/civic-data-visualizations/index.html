@@ -10,6 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
 <link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129d">
+<style>
+/* A dashboard is a viewport, not a document to grow to its scroll height. */
+.lab-page .lab-viz-gallery .lab-viz-content iframe {
+  display:block;
+  width:100%;
+  height:clamp(480px, 62vw, 700px);
+  max-height:80vh;
+  min-height:0;
+}
+@media (max-width:680px) {
+  .lab-page .lab-viz-gallery .lab-viz-content iframe {
+    height:clamp(420px, 72vh, 580px);
+    max-height:none;
+  }
+}
+</style>
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -43,42 +59,42 @@
 <div class="lab-viz-content">
 <p>Explore the layers of civic responsibility crossing a single East Lakeview address.</p>
 <div class="lab-viz-links"><a href="https://jurisdiction.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/jurisdiction" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="Jurisdiction interactive neighborhood visualization" src="https://jurisdiction.hudetz.workers.dev/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:900px" data-min-height="900"></iframe>
+<iframe title="Jurisdiction interactive neighborhood visualization" src="https://jurisdiction.hudetz.workers.dev/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
 <p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>
 </div></section><section class="lab-viz-item" aria-label="Bike Crashes">
 <div class="lab-viz-header"><h3>Bike Crashes</h3><p>When and where are cyclists getting hurt?</p></div>
 <div class="lab-viz-content">
 <p>Reported crashes mapped over time, including how danger shifts by day and hour.</p>
 <div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/bike/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/bike" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="Bike Crashes interactive neighborhood visualization" src="/neighborhood/visualizations/apps/bike/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:950px" data-min-height="950" data-viz-autosize="true"></iframe>
+<iframe title="Bike Crashes interactive neighborhood visualization" src="/neighborhood/visualizations/apps/bike/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
 <p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>
 </div></section><section class="lab-viz-item" aria-label="Scoot">
 <div class="lab-viz-header"><h3>Scoot</h3><p>Where do sidewalk obstructions cluster?</p></div>
 <div class="lab-viz-content">
 <p>Poorly parked scooter complaints animated month by month from Chicago 311.</p>
 <div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/scoot/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/scoot" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="Scoot interactive neighborhood visualization" src="/neighborhood/visualizations/apps/scoot/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:920px" data-min-height="920" data-viz-autosize="true"></iframe>
+<iframe title="Scoot interactive neighborhood visualization" src="/neighborhood/visualizations/apps/scoot/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
 <p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>
 </div></section><section class="lab-viz-item" aria-label="The Rats of Lakeview">
 <div class="lab-viz-header"><h3>The Rats of Lakeview</h3><p>Which blocks report repeated rodent problems?</p></div>
 <div class="lab-viz-content">
 <p>311 rodent complaints examined at the block level, rather than as a citywide total.</p>
 <div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/rats/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/rats" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="The Rats of Lakeview interactive neighborhood visualization" src="/neighborhood/visualizations/apps/rats/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:900px" data-min-height="900" data-viz-autosize="true"></iframe>
+<iframe title="The Rats of Lakeview interactive neighborhood visualization" src="/neighborhood/visualizations/apps/rats/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
 <p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>
 </div></section><section class="lab-viz-item" aria-label="Graffiti in the 44th Ward">
 <div class="lab-viz-header"><h3>Graffiti in the 44th Ward</h3><p>What gets reported and what gets cleared?</p></div>
 <div class="lab-viz-content">
 <p>An exploration of graffiti requests and service responses drawn from Chicago 311.</p>
 <div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/graffiti/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/graffiti-watch" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="Graffiti in the 44th Ward interactive neighborhood visualization" src="/neighborhood/visualizations/apps/graffiti/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:950px" data-min-height="950" data-viz-autosize="true"></iframe>
+<iframe title="Graffiti in the 44th Ward interactive neighborhood visualization" src="/neighborhood/visualizations/apps/graffiti/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
 <p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>
 </div></section><section class="lab-viz-item" aria-label="Lakeview Brain">
 <div class="lab-viz-header"><h3>Lakeview Brain</h3><p>What needs attention nearby?</p></div>
 <div class="lab-viz-content">
 <p>A neighborhood map and digest of visible service requests and local signals.</p>
 <div class="lab-viz-links"><a href="/neighborhood/visualizations/apps/lakeview-brain/" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="https://github.com/caseyhudetz/lakeview-brain" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="Lakeview Brain interactive neighborhood visualization" src="/neighborhood/visualizations/apps/lakeview-brain/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:1080px" data-min-height="1080" data-viz-autosize="true"></iframe>
+<iframe title="Lakeview Brain interactive neighborhood visualization" src="/neighborhood/visualizations/apps/lakeview-brain/" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
 <p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>
 </div></section>
 </div>
@@ -88,30 +104,6 @@
 <nav class="lab-pagination" aria-label="Experiment navigation">
 <a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
 <a class="lab-pagination-next" href="/neighborhood/east-lakeview-ledger/"><span>Next experiment</span><strong>The East Lakeview Ledger</strong></a></nav>
-<script>
-(() => {
-  for (const frame of document.querySelectorAll('iframe[data-viz-autosize]')) {
-    const minHeight = Number(frame.dataset.minHeight) || 900;
-    const resize = () => {
-      try {
-        const doc = frame.contentDocument;
-        if (!doc?.body) return;
-        const needed = Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight) + 24;
-        frame.style.height = Math.min(3200,Math.max(minHeight,needed)) + 'px';
-      } catch (_) { /* external pages may not grant height access */ }
-    };
-    frame.addEventListener('load', () => {
-      resize();
-      try {
-        const doc=frame.contentDocument;
-        if (doc?.body && 'ResizeObserver' in window) {
-          const observer=new ResizeObserver(resize);
-          observer.observe(doc.body);
-        }
-      } catch (_) {}
-    });
-  }
-})();
-</script>
+
 </div></main><footer class="lab-footer"><div class="lab-wrap"><span>Small experiments in East Lakeview, Chicago.</span><a href="/">Back to the portfolio ↗</a></div></footer>
 <script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
