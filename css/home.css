@@ -246,3 +246,17 @@ main .contact-links { margin-top: 1.5rem; }
     #contact .contact-portrait { grid-row: 1; }
     #contact .contact-links { grid-column: 1 / -1; }
 }
+
+#work .talk-list > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    text-decoration: none;
+}
+.talk-copy { min-width: 0; }
+.talk-copy small { display: block; margin-top: .2rem; font-size: .85rem; color: var(--color-text-muted); }
+.talk-play { width: 1.65rem; height: 1.65rem; flex: none; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; }
+.talk-play::after { content: ""; margin-left: .12rem; border-block: .23rem solid transparent; border-left: .36rem solid currentColor; }
+#work .talk-list a:is(:hover, :focus-visible) .talk-copy > span { text-decoration: underline; text-underline-offset: .18em; }
