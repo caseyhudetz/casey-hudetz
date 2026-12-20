@@ -76,6 +76,35 @@
       ]
     },
     {
+      "slug": "broadway-mirror",
+      "title": "A Mirror on Broadway",
+      "category": "AI images + street safety",
+      "stage": "Installed",
+      "question": "Can an AI-generated picture help get a safety fix approved?",
+      "summary": "An AI mockup helped make the case for a convex mirror at a blind corner on my son's walk to school.",
+      "genesis": "My son walks to school every day with a friend. On Broadway just south of Stratford, their route crosses the exit of the Optima parking lot. It's a blind corner. Cars pull out fast and don't honk, and nobody can see who's coming until they're already there.",
+      "experiment": "I asked for a convex safety mirror. To make the request easy to picture, I put together a one-page proposal: a map of the corner, photos looking north and south, and an AI-generated image of the mirror already in place. I shared it with Alderman Lawson on September 30, 2025.",
+      "outcome": "After some back and forth, the mirror went up. The AI image was how I sold the idea: before anyone agreed to anything, they could see exactly what I was asking for and where it would go. Now drivers and kids at that corner can see each other coming.",
+      "next": "Use the same playbook for the next small fix: a picture of the finished result, a map and one specific ask.",
+      "image": "/images/neighborhood/broadway-mirror-proposal.jpg",
+      "imageAlt": "Proposal titled Broadway Mirror Installation, shared with Alderman Lawson on September 30, 2025: an aerial map of Broadway and Stratford with the proposed location circled, a photo facing south with an AI-generated convex mirror and a photo facing north",
+      "imageFit": "contain",
+      "hideAside": true,
+      "artifacts": [],
+      "outcomeImages": [
+        {
+          "src": "/images/neighborhood/broadway-mirror-ai.jpg",
+          "alt": "AI-generated image of a convex mirror on a post at the parking lot exit",
+          "caption": "The pitch · AI-generated mirror"
+        },
+        {
+          "src": "/images/neighborhood/broadway-mirror-installed.jpg",
+          "alt": "The real convex mirror installed on a post at the parking lot exit on Broadway",
+          "caption": "The result · The installed mirror"
+        }
+      ]
+    },
+    {
       "slug": "agentic-block-party",
       "title": "Agentic Block Party Planning",
       "category": "AI + organizing",
@@ -83,15 +112,15 @@
       "question": "How much of a block party can an AI agent actually plan?",
       "summary": "I use our Cornelia block party as a yearly benchmark for what AI can really do.",
       "genesis": "A block party needs a permit, neighbors, volunteers, vendors, invitations and a surprising amount of follow-up. I help organize ours on Cornelia, and each year I check how much of that work AI can take on. It has become my personal benchmark.",
-      "experiment": "AI drafted our first invitations. They did the job, but they looked like AI. Then an artist who lives on our street painted the real one by hand, and the AI drafts went away. This year I went further. I told an agent to fill out all the paperwork and send the emails, and it did. It also drafted a grant application, and the grant helped pay for the party.",
+      "experiment": "AI drafted our first invitations. They did the job, but they looked like AI. Then Cory Wilson, an artist who lives on our street, painted the real one by hand, and the AI drafts went away. This year I went further. I told an agent to fill out all the paperwork and send the emails, and it did. It also drafted a grant application, and the grant helped pay for the party.",
       "outcome": "This was the first year I could hand an agent the paperwork and the emails and have it do them. The grant it helped write came through and helped finance the party. Time saved hasn't been measured.",
       "next": "Run the same benchmark next year and see what else I can hand off.",
       "image": "/images/neighborhood/block-party-painting.jpg",
-      "imageAlt": "Hand-drawn watercolor of the Cornelia block party: neighbors, a bouncy castle, a cargo bike and a Cornelia street sign hung between the trees",
+      "imageAlt": "Cory Wilson's hand-drawn watercolor of the Cornelia block party: neighbors, a bouncy castle, a cargo bike and a Cornelia street sign hung between the trees",
       "imageFit": "contain",
       "artifacts": [
         {
-          "label": "See the painting on Instagram",
+          "label": "Cory Wilson's painting on Instagram",
           "href": "https://www.instagram.com/p/DXvPJc9jGim/"
         }
       ],
@@ -113,7 +142,12 @@
           "alt": "Kids and parents around a long food table in the street, with a bouncy castle under the trees behind them",
           "caption": "Lunch in the street"
         }
-      ]
+      ],
+      "imageCredit": {
+        "text": "Painting by Cory Wilson",
+        "label": "See it on Instagram",
+        "href": "https://www.instagram.com/p/DXvPJc9jGim/"
+      }
     },
     {
       "slug": "civic-data-visualizations",
