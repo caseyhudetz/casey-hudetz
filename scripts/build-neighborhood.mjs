@@ -41,7 +41,7 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261220a">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261220b">
 ${extraHead}</head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -129,6 +129,7 @@ ${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Clo
     const richContent=Boolean(embeds||visualizations);
     const metrics=p.metrics?.length?`<div class="lab-case-metrics" aria-label="Results so far">${p.metrics.map(m=>`<div class="lab-case-metric"><strong class="lab-metric-value">${h(m.value)}</strong><span class="lab-metric-label">${h(m.label)}</span><small class="lab-metric-note">${h(m.note||"")}</small></div>`).join("")}</div>`:"";
     const evidence=p.evidenceImages?.length?`<div class="lab-case-evidence" aria-label="Original project evidence">${p.evidenceImages.map(e=>`<figure><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer" aria-label="View full size: ${h(e.caption)}"><img src="${h(e.src)}" alt="${h(e.alt)}" loading="lazy" decoding="async"></a><figcaption>${h(e.caption)}</figcaption></figure>`).join("")}</div>`:"";
+    const outcomeEvidence=p.outcomeImages?.length?`\n<div class="lab-case-evidence lab-case-evidence--outcome" aria-label="Photos from the experiment">${p.outcomeImages.map(e=>`<figure><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer" aria-label="View full size: ${h(e.caption)}"><img src="${h(e.src)}" alt="${h(e.alt)}" loading="lazy" decoding="async"></a><figcaption>${h(e.caption)}</figcaption></figure>`).join("")}</div>`:"";
     const main=`<main class="lab-main" id="main-content"><div class="lab-wrap">
 <article>
 <header class="lab-detail-hero">
@@ -138,7 +139,7 @@ ${p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail
 ${section("Where it began",p.genesis)}
 ${evidence}
 ${section("The experiment",p.experiment)}
-${section("What happened",p.outcome,true)}
+${section("What happened",p.outcome,true)}${outcomeEvidence}
 ${richContent?"":section("What comes next",p.next)}
 </div>${aside}</div></article>
 ${embeds}
