@@ -102,7 +102,10 @@
           "alt": "The real convex mirror installed on a post at the parking lot exit on Broadway",
           "caption": "The result · The installed mirror"
         }
-      ]
+      ],
+      "cardImage": "/images/neighborhood/broadway-mirror-thumb.jpg",
+      "cardImageAlt": "Before and after: the AI-generated mirror and the installed mirror at the parking lot exit on Broadway",
+      "cardImageFit": "cover"
     },
     {
       "slug": "agentic-block-party",
