@@ -51,7 +51,7 @@ ${url.endsWith("/neighborhood/")?'':'<nav class="lab-nav" aria-label="Site"><a h
   const foot=`<footer class="lab-footer"><div class="lab-wrap"><a href="/">Back to the portfolio ↗</a></div></footer>
 <script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>\n`;
   const visual=(p,detail=false)=>p.image?`<img src="${h(p.image)}" alt="${h(p.imageAlt||p.title)}" loading="${detail?"eager":"lazy"}" decoding="async"${p.imageFit==="contain"?' style="object-fit:contain;object-position:top center"':""}>`:"";
-  const cards=ps.filter(p=>!p.hideFromIndex).map(p=>`<a class="lab-card${p.image?"":" lab-card--text"}" href="/neighborhood/${h(p.slug)}/" aria-label="Read the ${h(p.title)} experiment">
+  const cards=ps.filter(p=>!p.hideFromIndex).map(p=>`<a class="lab-card${p.image?"":" lab-card--text"}" href="${p.href?h(p.href):`/neighborhood/${h(p.slug)}/`}"${p.href&&/^https?:/.test(p.href)?' target="_blank" rel="noopener noreferrer"':""} aria-label="${p.href?"Open":"Read"} the ${h(p.title)} experiment">
 ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--contain":""}">${visual(p)}</div>`:""}
 <div class="lab-card-body"><h3>${h(p.title)}</h3>
 <p class="lab-card-question">${h(p.question)}</p></div></a>`).join("\n");
