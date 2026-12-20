@@ -1010,3 +1010,6 @@
 /* Credit line under a hero image */
 .lab-detail-credit {margin:-1.4rem 0 2.6rem;color:var(--color-text-muted);font-size:.92rem;}
 .lab-detail-credit a {color:var(--color-text);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+
+/* Evidence photos are not links */
+.lab-case-evidence figure > img {border-radius:9px;border:1px solid var(--color-border);}
