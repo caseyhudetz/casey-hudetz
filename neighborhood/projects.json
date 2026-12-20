@@ -83,16 +83,23 @@
       "question": "How much of a block party can an AI agent actually plan?",
       "summary": "I use our Cornelia block party as a yearly benchmark for what AI can really do.",
       "genesis": "A block party needs a permit, neighbors, volunteers, vendors, invitations and a surprising amount of follow-up. I help organize ours on Cornelia, and each year I check how much of that work AI can take on. It has become my personal benchmark.",
-      "experiment": "The first clear win was the invitations. AI made the early invitation designs, before the final one was made by a person. This year I went further. I told an agent to fill out all the paperwork and send the emails, and it did. It also drafted a grant application, and the grant helped pay for the party.",
+      "experiment": "AI drafted our first invitations. They did the job, but they looked like AI. Then an artist who lives on our street painted the real one by hand, and the AI drafts went away. This year I went further. I told an agent to fill out all the paperwork and send the emails, and it did. It also drafted a grant application, and the grant helped pay for the party.",
       "outcome": "This was the first year I could hand an agent the paperwork and the emails and have it do them. The grant it helped write came through and helped finance the party. Time saved hasn't been measured.",
       "next": "Run the same benchmark next year and see what else I can hand off.",
-      "image": "/images/block-party.jpg",
-      "imageAlt": "Three AI-made invitation designs for the Cornelia block party",
-      "imageFit": "cover",
+      "image": "/images/neighborhood/block-party-painting.jpg",
+      "imageAlt": "Hand-drawn watercolor of the Cornelia block party: neighbors, a bouncy castle, a cargo bike and a Cornelia street sign hung between the trees",
+      "imageFit": "contain",
       "artifacts": [
         {
-          "label": "See the invitations",
+          "label": "See the painting on Instagram",
           "href": "https://www.instagram.com/p/DXvPJc9jGim/"
+        }
+      ],
+      "evidenceImages": [
+        {
+          "src": "/images/block-party.jpg",
+          "alt": "Three AI-made invitation drafts for the Cornelia block party",
+          "caption": "Before · The AI drafts"
         }
       ]
     },
