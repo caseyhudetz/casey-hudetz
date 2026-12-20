@@ -5,14 +5,32 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+const VIEWPORT_VIZ_STYLE=`<style>
+/* A dashboard is a viewport, not a document to grow to its scroll height. */
+.lab-page .lab-viz-gallery .lab-viz-content iframe {
+  display:block;
+  width:100%;
+  height:clamp(480px, 62vw, 700px);
+  max-height:80vh;
+  min-height:0;
+}
+@media (max-width:680px) {
+  .lab-page .lab-viz-gallery .lab-viz-content iframe {
+    height:clamp(420px, 72vh, 580px);
+    max-height:none;
+  }
+}
+</style>
+`;
+
 function buildPages(data) {
   const h=(v)=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const ps=data.projects;
   if(!Array.isArray(ps)||ps.length===0)throw Error("At least one project is required");
   const unique=new Set(ps.map(p=>p.slug));
   if(unique.size!==ps.length)throw Error("Project slugs must be unique");
-  for(const p of ps){for(const k of ["title","slug","category","stage","question","summary","genesis","experiment","outcome","next","artifacts"]){if(!p[k])throw Error(`Missing ${k}: ${p.slug}`)}}
-  const head=(title,desc,url)=>`<!doctype html><html lang="en"><head>
+  for(const p of ps){for(const k of (p.customPage?["title","slug","question"]:["title","slug","category","stage","question","summary","genesis","experiment","outcome","next","artifacts"])){if(!p[k])throw Error(`Missing ${k}: ${p.slug}`)}}
+  const head=(title,desc,url,extraHead="")=>`<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#FAFAFA">
 <meta name="description" content="${h(desc)}">
@@ -23,17 +41,17 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261129d">
-</head><body class="lab-page">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261220a">
+${extraHead}</head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
 <a class="lab-brand" href="/">Casey Hudetz</a>
-<nav class="lab-nav" aria-label="Site">${url.endsWith("/neighborhood/")?'<a href="/">Portfolio</a>':'<a href="/neighborhood/">All experiments</a>'}</nav>
+${url.endsWith("/neighborhood/")?'':'<nav class="lab-nav" aria-label="Site"><a href="/neighborhood/">All experiments</a></nav>'}
 </div></header>`;
-  const foot=`<footer class="lab-footer"><div class="lab-wrap"><span>Small experiments in East Lakeview, Chicago.</span><a href="/">Back to the portfolio ↗</a></div></footer>
+  const foot=`<footer class="lab-footer"><div class="lab-wrap"><a href="/">Back to the portfolio ↗</a></div></footer>
 <script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>\n`;
   const visual=(p,detail=false)=>p.image?`<img src="${h(p.image)}" alt="${h(p.imageAlt||p.title)}" loading="${detail?"eager":"lazy"}" decoding="async"${p.imageFit==="contain"?' style="object-fit:contain;object-position:top center"':""}>`:"";
-  const cards=ps.map(p=>`<a class="lab-card${p.image?"":" lab-card--text"}" href="/neighborhood/${h(p.slug)}/" aria-label="Read the ${h(p.title)} experiment">
+  const cards=ps.filter(p=>!p.hideFromIndex).map(p=>`<a class="lab-card${p.image?"":" lab-card--text"}" href="/neighborhood/${h(p.slug)}/" aria-label="Read the ${h(p.title)} experiment">
 ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--contain":""}">${visual(p)}</div>`:""}
 <div class="lab-card-body"><h3>${h(p.title)}</h3>
 <p class="lab-card-question">${h(p.question)}</p></div></a>`).join("\n");
@@ -45,16 +63,16 @@ ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--
 <section class="lab-collection" aria-labelledby="experiments-heading"><div class="lab-collection-intro">
 <h2 id="experiments-heading">The experiments</h2></div>
 <div class="lab-grid">${cards}</div>
-<p class="lab-honesty">Not every experiment has a result yet. That's part of the point.</p>
 </section></div></main>`;
   const files={"neighborhood/index.html":head("Neighborhood Experiments | Casey Hudetz","A living collection of small AI, design and civic experiments in Chicago's East Lakeview.","https://caseyhudetz.com/neighborhood/")+index+foot};
   const section=(title,body,isOutcome=false)=>`<section class="lab-detail-section${isOutcome?" lab-detail-section--outcome":""}">
 <div class="lab-detail-section-head"><h2>${h(title)}</h2></div><p>${h(body)}</p></section>`;
   ps.forEach((p,i)=>{
+    if(p.customPage)return;
     const next=i<ps.length-1 ? ps[i+1] : null;
     const links=p.artifacts.length?`<ul class="lab-artifact-list">${p.artifacts.map(a=>`<li><a href="${h(a.href)}" target="_blank" rel="noopener noreferrer">${h(a.label)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`:`<p class="lab-aside-note">No public artifact is linked yet. Evidence can be added here as this experiment develops.</p>`;
     const isEssay=p.layout==="essay";
-    const aside=isEssay?"":`<aside class="lab-detail-aside" aria-label="Experiment details"><div class="lab-detail-aside-card">
+    const aside=isEssay||p.hideAside?"":`<aside class="lab-detail-aside" aria-label="Experiment details"><div class="lab-detail-aside-card">
 <p class="lab-aside-stage">${h(p.stage)}</p>
 ${links}
 </div></aside>`;
@@ -66,6 +84,7 @@ ${p.embeds.map((e,i)=>`<div class="lab-prototype-block">
 <iframe title="${h(e.title)}" src="${h(e.src)}" class="lab-prototype-frame" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-downloads allow-modals allow-pointer-lock"></iframe>
 </div>`).join("")}
 </section>`:"";
+    const viewportViz=p.vizLayout==="viewport";
     const visualizations=p.visualizations?.length?`<section class="lab-viz-gallery" aria-labelledby="viz-gallery-title">
 <h2 id="viz-gallery-title">Explore the maps</h2>
 <p class="lab-viz-lede">Six ways I tried to make the neighborhood more legible. Open a visualization here or explore it on its own page. These are explorations, not evidence of changed city outcomes.</p>
@@ -75,12 +94,12 @@ ${p.visualizations.map(v=>`<section class="lab-viz-item" aria-label="${h(v.title
 <div class="lab-viz-content">
 <p>${h(v.description)}</p>
 <div class="lab-viz-links"><a href="${h(v.open||v.src)}" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="${h(v.source)}" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" style="height:${h(v.height||900)}px" data-min-height="${h(v.height||900)}"${v.origin==="live"?"":' data-viz-autosize="true"'}></iframe>
+<iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"${viewportViz?"":` style="height:${h(v.height||900)}px" data-min-height="${h(v.height||900)}"${v.origin==="live"?"":' data-viz-autosize="true"'}`}></iframe>
 ${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>':'<p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>'}
 </div></section>`).join("")}
 </div>
 </section>`:"";
-    const vizResizeScript=p.visualizations?.length?`<script>
+    const vizResizeScript=p.visualizations?.length&&!viewportViz?`<script>
 (() => {
   for (const frame of document.querySelectorAll('iframe[data-viz-autosize]')) {
     const minHeight = Number(frame.dataset.minHeight) || 900;
@@ -113,7 +132,7 @@ ${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Clo
 <header class="lab-detail-hero">
 <h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p>${isEssay?`<p class="lab-essay-status">${h(p.stage)}</p>`:""}${metrics}</header>
 ${p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}${isEssay?" lab-detail-visual--essay":""}">${visual(p,true)}</figure>`:""}
-<div class="lab-detail-layout${isEssay?" lab-detail-layout--essay":""}"><div class="lab-detail-story">
+<div class="lab-detail-layout${isEssay?" lab-detail-layout--essay":""}${p.hideAside&&!isEssay?" lab-detail-layout--solo":""}"><div class="lab-detail-story">
 ${section("Where it began",p.genesis)}
 ${evidence}
 ${section("The experiment",p.experiment)}
@@ -128,7 +147,7 @@ ${richContent?`<div class="lab-essay-followup">${section("What comes next",p.nex
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
 ${vizResizeScript}
 </div></main>`;
-    files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`)+main+foot;
+    files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`,viewportViz?VIEWPORT_VIZ_STYLE:"")+main+foot;
   });
   return files;
 }

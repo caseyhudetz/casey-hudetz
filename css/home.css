@@ -157,6 +157,7 @@ main .contact-links { margin-top: 1.5rem; }
 #ideas details, .film-collections { margin-top: 2rem; }
 .collection .video-grid { margin: 0; }
 .experiment-tiles { margin: 0 0 1.75rem; }
+@media (min-width: 900px) { .nfx-preview.experiment-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .portfolio .experiment-tiles a { text-decoration: none; }
 .biography { grid-template-columns: 1fr 2fr; }
 .biography p { max-width: 62ch; font-size: 1.08rem; }
