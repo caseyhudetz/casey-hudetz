@@ -48,8 +48,10 @@ ${extraHead}</head><body class="lab-page">
 <a class="lab-brand" href="/">Casey Hudetz</a>
 ${url.endsWith("/neighborhood/")?'':'<nav class="lab-nav" aria-label="Site"><a href="/neighborhood/">All experiments</a></nav>'}
 </div></header>`;
-  const foot=`<footer class="lab-footer"><div class="lab-wrap"><a href="/">Back to the portfolio ↗</a></div></footer>
-<script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>\n`;
+  const analytics=`<script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>\n`;
+  const foot=`<footer class="lab-footer"><div class="lab-wrap"><a href="/">Back to the portfolio ↗</a></div></footer>\n`+analytics;
+  // Detail pages already end with "All experiments", so they skip the footer link.
+  const detailFoot=analytics;
   const visual=(p,detail=false)=>p.image?`<img src="${h(p.image)}" alt="${h(p.imageAlt||p.title)}" loading="${detail?"eager":"lazy"}" decoding="async"${p.imageFit==="contain"?' style="object-fit:contain;object-position:top center"':""}>`:"";
   const cards=ps.filter(p=>!p.hideFromIndex).map(p=>`<a class="lab-card${p.image?"":" lab-card--text"}" href="${p.href?h(p.href):`/neighborhood/${h(p.slug)}/`}"${p.href&&/^https?:/.test(p.href)?' target="_blank" rel="noopener noreferrer"':""} aria-label="${p.href?"Open":"Read"} the ${h(p.title)} experiment">
 ${p.image?`<div class="lab-card-media${p.imageFit==="contain"?" lab-card-media--contain":""}">${visual(p)}</div>`:""}
@@ -147,7 +149,7 @@ ${richContent?`<div class="lab-essay-followup">${section("What comes next",p.nex
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
 ${vizResizeScript}
 </div></main>`;
-    files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`,viewportViz?VIEWPORT_VIZ_STYLE:"")+main+foot;
+    files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`,viewportViz?VIEWPORT_VIZ_STYLE:"")+main+detailFoot;
   });
   return files;
 }
