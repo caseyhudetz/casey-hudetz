@@ -999,3 +999,6 @@
   .nfx-more-item { grid-template-columns: 1fr; }
   .nfx-more-item img { height: 175px; min-height: 0; }
 }
+
+/* Detail pages without the side card */
+.lab-detail-layout--solo {grid-template-columns:minmax(0,1fr);max-width:46rem;}

@@ -10,7 +10,7 @@
       "summary": "What began with missing trees in Wendt Park became a way to find planting gaps across East Lakeview.",
       "genesis": "Trees kept disappearing from Wendt Park without being replaced. I used old Google Earth views and photographs to document what was missing, then sent the Park District a replanting request in May 2025. The trees were eventually replaced. But I kept seeing the same gap elsewhere.",
       "experiment": "Stump maps Chicago 311 records for recently closed tree-removal requests and planting requests. I check flagged locations in person, confirm when a stump or empty pit remains and file a planting request where one is missing.",
-      "outcome": "At Wendt Park, the trees were replaced after my advocacy. In August 2026, six separate planting-request submissions appear in my 311 emails. Forestry later approved two trees on Melrose and one on Wellington. I sent the requested confirmations and followed up with the ward office. Planting dates and completed plantings remain unverified.",
+      "outcome": "At Wendt Park, the trees were replaced after my advocacy. Since then I've filed planting requests across East Lakeview, and Forestry has approved new trees on Melrose and Wellington. I sent the requested confirmations and followed up with the ward office. Planting dates and completed plantings remain unverified.",
       "next": "Ideally, closing a tree-removal request would automatically create a planting request. For now, Stump makes the missing follow-up visible.",
       "image": "/images/neighborhood/stump.jpg",
       "imageAlt": "Stump interface showing parkway tree records on a map",
@@ -31,18 +31,6 @@
         "A visual replanting request shared with the Chicago Park District on May 21, 2025 estimated 36% of park trees removed over four years, and 42% of the area's original tree count including a nearby private-property tree. These are figures in Casey's presentation, not independently audited municipal statistics.",
         "Stump uses Chicago 311 records for neighborhood tree-removal and planting-request gaps; physical vacancies are confirmed in the field before requests are filed.",
         "Wendt Park replacements and approvals of several later neighborhood planting requests are reported by Casey; individual request numbers and confirmed planting dates have not yet been documented."
-      ],
-      "metrics": [
-        {
-          "value": "6",
-          "label": "311 planting requests submitted",
-          "note": "August 29–30, 2026 confirmations"
-        },
-        {
-          "value": "3",
-          "label": "Trees approved for planting",
-          "note": "Across two requests, September 2026"
-        }
       ],
       "evidenceImages": [
         {
@@ -91,20 +79,20 @@
       "slug": "agentic-block-party",
       "title": "Agentic Block Party Planning",
       "category": "AI + organizing",
-      "stage": "Planning experiment",
-      "question": "What parts of a neighborhood event can AI help organize?",
-      "summary": "Testing AI support for the logistics and communication behind a real block gathering.",
-      "genesis": "A block party needs permits, neighbors, volunteers, vendors, communications and a surprising amount of follow-up. Much of that is repetitive but still requires judgment.",
-      "experiment": "Explored an AI-supported planning workflow around the Cornelia block party, alongside a small site concept for local information and coordination. The experiment asks which tasks can be drafted or tracked by an agent and which need an organizer's approval.",
-      "outcome": "Planning artifacts and a block-club site specification exist. A measured comparison of time saved or tasks handled autonomously has not been published.",
-      "next": "Document the actual planning timeline, human approvals, messages sent and a realistic estimate of effort saved.",
+      "stage": "Yearly benchmark",
+      "question": "How much of a block party can an AI agent actually plan?",
+      "summary": "I use our Cornelia block party as a yearly benchmark for what AI can really do.",
+      "genesis": "A block party needs a permit, neighbors, volunteers, vendors, invitations and a surprising amount of follow-up. I help organize ours on Cornelia, and each year I check how much of that work AI can take on. It has become my personal benchmark.",
+      "experiment": "The first clear win was the invitations. AI made the early invitation designs, before the final one was made by a person. This year I went further. I told an agent to fill out all the paperwork and send the emails, and it did. It also drafted a grant application, and the grant helped pay for the party.",
+      "outcome": "This was the first year I could hand an agent the paperwork and the emails and have it do them. The grant it helped write came through and helped finance the party. Time saved hasn't been measured.",
+      "next": "Run the same benchmark next year and see what else I can hand off.",
       "image": "/images/block-party.jpg",
-      "imageAlt": "Neighborhood block party gathering on a Chicago street",
+      "imageAlt": "Three AI-made invitation designs for the Cornelia block party",
       "imageFit": "cover",
       "artifacts": [
         {
-          "label": "View the block-club project",
-          "href": "https://github.com/caseyhudetz/cornelia-block"
+          "label": "See the invitations",
+          "href": "https://www.instagram.com/p/DXvPJc9jGim/"
         }
       ]
     },
@@ -193,7 +181,9 @@
           "origin": "snapshot",
           "height": 1080
         }
-      ]
+      ],
+      "vizLayout": "viewport",
+      "hideAside": true
     },
     {
       "slug": "east-lakeview-ledger",
@@ -218,7 +208,8 @@
           "label": "View the publishing project",
           "href": "https://github.com/caseyhudetz/ledger"
         }
-      ]
+      ],
+      "hideFromIndex": true
     },
     {
       "slug": "weekly-mission",
@@ -307,6 +298,15 @@
       "artifacts": [],
       "embedHeading": "Testing what AI can help make",
       "embedIntro": "A 3D concept and an assembly guide let me explore the idea before going to a workshop. They're starting points for a real build, not proof that the mechanism works."
+    },
+    {
+      "slug": "library-holds",
+      "title": "Library Holds",
+      "question": "Why should I have to open an app to find out if a library book is waiting for me?",
+      "image": "/images/neighborhood/library-holds-thumb.jpg",
+      "imageAlt": "Illustration of asking Alexa whether library books are ready",
+      "imageFit": "cover",
+      "customPage": true
     }
   ]
 }
