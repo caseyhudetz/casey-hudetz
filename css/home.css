@@ -263,3 +263,23 @@ main .contact-links { margin-top: 1.5rem; }
 .talk-play { width: 1.65rem; height: 1.65rem; flex: none; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; }
 .talk-play::after { content: ""; margin-left: .12rem; border-block: .23rem solid transparent; border-left: .36rem solid currentColor; }
 #work .talk-list a:is(:hover, :focus-visible) .talk-copy > span { text-decoration: underline; text-underline-offset: .18em; }
+
+/* Give readers a clear next step after the Civic AI previews. */
+.nfx-end { display: flex; justify-content: center; margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+.nfx-end-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    min-height: 48px;
+    padding: .8rem 1.5rem;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border: 1px solid var(--color-text);
+    border-radius: 6px;
+    font: 600 1rem/1.4 var(--font-body);
+    text-decoration: none;
+}
+.nfx-end-cta:hover { background: transparent; color: var(--color-text); }
+.nfx-end-cta:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+@media (max-width: 680px) { .nfx-end-cta { width: 100%; } }

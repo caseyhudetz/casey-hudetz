@@ -235,27 +235,33 @@
         }, { passive: true });
     }
 
-    // First video autoplay (muted) with click to restart
-    if (firstVideo) {
-        const experimentsSection = document.getElementById('experiments');
+    // Preview the first experiment only when the actual video is in view.
+    // Keep native controls intact and respect reduced-motion/data-saving preferences.
+    if (firstVideo && 'IntersectionObserver' in window) {
+        let previewAttempted = false;
+        firstVideo.addEventListener('play', () => { previewAttempted = true; }, { once: true });
+
         const autoplayObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting && currentSlide === 0) {
-                    firstVideo.play().catch(() => {});
-                } else {
-                    firstVideo.pause();
+                const inView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+                if (!inView || currentSlide !== 0) {
+                    if (!firstVideo.paused) firstVideo.pause();
+                    return;
                 }
+
+                if (previewAttempted ||
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                    navigator.connection?.saveData) return;
+
+                previewAttempted = true;
+                firstVideo.muted = true;
+                firstVideo.play().catch(() => {
+                    // Autoplay may be blocked (e.g. iOS Low Power Mode). Native play remains available.
+                });
             });
-        }, { threshold: 0.3 });
+        }, { threshold: 0.5 });
 
-        if (experimentsSection) autoplayObserver.observe(experimentsSection);
-
-        firstVideo.addEventListener('click', () => {
-            firstVideo.currentTime = 0;
-            firstVideo.muted = false;
-            firstVideo.controls = true;
-            firstVideo.play();
-        });
+        autoplayObserver.observe(firstVideo);
     }
 
     // Animated Films Carousel
