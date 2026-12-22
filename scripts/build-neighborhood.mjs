@@ -20,6 +20,15 @@ const VIEWPORT_VIZ_STYLE=`<style>
     max-height:none;
   }
 }
+/* An embedded map captures the thumb that is trying to scroll past it, so
+   phones get a picture that opens the map on its own page instead. */
+.lab-viz-shot { display:none; }
+@media (max-width:680px), (pointer:coarse) {
+  .lab-page .lab-viz-gallery .lab-viz-content iframe.has-shot { display:none; }
+  .lab-viz-shot { display:block; position:relative; border:1px solid #d9d9d4; border-radius:12px; overflow:hidden; }
+  .lab-viz-shot img { display:block; width:100%; height:auto; }
+  .lab-viz-shot span { display:block; padding:14px 16px; background:#161616; color:#fff; font-size:16px; font-weight:600; line-height:1.25; text-align:center; }
+}
 </style>
 `;
 
@@ -89,15 +98,15 @@ ${p.embeds.map((e,i)=>`<div class="lab-prototype-block">
     const viewportViz=p.vizLayout==="viewport";
     const visualizations=p.visualizations?.length?`<section class="lab-viz-gallery" aria-labelledby="viz-gallery-title">
 <h2 id="viz-gallery-title">Explore the maps</h2>
-<p class="lab-viz-lede">Six ways I tried to make the neighborhood more legible. Open a visualization here or explore it on its own page. These are explorations, not evidence of changed city outcomes.</p>
+<p class="lab-viz-lede">Six maps, one question each. Explore them here or open any of them on its own page. They show what the city recorded, not that anything got fixed.</p>
 <div class="lab-viz-list">
 ${p.visualizations.map(v=>`<section class="lab-viz-item" aria-label="${h(v.title)}">
 <div class="lab-viz-header"><h3>${h(v.title)}</h3><p>${h(v.focus)}</p></div>
 <div class="lab-viz-content">
 <p>${h(v.description)}</p>
 <div class="lab-viz-links"><a href="${h(v.open||v.src)}" target="_blank" rel="noopener noreferrer">Open full-screen</a><a href="${h(v.source)}" target="_blank" rel="noopener noreferrer">Source code</a></div>
-<iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"${viewportViz?"":` style="height:${h(v.height||900)}px" data-min-height="${h(v.height||900)}"${v.origin==="live"?"":' data-viz-autosize="true"'}`}></iframe>
-${v.origin==="live"?'<p class="lab-viz-note">This example loads the existing Cloudflare app. If the frame is blocked, use Open full-screen.</p>':'<p class="lab-viz-note">This is a portfolio-hosted copy of the original experiment. Use Source code to see the original project.</p>'}
+<iframe title="${h(v.title)} interactive neighborhood visualization" src="${h(v.src)}"${v.shot?' class="has-shot"':""} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"${viewportViz?"":` style="height:${h(v.height||900)}px" data-min-height="${h(v.height||900)}"${v.origin==="live"?"":' data-viz-autosize="true"'}`}></iframe>
+${v.shot?`<a class="lab-viz-shot" href="${h(v.open||v.src)}" target="_blank" rel="noopener noreferrer"><img src="${h(v.shot)}" alt="${h(v.title)} map" width="780" height="960" loading="lazy" decoding="async"><span>Open the map</span></a>`:""}
 </div></section>`).join("")}
 </div>
 </section>`:"";

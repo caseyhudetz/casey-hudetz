@@ -13,11 +13,11 @@
       "outcome": "At Wendt Park, the trees were replaced after my advocacy. Since then I've filed planting requests across East Lakeview, and Forestry has approved new trees on Melrose and Wellington. I sent the requested confirmations and followed up with the ward office. Planting dates and completed plantings remain unverified.",
       "next": "Ideally, closing a tree-removal request would automatically create a planting request. For now, Stump makes the missing follow-up visible.",
       "image": "/images/neighborhood/stump.jpg",
-      "imageAlt": "Stump interface showing parkway tree records on a map",
+      "imageAlt": "Stump map of East Lakeview with a dot for each spot where a street tree may be missing",
       "imageFit": "cover",
       "artifacts": [
         {
-          "label": "Open the Stump prototype",
+          "label": "Open Stump",
           "href": "https://stump.hudetz.workers.dev/"
         },
         {
@@ -160,7 +160,7 @@
       "question": "What can I see in the data that I couldn't see on the street?",
       "summary": "Public records turned into neighborhood-scale maps. Useful knowledge, but not yet change.",
       "genesis": "I wanted to see patterns hidden in the way a city records everyday problems: an unsafe bike corridor, a cluster of rodent complaints, a sidewalk full of scooters or the agencies responsible for one address. Citywide tables rarely make those patterns feel local.",
-      "experiment": "I used AI and public datasets, especially Chicago 311 and crash records, to build a series of visualizations. They made it easy to explore trends by block, place and time. Each one answered a different question about East Lakeview.",
+      "experiment": "I used AI and public datasets, especially Chicago 311 and crash records, to build a series of maps. You can explore each one by block, place or time. Each answers a different question about East Lakeview.",
       "outcome": "These maps helped me understand my neighborhood and showed what one person could build with AI and public data. But they didn't, by themselves, fix a crossing, remove a scooter or solve a rodent problem. Knowledge without action is only the beginning.",
       "next": "Use a finding to choose a specific location, check it in person, contact the right person and record what happened. That's the bridge to the Weekly Mission experiment.",
       "image": "/images/neighborhood/seeing-neighborhood.svg",
@@ -179,63 +179,69 @@
       "visualizations": [
         {
           "title": "Jurisdiction",
-          "focus": "Who actually owns this problem?",
-          "description": "Explore the layers of civic responsibility crossing a single East Lakeview address.",
+          "focus": "Who is responsible for this spot?",
+          "description": "Type an address, or use your location, to see its ward, districts and schools and who owns the sidewalk, the tree and the pipe out front.",
           "src": "https://jurisdiction.hudetz.workers.dev/",
           "open": "https://jurisdiction.hudetz.workers.dev/",
           "source": "https://github.com/caseyhudetz/jurisdiction",
           "origin": "live",
-          "height": 900
+          "height": 900,
+          "shot": "/images/neighborhood/map-jurisdiction.jpg"
         },
         {
-          "title": "Bike Crashes",
+          "title": "Bike crashes",
           "focus": "When and where are cyclists getting hurt?",
-          "description": "Reported crashes mapped over time, including how danger shifts by day and hour.",
-          "src": "/neighborhood/visualizations/apps/bike/",
-          "open": "/neighborhood/visualizations/apps/bike/",
+          "description": "Every bike crash reported to police since 2018, by year, hour and day, with the nearest bike lane and how badly someone was hurt.",
+          "src": "https://bike.hudetz.workers.dev/",
+          "open": "https://bike.hudetz.workers.dev/",
           "source": "https://github.com/caseyhudetz/bike",
-          "origin": "snapshot",
-          "height": 950
+          "origin": "live",
+          "height": 950,
+          "shot": "/images/neighborhood/map-bike.jpg"
         },
         {
           "title": "Scoot",
-          "focus": "Where do sidewalk obstructions cluster?",
-          "description": "Poorly parked scooter complaints animated month by month from Chicago 311.",
-          "src": "/neighborhood/visualizations/apps/scoot/",
-          "open": "/neighborhood/visualizations/apps/scoot/",
+          "focus": "Where do scooters block the sidewalk?",
+          "description": "Four years of 311 complaints about badly parked e-scooters. Press play to watch them spread month by month.",
+          "src": "https://scoot.hudetz.workers.dev/",
+          "open": "https://scoot.hudetz.workers.dev/",
           "source": "https://github.com/caseyhudetz/scoot",
-          "origin": "snapshot",
-          "height": 920
+          "origin": "live",
+          "height": 920,
+          "shot": "/images/neighborhood/map-scoot.jpg"
         },
         {
-          "title": "The Rats of Lakeview",
-          "focus": "Which blocks report repeated rodent problems?",
-          "description": "311 rodent complaints examined at the block level, rather than as a citywide total.",
-          "src": "/neighborhood/visualizations/apps/rats/",
-          "open": "/neighborhood/visualizations/apps/rats/",
+          "title": "Rats",
+          "focus": "Which blocks keep reporting rats?",
+          "description": "More than 8,000 rodent complaints since 2019, mapped by block. Fifty blocks account for nearly half of them.",
+          "src": "https://rats.hudetz.workers.dev/",
+          "open": "https://rats.hudetz.workers.dev/",
           "source": "https://github.com/caseyhudetz/rats",
-          "origin": "snapshot",
-          "height": 900
+          "origin": "live",
+          "height": 900,
+          "shot": "/images/neighborhood/map-rats.jpg"
         },
         {
-          "title": "Graffiti in the 44th Ward",
-          "focus": "What gets reported and what gets cleared?",
-          "description": "An exploration of graffiti requests and service responses drawn from Chicago 311.",
+          "title": "Graffiti",
+          "focus": "What gets cleaned, and what comes back?",
+          "description": "Open graffiti requests, two years of history and the walls that keep getting hit, live from 311.",
           "src": "/neighborhood/visualizations/apps/graffiti/",
           "open": "/neighborhood/visualizations/apps/graffiti/",
           "source": "https://github.com/caseyhudetz/graffiti-watch",
           "origin": "snapshot",
-          "height": 950
+          "height": 950,
+          "shot": "/images/neighborhood/map-graffiti.jpg"
         },
         {
           "title": "Lakeview Brain",
-          "focus": "What needs attention nearby?",
-          "description": "A neighborhood map and digest of visible service requests and local signals.",
+          "focus": "What still needs doing nearby?",
+          "description": "Two city lists on one map: closed tree-removal requests with no new tree asked for, and graffiti reports still open.",
           "src": "/neighborhood/visualizations/apps/lakeview-brain/",
           "open": "/neighborhood/visualizations/apps/lakeview-brain/",
           "source": "https://github.com/caseyhudetz/lakeview-brain",
           "origin": "snapshot",
-          "height": 1080
+          "height": 1080,
+          "shot": "/images/neighborhood/map-lakeview-brain.jpg"
         }
       ],
       "vizLayout": "viewport",
@@ -303,15 +309,15 @@
       "slug": "gone",
       "title": "Gone",
       "category": "Computer vision + 311",
-      "stage": "Working prototype",
-      "question": "What if reporting a neighborhood problem took one photograph?",
-      "summary": "A photo-first way to understand a street-level problem and prepare the relevant city request.",
-      "genesis": "Residents shouldn't need to learn a municipal service taxonomy just to flag graffiti, a damaged fixture or a missing tree.",
-      "experiment": "Built a prototype that uses a photo to identify the type of issue and prepare the relevant 311 reporting path. The emphasis is reducing the friction between noticing a problem and drafting a useful report.",
-      "outcome": "A public prototype is linked. This does not establish that the app submits official tickets automatically or that reported problems have been resolved.",
-      "next": "Test the prepared requests with actual 311 categories and track what happens after a resident submits them.",
+      "stage": "Live",
+      "question": "What if reporting graffiti took one photograph?",
+      "summary": "A photo becomes an official Chicago 311 graffiti removal request.",
+      "genesis": "Residents shouldn't need to learn how the city sorts its service requests just to flag graffiti. The official form asks for a location, a description, the kind of surface and how high up it is.",
+      "experiment": "Take a photo of a tag. AI drafts the whole request from it: the location, the description and the city's intake questions. You check it, fix anything it got wrong and send it to Chicago 311 through the city's Open311 connection. Nothing goes out until you approve it, and there's no account to make.",
+      "outcome": "Gone is live and anyone can use it. I haven't yet measured how many reports it has sent or how quickly those walls were cleaned.",
+      "next": "Count the reports and follow a few from photo to clean wall. The Graffiti map shows why that matters: the ward usually clears a tag within a day, and the same walls often get hit again within weeks.",
       "image": "/images/neighborhood/gone.jpg",
-      "imageAlt": "Gone prototype interface for photographing and classifying a 311 issue",
+      "imageAlt": "Gone's opening screen with buttons to open the camera or pick a photo of graffiti",
       "imageFit": "cover",
       "artifacts": [
         {
