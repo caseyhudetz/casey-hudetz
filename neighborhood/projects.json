@@ -2,6 +2,16 @@
   "intro": "An evolving record of making, field-testing and following up on small civic ideas in East Lakeview, Chicago.",
   "projects": [
     {
+      "slug": "hearabouts",
+      "title": "Hearabouts",
+      "question": "A free weekly email that turns Chicago's public records into short stories about East Lakeview. Every Wednesday, two minutes to read.",
+      "image": "/images/neighborhood/hearabouts.jpg",
+      "imageAlt": "Map of the streets Hearabouts covers in East Lakeview, from Halsted to the lake and Diversey to Irving Park",
+      "imageFit": "cover",
+      "customPage": true,
+      "href": "https://hearabouts.fyi/"
+    },
+    {
       "slug": "stump",
       "title": "Stump",
       "category": "Trees + 311",
