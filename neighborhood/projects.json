@@ -84,7 +84,7 @@
       "summary": "An AI mockup helped make the case for a convex mirror at a blind corner on my son's walk to school.",
       "genesis": "My son walks to school every day with a friend. On Broadway just south of Stratford, their route crosses the exit of the Optima parking lot. It's a blind corner. Cars pull out fast and don't honk, and nobody can see who's coming until they're already there.",
       "experiment": "I asked for a convex safety mirror. To make the request easy to picture, I put together a one-page proposal: a map of the corner, photos looking north and south, and an AI-generated image of the mirror already in place. I shared it with Alderman Lawson on September 30, 2025.",
-      "outcome": "After some back and forth, the mirror went up. The AI image was how I sold the idea: before anyone agreed to anything, they could see exactly what I was asking for and where it would go. Now drivers and kids at that corner can see each other coming.",
+      "outcome": "After some back and forth, the mirror went up. The AI image helped me make the case: before anyone agreed to anything, they could see exactly what I was asking for and where it would go. The installed mirror gives people at the blind corner another way to see around it.",
       "next": "Use the same playbook for the next small fix: a picture of the finished result, a map and one specific ask.",
       "image": "/images/neighborhood/broadway-mirror-proposal.jpg",
       "imageAlt": "Proposal titled Broadway Mirror Installation, shared with Alderman Lawson on September 30, 2025: an aerial map of Broadway and Stratford with the proposed location circled, a photo facing south with an AI-generated convex mirror and a photo facing north",
@@ -95,17 +95,25 @@
         {
           "src": "/images/neighborhood/broadway-mirror-ai.jpg",
           "alt": "AI-generated image of a convex mirror on a post at the parking lot exit",
-          "caption": "The pitch · AI-generated mirror"
+          "caption": "AI mockup"
         },
         {
           "src": "/images/neighborhood/broadway-mirror-installed.jpg",
           "alt": "The real convex mirror installed on a post at the parking lot exit on Broadway",
-          "caption": "The result · The installed mirror"
+          "caption": "Installed mirror"
         }
       ],
       "cardImage": "/images/neighborhood/broadway-mirror-thumb.jpg",
       "cardImageAlt": "Before and after: the AI-generated mirror and the installed mirror at the parking lot exit on Broadway",
-      "cardImageFit": "cover"
+      "cardImageFit": "cover",
+      "layout": "mirror",
+      "proposal": {
+        "request": "Install a convex safety mirror",
+        "goal": "Improve visibility for drivers and pedestrians entering or exiting the Optima parking lot.",
+        "date": "September 30, 2025",
+        "recipient": "Alderman Lawson",
+        "mapAlt": "Cropped aerial map from the original proposal: Broadway runs diagonally past Stratford, with the proposed mirror location circled in green at the Optima parking lot exit, just south of Stratford."
+      }
     },
     {
       "slug": "agentic-block-party",
