@@ -12,6 +12,16 @@
       "href": "https://hearabouts.fyi/"
     },
     {
+      "slug": "lot",
+      "title": "Lot",
+      "question": "What could the parking lot at Roscoe and Broadway be instead? Look around a compact plaza and a family park in 3D.",
+      "image": "/images/neighborhood/lot.jpg",
+      "imageAlt": "3D model of a family park between two buildings, with picnic tables, a lawn and a play area",
+      "imageFit": "cover",
+      "customPage": true,
+      "href": "/lot/"
+    },
+    {
       "slug": "stump",
       "title": "Stump",
       "category": "Trees + 311",
