@@ -44,3 +44,6 @@ Keep the homepage introduction in normal flow at every width. Only the compact n
 At 680px and below, pair the name with a Menu disclosure. Reuse the desktop section links and leave them visible if JavaScript is unavailable. Check both menu states and scroll to a section before signing off.
 
 Featured videos, recorded talks and film thumbnails open in the video overlay. Keep their source links usable without JavaScript. Keep the Ledger out of the portfolio project grids.
+
+## Neighborhood maps
+The maps on /neighborhood/civic-data-visualizations/ embed the live apps at *.hudetz.workers.dev (Jurisdiction, Bike crashes, Scoot, Rats). Graffiti and Lakeview Brain have no live address of their own yet, so the site carries copies in neighborhood/visualizations/apps/: copy index.html over from graffiti-watch and lakeview-brain whenever those change. The old bike, scoot and rats copies are redirects. Phones show a picture (`shot` in projects.json) that opens the map, because an embedded map traps scrolling. The older *.caseymhudetz.workers.dev addresses no longer resolve.
