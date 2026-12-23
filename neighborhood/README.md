@@ -29,6 +29,10 @@ A growing field journal at [caseyhudetz.com/neighborhood/](https://caseyhudetz.c
 
 The [GitHub Actions workflow](../.github/workflows/build-neighborhood.yml) also rebuilds pages when the project source or template changes on `main`. It checks syntax, generates the pages and commits any changed output.
 
+## What to do comes first
+
+The first `artifacts` link becomes the button under the title, the rest are quiet links beside it, and `tryIt` is one line on what happens next. `actions` adds links that come before the artifacts. Links that are only background go in `references`, which sit after the story. `starter` puts a prompt people can copy into their own AI under the title: `heading`, `intro`, `note` and `prompt` (an array, one string per line).
+
 ## The editorial contract
 
 Each detail page follows the same structure:
