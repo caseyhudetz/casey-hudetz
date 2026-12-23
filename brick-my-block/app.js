@@ -1,7 +1,10 @@
-import {DISPLAY_VARIANTS,compileDisplay} from './display.js';
+import {DISPLAY_VARIANTS,compileDisplay} from './display.js?v=10';
 import {catalog} from './engine.js';
 import {palette,inventory,exportCSV,exportJSON,exportLDraw,exportBrickLink,validateCatalogGeometry,validate} from './model.js';
+import {loadThree,createViewer,wire,press} from './viewer.js?v=11';
+import {buildBricks} from './bricks3d.js?v=11';
 const $=id=>document.getElementById(id);
+let stage=null;const groups=new Map();
 const title='A Chicago Three-Flat';
 let settings={variant:'facade'},model=compileDisplay(catalog,settings.variant),angle=2.65,viewMode="model",step=1;
 const variantButtons=[...document.querySelectorAll('[data-variant]')],variantCache=new Map();
@@ -32,13 +35,14 @@ variantButtons.forEach(b=>b.onclick=()=>{
 function shade(hex,m){let h=hex.slice(1);return '#'+[0,2,4].map(i=>Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*m)).toString(16).padStart(2,'0')).join('')}
 function canvasContext(c){let rect=c.getBoundingClientRect(),dpi=Math.min(devicePixelRatio||1,2);if(!rect.width||!rect.height)return null;c.width=rect.width*dpi;c.height=rect.height*dpi;let ctx=c.getContext('2d');ctx.scale(dpi,dpi);return {ctx,w:rect.width,h:rect.height}}
 function render(){
+ if(stage)return;
  let info=canvasContext($('modelCanvas'));if(!info)return;if(viewMode==='roof')drawRoof(info.ctx,info.w,info.h);else drawModel(info.ctx,info.w,info.h,model.steps.length-1,angle,false,-1,viewMode==='front'||viewMode==='rear'?.06:viewMode==='detail'?.12:.30,viewMode==='detail');}
 function stepBricks(i){return model.steps[i].indices.map(j=>model.bricks[j])}
 function drawModel(ctx,w,h,maxStep,angle,highlight=false,isolatedFloor=-1,viewPitch=null,detail=false,thumbnail=false){
  ctx.clearRect(0,0,w,h);let included=model.steps.slice(0,maxStep+1).flatMap(s=>s.indices),range=model.floorRanges?.[isolatedFloor];
  if(range)included=included.filter(i=>{let b=model.bricks[i];return b.z>=range.bottom&&b.z+b.h<=range.top&&b.component!=='ornamental entry crown'});
  let bricks=included.map(i=>model.bricks[i]),newSet=new Set(model.steps[maxStep].indices),baseZ=Math.min(...bricks.map(b=>b.z)),height=Math.max(...bricks.map(b=>b.z+b.h));
- let co=Math.cos(angle),si=Math.sin(angle),pitch=viewPitch??(range?0.61:0.40),depth=(x,y,z)=>-x*si+y*co+z*pitch*.57,raw=(x,y,z)=>[(x-model.W/2)*co+(y-model.D/2)*si,(-(x-model.W/2)*si+(y-model.D/2)*co)*pitch-(z-(height+baseZ)/2)*.4];
+ let co=Math.cos(angle),si=Math.sin(angle),pitch=viewPitch??(range?0.61:0.40),depth=(x,y,z)=>x*si+y*co+z*pitch*.57,raw=(x,y,z)=>[(model.W/2-x)*co+(y-model.D/2)*si,((x-model.W/2)*si+(y-model.D/2)*co)*pitch-(z-(height+baseZ)/2)*.4];
  let corners=[];for(let x of [0,model.W])for(let y of [0,detail?16:model.D])for(let z of [baseZ,detail?Math.min(height,62):height])corners.push(raw(x,y,z));
  let xx=corners.map(p=>p[0]),yy=corners.map(p=>p[1]),mnx=Math.min(...xx),mxx=Math.max(...xx),mny=Math.min(...yy),mxy=Math.max(...yy);
  let scale=Math.min((w-(thumbnail?4:44))/(mxx-mnx),(h-(thumbnail?4:58))/(mxy-mny)),project=(x,y,z)=>{let p=raw(x,y,z);return [w/2+(p[0]-(mnx+mxx)/2)*scale,(h-(thumbnail?0:20))/2+(p[1]-(mny+mxy)/2)*scale]};
@@ -47,8 +51,8 @@ function drawModel(ctx,w,h,maxStep,angle,highlight=false,isolatedFloor=-1,viewPi
  let faces=[];
  const add=(points,color,studs=[],fresh=false,detail=null)=>{let d=points.reduce((sum,p)=>sum+depth(...p),0)/points.length;faces.push({points,color,d,studs,fresh,detail})};
  const box=(x,y,z,X,Y,Z,col,fresh,studs=[],masonry=false,force=false)=>{
-  const front=(co<0?y:Y),side=si>0?x:X;
-  if(force||!occ.has(K(si>0?x-1:X,Math.floor(y),Math.floor(z))))add([[side,y,z],[side,Y,z],[side,Y,Z],[side,y,Z]],shade(col,.76),[],fresh);
+  const front=(co<0?y:Y),side=si>0?X:x;
+  if(force||!occ.has(K(si>0?X:x-1,Math.floor(y),Math.floor(z))))add([[side,y,z],[side,Y,z],[side,Y,Z],[side,y,Z]],shade(col,.76),[],fresh);
   if(force||!occ.has(K(Math.floor(x),co>0?Y:y-1,Math.floor(z))))add([[x,front,z],[X,front,z],[X,front,Z],[x,front,Z]],shade(col,.92),[],fresh,masonry?{x,X,front,z,Z}:null);
   if(force||studs.length)add([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],shade(col,1.13),studs,fresh);
  };
@@ -57,8 +61,9 @@ function drawModel(ctx,w,h,maxStep,angle,highlight=false,isolatedFloor=-1,viewPi
   // Side-facing sash modules and their inserts use the same orientation.
   let side=dy>dx,len=side?dy:dx,bar=.15,rail=.76;
   const frameBox=(u,v,l,k,c)=>side?box(x,y+u,z+v,X,y+l,z+k,c,fresh,[],false,true):box(x+u,y,z+v,x+l,Y,z+k,c,fresh,[],false,true);
-  const pane=(u,v,l,k,c)=>{
-   const mid=side?x+.50:y+.50;
+  const pane=(u,v,l,k,c,lift=0)=>{
+   // lift nudges door lights toward the viewer so they never sort behind the door leaf.
+   const mid=(side?x:y)+.50+lift*(side?(si>0?1:-1):(co>0?1:-1));
    add(side?[[mid,y+u,z+v],[mid,y+l,z+v],[mid,y+l,z+k],[mid,y+u,z+k]]:[[x+u,mid,z+v],[x+l,mid,z+v],[x+l,mid,z+k],[x+u,mid,z+k]],c,[],fresh);
   };
   if(b.part==='glass'||b.part==='glass2'||b.part==='glass3'){
@@ -66,7 +71,7 @@ function drawModel(ctx,w,h,maxStep,angle,highlight=false,isolatedFloor=-1,viewPi
    pane(bar+.08,b.h*.60,len-bar-.08,b.h-.86,'#cbdce0');
   }else if(b.part==='door'){
    pane(.27,.45,len-.27,b.h-.45,'#5c3b2f');
-   for(let r=0;r<2;r++)for(let c=0;c<2;c++)pane(.42+c*(len-.84)/2,7+r*4.5,.42+(c+1)*(len-.84)/2-.19,11.1+r*4.5,'#a3babe');
+   for(let r=0;r<2;r++)for(let c=0;c<2;c++)pane(.42+c*(len-.84)/2,7+r*4.5,.42+(c+1)*(len-.84)/2-.19,11.1+r*4.5,'#a3babe',.30);
   }else{
    frameBox(0,0,bar,b.h,col);frameBox(len-bar,0,len,b.h,col);
    frameBox(bar,0,len-bar,rail,col);frameBox(bar,b.h-rail,len-bar,b.h,col);
@@ -87,8 +92,8 @@ function drawModel(ctx,w,h,maxStep,angle,highlight=false,isolatedFloor=-1,viewPi
  // Only draw fully exposed faces by stud strip, preserving actual seams.
  const streaks=(start,end,pred,emit)=>{let k=start;while(k<end){if(!pred(k)){k++;continue}let a=k;while(k<end&&pred(k))k++;emit(a,k)}};
  const exposed=(a,d)=>{for(let k=z;k<Z;k++)if(!occ.has(K(a,d,k)))return true;return false};
- const side=si>0?x:X,front=co>0?Y:y;
- streaks(y,Y,j=>exposed(si>0?x-1:X,j),(a,d)=>add([[side,a,z],[side,d,z],[side,d,Z],[side,a,Z]],shade(col,.76),[],fresh,b.part==='masonry'?{x:a,X:d,front:side,z,Z,side:true}:null));
+ const side=si>0?X:x,front=co>0?Y:y;
+ streaks(y,Y,j=>exposed(si>0?X:x-1,j),(a,d)=>add([[side,a,z],[side,d,z],[side,d,Z],[side,a,Z]],shade(col,.76),[],fresh,b.part==='masonry'?{x:a,X:d,front:side,z,Z,side:true}:null));
  streaks(x,X,j=>exposed(j,co>0?Y:y-1),(a,d)=>add([[a,front,z],[d,front,z],[d,front,Z],[a,front,Z]],shade(col,.92),[],fresh,b.part==='masonry'?{x:a,X:d,front,z,Z}:null));
  let top=[];for(let a=x;a<X;a++)for(let d=y;d<Y;d++)if(!occ.has(K(a,d,Z)))top.push([a,d]);
  if(top.length===dx*dy)add([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],shade(col,1.12),(b.part.startsWith('tile')?[]:top.map(([a,d])=>[a+.5,d+.5,Z,col])),fresh);
@@ -121,7 +126,7 @@ function update(preserveView=false){
  $('modelTitle').textContent=title;
  const v=validate(model);
  $('sourceDetails').innerHTML='<div class=sourcefact><strong>Model notes</strong><span>Inspired by historic Chicago brick architecture and exterior photographs. The facade is shared between all three formats. Side and rear windows, roof finishes and heights are approximate. Stepped brick geometry approximates the angled bays. No imagined interiors.</span></div><div class=sourcefact>'+(!v.overlap&&!v.unsupported&&v.connected?'Digital checks: 0 collisions, 0 unsupported pieces, connected assembly. Physical build and live stock not verified.':'Design needs connection review')+'</div>';
- $('count').textContent=model.bricks.length.toLocaleString();$('price').textContent=currency(model);$('dims').textContent=model.W+' × '+model.D;$('sizeInches').textContent=(model.W*8/25.4).toFixed(1)+' × '+(model.D*8/25.4).toFixed(1)+' × '+(model.H*3.2/25.4).toFixed(1)+' in (W × D × H)';$('inventory').innerHTML=inventory(model.bricks).map(p=>'<tr><td><span class="colorchip" style="background:'+p.hex+'"></span>'+p.part+' · '+p.name+'</td><td>'+p.id+'</td><td>'+p.quantity+'</td></tr>').join('');$('variantDescription').textContent=DISPLAY_VARIANTS[model.variant].description;$('fileVariant').textContent=DISPLAY_VARIANTS[model.variant].label+' · '+model.steps.length+' steps';setupChapters();fullView(angle,viewMode);stepRender();renderVariantThumbnails()}
+ $('count').textContent=model.bricks.length.toLocaleString();$('price').textContent=currency(model);$('dims').textContent=model.W+' × '+model.D;$('sizeInches').textContent=(model.W*8/25.4).toFixed(1)+' × '+(model.D*8/25.4).toFixed(1)+' × '+(model.H*3.2/25.4).toFixed(1)+' in (W × D × H)';$('inventory').innerHTML=inventory(model.bricks).map(p=>'<tr><td><span class="colorchip" style="background:'+p.hex+'"></span>'+p.part+' · '+p.name+'</td><td>'+p.id+'</td><td>'+p.quantity+'</td></tr>').join('');$('variantDescription').textContent=DISPLAY_VARIANTS[model.variant].description;$('fileVariant').textContent=DISPLAY_VARIANTS[model.variant].label+' · '+model.steps.length+' steps';setupChapters();if(stage)showStage();else fullView(angle,viewMode);stepRender();renderVariantThumbnails()}
 /* document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',b===x));for(let id of ['parts','instructions','model'])$(id).classList.toggle('hidden',id!==tab);if(tab==='instructions')stepRender()}); */
 function fullView(a,v='model'){viewMode=v;angle=a;for(let [id,mode] of [['reset','model'],['frontView','front'],['rearView','rear'],['roofView','roof'],['detailView','detail']])$(id).setAttribute('aria-pressed',String(v===mode));render()}
  $('left').onclick=()=>fullView(angle-Math.PI/4);$('right').onclick=()=>fullView(angle+Math.PI/4);
@@ -153,4 +158,17 @@ $('guide').onclick=async()=>{let b=$('guide');if(printing)return;printing=true;v
 ({c,ctx}=pageCanvas());label(ctx,'Parts inventory',50,82,48,'#20302a',750);label(ctx,'Sort the bricks by color and size before building.',50,124,24,'#536159');let all=inventory(model.bricks);for(let start=0;start<all.length;start+=20){if(start){({c,ctx}=pageCanvas());label(ctx,'Parts inventory (continued)',50,82,44,'#20302a',750)}for(let [i,p] of all.slice(start,start+20).entries()){let x=65+(i%4)*335,y=190+Math.floor(i/4)*140;piece(ctx,p,x,y);label(ctx,p.name+' · '+p.part,x,y+67,17);label(ctx,String(p.id),x,y+95,17,'#6e7970')}footer(ctx,pages.length+1);await capture(c)}
 for(let z=0;z<model.steps.length;z++){b.textContent='Building PDF · '+(z+1)+' / '+model.steps.length;({c,ctx}=pageCanvas());label(ctx,String(z+1),50,84,57,'#20302a',750);label(ctx,stepName(z),132,76,30);ctx.strokeStyle='#d6dcd3';ctx.strokeRect(50,116,1300,140);let parts=inventory(stepBricks(z));for(let [i,p] of parts.entries())piece(ctx,p,75+(i%8)*158,142+Math.floor(i/8)*57);label(ctx,'Assembly view',55,303,22,'#5e6b61');drawTo(ctx,45,320,800,565,z,stepName(z).includes('furnishings')?.27:2.75,true);label(ctx,'Placement · front at bottom',880,303,22,'#5e6b61');let layerC=document.createElement('canvas');layerC.width=450;layerC.height=435;layer(layerC.getContext('2d'),450,435,z);ctx.drawImage(layerC,880,355);label(ctx,'Add the pictured pieces to this course.',880,838,18,'#727b74');footer(ctx,pages.length+1);await capture(c)}
 let pdf=makePDF(pages),a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=fileStem()+'-instructions.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}finally{printing=false;variantButtons.forEach(x=>x.disabled=false);b.disabled=false;b.textContent='Download instructions (PDF)'}};
+// The flat drawing shows at once and stays as the fallback. The 3D viewer takes over when it is ready.
+function showStage(){
+ const T=window.THREE;if(!groups.has(model.variant))groups.set(model.variant,buildBricks(T,model));
+ const {W,D}=model;stage.show(groups.get(model.variant),new T.Box3(new T.Vector3(8-W/2,0,D/2-16),new T.Vector3(W/2-8,25,D/2)));
+}
+async function startStage(){
+ const T=await loadThree();
+ $('brickCanvas').hidden=$('brickZoom').hidden=$('brickHint').hidden=false;
+ try{stage=createViewer(T,{canvas:$('brickCanvas'),size:88,tools:$('brickTools'),hint:$('brickHint'),onView:m=>press($('brickTools'),m)})}catch(e){$('brickCanvas').hidden=$('brickZoom').hidden=$('brickHint').hidden=true;throw e}
+ const canvas=$('modelCanvas');canvas.style.visibility='hidden';
+ showStage();wire($('bricksMode'),stage);window.brickViewer=stage;
+}
 window.addEventListener('resize',()=>{render();stepRender();renderVariantThumbnails()});update();
+startStage().catch(e=>console.warn('3D viewer unavailable, using the flat drawing',e));

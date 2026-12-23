@@ -1,4 +1,4 @@
-// V9: three independently compiled, closed architectural displays. Based on a Chicago three-flat exterior.
+// V10: three independently compiled, closed architectural displays. Based on a Chicago three-flat exterior.
 // Brick-grid approximation: 40 studs across ~49 feet, 77 studs deep ~94 feet.
 // Rear listing exterior shows a central muted-green stair enclosure and stacked side decks.
 export const DISPLAY_PARTS={
@@ -56,11 +56,11 @@ export function compileDisplay(catalog,variant='full'){
  const band=(y,a,b,target=mask)=>{for(let x=a;x<=b;x++)target.add(k(x,y))};
  // Snapped polygon with front bays, side setbacks and narrow rear stair projection.
  for(let y=4;y<=towerEnd;y++){
-  if(y<=5){band(y,12,17);band(y,29,34)}
-  else if(y<=7){band(y,10,19);band(y,27,36)}
-  else if(y<=10)band(y,10,36);
+  if(y<=5){band(y,13,17);band(y,30,34)}
+  else if(y<=7){band(y,11,19);band(y,28,36)}
+  else if(y<=10)band(y,11,36);
   else if(y<=shoulderEnd)band(y,4,43);
-  else if(y<=deckEnd)band(y,10,37);
+  else if(y<=deckEnd)band(y,10,37); // everything mirrors about x = 24, the front door
   else band(y,21,28);
  }
  for(let q of mask){let [x,y]=parse(q);
@@ -71,7 +71,7 @@ export function compileDisplay(catalog,variant='full'){
  // Rear stair tower and brick envelope have separate walls. Balcony slabs remain accessible as exterior recesses.
  for(let q of shell){let [x,y]=parse(q);if([[1,0],[-1,0],[0,1],[0,-1],[-1,-1],[1,-1],[-1,1],[1,1]].some(([a,b])=>!shell.has(k(x+a,y+b))))walls.add(q)}
  for(let q of tower){let [x,y]=parse(q);if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>!tower.has(k(x+a,y+b))))walls.add(q)}
- const bay=(x,y)=>y<11&&((x>=10&&x<=19)||(x>=27&&x<=36));
+ const bay=(x,y)=>y<11&&((x>=11&&x<=19)||(x>=28&&x<=36));
  const front=(x,y)=>y<=11;
  const contact=(x,y,z)=>occ.get(K(x,y,z-1));
  function add(x,y,z,dx,dy,h,color,part,component){
@@ -138,9 +138,9 @@ export function compileDisplay(catalog,variant='full'){
  const windows=[];
  function window(x,y,dx=2,dy=1,component='front sash'){let cells=rect(x,y,dx,dy);if(!cells.every(q=>walls.has(q)))throw Error('Window not on wall '+x+','+y);windows.push({x,y,dx,dy,cells,component})}
  // Paired outer windows, broad single bay sashes and narrower side returns.
- for(let x of [5,7,39,41])window(x,11);
- for(let x of [13,31])window(x,4,3,1,'wide bay sash');
- for(let x of [10,19,27,36])window(x,6,1,2,'bay return sash');
+ for(let x of [5,8,38,41])window(x,11);
+ for(let x of [14,31])window(x,4,3,1,'wide bay sash');
+ for(let x of [11,19,28,36])window(x,6,1,2,'bay return sash');
  // Less visible side/rear fenestration is an approximation, not a surveyed elevation.
  if(!isFacade){for(let x of [10,37])for(let y of (variant==='full'?[36,48,54]:[20,24]))window(x,y,1,2,'inferred side sash');
  for(let x of [13,16,31,34])window(x,wallEnd,2,1,'recessed rear sash');}
@@ -151,16 +151,15 @@ export function compileDisplay(catalog,variant='full'){
    if(y>11&&y<=shoulderEnd&&(x===4||x===43))col=y<15?'red':'darktan';
    if(tower.has(q)&&y>wallEnd)col='sandgreen'; // muted vertical cladding, alternating courses via brick seams
    if(col==='sandgreen'&&!catalog['sandgreen:1x1'])col='gray';
-   if(bay(x,y)){col=foundation||t===0||t===7||[12,16,17,29,30,34].includes(x)&&y<=5||y>=6&&([10,19,27,36].includes(x)||y===8)?'tan':'red'}
-   if(!foundation&&((x===21||x===26)&&y===8))col='tan';
+   if(bay(x,y)){col=foundation||t===0||t===7||f===0||[13,17,30,34].includes(x)&&y<=5||y>=6&&([11,19,28,36].includes(x)||y===8)?'tan':'red'}
    if(!foundation&&f>0&&y===8&&x>=22&&x<=25&&(t===0||t===7))col='tan';
    m.set(q,col);
   }
-  if(foundation){if(t===1)for(let x of [13,14,15,16,30,31,32,33])m.set(k(x,4),'clear');if(t===1)for(let x of [6,7,40,41])m.set(k(x,11),'clear')}
+  if(foundation){if(t===1)for(let x of [14,15,32,33])m.set(k(x,4),'clear');if(t===1)for(let x of [5,6,8,9,38,39,41,42])m.set(k(x,11),'clear')}
   else {
    if(t>=1&&t<=6){for(let w of windows)w.cells.forEach(q=>m.delete(q));if(f>0)center.cells.forEach(q=>m.delete(q))}
-   if(f===0&&t<6)for(let q of rect(22,8,4,1))m.delete(q);
-   if(f===0&&t===6)for(let q of rect(21,8,6,1))m.set(q,'tan');
+   // The door, its two sidelights and the stone header fill the whole recess between the bays.
+   if(f===0&&t<7)for(let q of rect(20,8,8,1))m.delete(q);
    // Integrate projecting sills and heads into the load-bearing stone courses, not floating decoration.
    if(t===0||t===7)for(let w of frontTrim(f))for(let q of w.cells)m.delete(q);
   }
@@ -169,9 +168,8 @@ export function compileDisplay(catalog,variant='full'){
  function frontTrim(f){return [...windows.filter(w=>w.y<=11),...(f>0?[center]:[])]}
  function trim(z,w,head=false){
    let {x,y,dx,dy}=w,len=Math.max(dx,dy),slim='p1x'+len,wide='p2x'+len,vertical=dy>dx;
-   if(vertical&&(x===19||x===27)){for(let d=0;d<3;d++)add(x,y,z+d,dx,dy,1,'tan',slim,head?'limestone head course':'limestone sill course');return}
-   let u=vertical&&(x===27||x===10)?x-1:x,v=vertical?y:y-1;
-   if(vertical&&(x===19||x===36))u=x;
+   if(vertical&&(x===19||x===28)){for(let d=0;d<3;d++)add(x,y,z+d,dx,dy,1,'tan',slim,head?'limestone head course':'limestone sill course');return}
+   let u=vertical&&x===11?x-1:x,v=vertical?y:y-1;
    const out=()=>add(u,v,z+(head?0:2),vertical?2:len,vertical?len:2,1,'tan',wide,head?'projecting limestone lintel':'projecting limestone sill');
    const two=head?[1,2]:[0,1];if(head)out();for(let d of two)add(x,y,z+d,dx,dy,1,'tan',slim,head?'limestone head course':'limestone sill course');if(!head)out();
  }
@@ -202,7 +200,9 @@ export function compileDisplay(catalog,variant='full'){
  stage('Entrance stair and stone footings',()=>{
   add(22,4,2,4,2,3,'gray','2x4','stoop base');add(22,4,5,4,2,1,'tan','p2x4','limestone step');
   add(22,6,2,4,2,3,'gray','2x4','stoop base');add(22,6,5,4,2,3,'gray','2x4','stoop base');add(22,6,8,4,2,1,'tan','p2x4','limestone landing');
-  for(let x of [21,26]){add(x,7,2,1,1,3,'tan','1x1','door jamb foundation');add(x,7,5,1,1,3,'tan','1x1','door jamb foundation');add(x,7,8,1,1,1,'tan','p1x1','door jamb foundation')}
+  // Low stone blocks beside the steps carry the planters.
+  for(let x of [20,26])for(let d=0;d<3;d++)add(x,4,2+d,2,3,1,'tan','p2x3','planter block');
+  for(let x of [20,27]){add(x,7,2,1,1,3,'tan','1x1','door jamb foundation');add(x,7,5,1,1,3,'tan','1x1','door jamb foundation');add(x,7,8,1,1,1,'tan','p1x1','door jamb foundation')}
  });
  let z=9;
  for(let f=0;f<3;f++){
@@ -210,13 +210,18 @@ export function compileDisplay(catalog,variant='full'){
   for(let t=0;t<8;t++)stage(name+' · '+(t===1?'lower sash frames':t===4?'upper sash frames':'brick course '+(t+1)),()=>{
    let zz=z+t*3,m=wallMap(f,t);supports(zz,t);
    if(f===0&&t===0){let p=add(22,8,z,4,1,18,'brown','doorframe','glazed central entry');attachment(p,'brown','door')}
+   // Two-stud windows whose outer half sits behind the stone jamb read as slim sidelights.
+   if(f===0&&(t===0||t===3))for(let x of [20,26])attachment(add(x,8,zz,2,1,9,'black','window','door sidelight'),'clear','glass');
    if(t===0||t===7)for(let w of frontTrim(f))trim(zz,w,t===7);
    if(t===1||t===4){for(let w of windows)sash(zz,w,t===4);if(f>0)sash(zz,center,t===4)}
-   if(f===0&&t<6)for(let x of [21,26])add(x,7,zz,1,1,3,'tan','1x1','projecting stone jamb');
-   if(f===0&&t===6)add(21,7,zz,6,1,3,'tan','1x6','projecting stone header');
+   if(f===0&&t<6)for(let x of [20,27])add(x,7,zz,1,1,3,'tan','1x1','projecting stone jamb');
+   if(f===0&&t===6)for(let d=0;d<3;d++){
+    if(d===1){add(20,7,zz+d,2,2,1,'tan','p2x2','stone header');add(22,7,zz+d,4,2,1,'tan','p2x4','stone header');add(26,7,zz+d,2,2,1,'tan','p2x2','stone header')}
+    else for(let x of [20,24])add(x,7,zz+d,4,2,1,'tan','p2x4','stone header');
+   }
    course(zz,m,name+' exterior masonry');
   });
-  if(f===0)stage('Stepped carved entrance crown',()=>{add(22,7,z+21,4,1,1,'tan','p1x4','entry crown');add(23,7,z+22,2,1,1,'tan','p1x2','entry crown')});
+  if(f===0)stage('Stepped carved entrance crown',()=>{for(let x of [21,24])add(x,7,z+21,3,1,1,'tan','p1x3','entry crown');add(22,7,z+22,4,1,1,'tan','p1x4','entry crown');add(23,7,z+23,2,1,1,'tan','p1x2','entry crown')});
   if(!isFacade)stage(name+' · rear balcony rails',()=>rails(z));
   z+=24;stage(f===2?'Closed flat roof · structural slab':name+' · interlocking floor slab',()=>plates(z,deckPlan,'floor / roof slab'));z++;
  }
@@ -228,14 +233,14 @@ export function compileDisplay(catalog,variant='full'){
  // Only masonry envelope is crenellated; porch roof and tower remain flat.
  let parapet=new Map();for(let q of walls){let [x,y]=parse(q);if(y<=wallEnd)parapet.set(q,front(x,y)?'red':'brown')}
  stage('Brick roof parapet',()=>course(z,new Map(parapet),'parapet'));
- stage('Raised canted-bay roofline',()=>{let m=new Map([...parapet].filter(([q])=>{let [x,y]=parse(q);return y<=11&&!(y===4&&[14,15,31,32].includes(x))&&!(y===8&&[23,24].includes(x))}));course(z+3,m,'stepped brick pediment')});
+ stage('Raised canted-bay roofline',()=>{let m=new Map([...parapet].filter(([q])=>{let [x,y]=parse(q);return y<=11&&!(y===4&&[14,15,16,31,32,33].includes(x))&&!(y===8&&[23,24].includes(x))}));course(z+3,m,'stepped brick pediment')});
  stage('Smooth limestone parapet caps',()=>{
   for(let h of [z+3,z+6]){
    let cells=new Set([...parapet.keys()].filter(q=>{let [x,y]=parse(q);return (contact(x,y,z+6)!==undefined?z+6:z+3)===h}));
    for(let p of pack(cells,[[4,1],[1,4],[2,1],[1,2],[1,1]]))add(p.x,p.y,h,p.dx,p.dy,1,'tan','tile'+dims(p.dx,p.dy),'stone cap');
   }
  });
- stage('Entry planters',()=>{for(let x of [18,27]){add(x,2,2,2,2,3,'brown','round2x2','entry urn');add(x-1,1,5,4,3,1,'sandgreen','leaf','fern')}});
+ stage('Entry planters',()=>{for(let [x,l] of [[20,18],[26,26]]){add(x,4,5,2,2,3,'brown','round2x2','entry urn');for(let d of [0,1])add(l,3,8+d,4,3,1,'sandgreen','leaf','fern')}});
  stage('Front sidewalk and stone path',()=>{
   const cells=new Set();
   for(let y=1;y<=10;y++)for(let x=1;x<W-1;x++){
@@ -248,5 +253,5 @@ export function compileDisplay(catalog,variant='full'){
   const cells=new Set();for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(x===0||x===W-1||y===0||y===D-1)cells.add(k(x,y));
   for(let p of pack(cells,[[4,1],[1,4],[2,1],[1,2],[1,1]]))add(p.x,p.y,2,p.dx,p.dy,1,'black','tile'+dims(p.dx,p.dy),'display plinth edge');
  });
- return {W,D,H:Math.max(...bricks.map(b=>b.z+b.h)),bricks,steps,floors:3,cutaway:false,engine:'display-v9',variant,label:spec.label,recipe:{name:'A Chicago Three-Flat',variant,bodyWidth:40,bodyDepth:towerEnd-3,source:'Exterior reference photographs and approximate building proportions',rear:isFacade?'Plain brick backing, no reconstructed rear':variant==='compact'?'Depth-compressed brick envelope with stacked rear decks and central stair enclosure':'Closed brick envelope with stacked rear decks and central stair enclosure',roof:'closed, smooth-tiled flat roof; surface finish inferred',scale:variant==='full'?'approximately 1:47':'facade approximately 1:47; depth intentionally shortened',interior:'structural columns only',facade:'single wide sash panels, projecting stone sills and lintels, buff common brick side elevation, smooth coping, sidewalk and display border'}};
+ return {W,D,H:Math.max(...bricks.map(b=>b.z+b.h)),bricks,steps,floors:3,cutaway:false,engine:'display-v10',variant,label:spec.label,recipe:{name:'A Chicago Three-Flat',variant,bodyWidth:40,bodyDepth:towerEnd-3,source:'Exterior reference photographs and approximate building proportions',rear:isFacade?'Plain brick backing, no reconstructed rear':variant==='compact'?'Depth-compressed brick envelope with stacked rear decks and central stair enclosure':'Closed brick envelope with stacked rear decks and central stair enclosure',roof:'closed, smooth-tiled flat roof; surface finish inferred',scale:variant==='full'?'approximately 1:47':'facade approximately 1:47; depth intentionally shortened',interior:'structural columns only',facade:'mirrored bays, door with sidelights and stepped crown, planters on stone blocks, single wide sash panels, projecting stone sills and lintels, buff common brick side elevation, smooth coping, sidewalk and display border'}};
 }
