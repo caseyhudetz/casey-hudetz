@@ -1,7 +1,7 @@
 import {DISPLAY_VARIANTS,compileDisplay} from './display.js?v=10';
 import {catalog} from './engine.js';
 import {palette,inventory,exportCSV,exportJSON,exportLDraw,exportBrickLink,validateCatalogGeometry,validate} from './model.js';
-import {loadThree,createViewer,wire} from './viewer.js?v=11';
+import {loadThree,createViewer,wire} from './viewer.js?v=13';
 import {buildBricks} from './bricks3d.js?v=11';
 const $=id=>document.getElementById(id);
 let stage=null;const groups=new Map();
