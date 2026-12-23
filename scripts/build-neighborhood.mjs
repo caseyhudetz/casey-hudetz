@@ -76,8 +76,8 @@ ${p.image?`<div class="lab-card-media${(p.cardImage?p.cardImageFit:p.imageFit)==
 <div class="lab-grid">${cards}</div>
 </section></div></main>`;
   const files={"neighborhood/index.html":head("Neighborhood Experiments | Casey Hudetz","A living collection of small AI, design and civic experiments in Chicago's East Lakeview.","https://caseyhudetz.com/neighborhood/")+index+foot};
-  const section=(title,body,isOutcome=false)=>`<section class="lab-detail-section${isOutcome?" lab-detail-section--outcome":""}">
-<div class="lab-detail-section-head"><h2>${h(title)}</h2></div><p>${h(body)}</p></section>`;
+  const section=(title,body,isOutcome=false,after="")=>`<section class="lab-detail-section${isOutcome?" lab-detail-section--outcome":""}">
+<div class="lab-detail-section-head"><h2>${h(title)}</h2></div><p>${h(body)}</p>${after}</section>`;
   ps.forEach((p,i)=>{
     if(p.customPage)return;
     const next=i<ps.length-1 ? ps[i+1] : null;
@@ -136,9 +136,18 @@ ${v.shot?`<a class="lab-viz-shot" href="${h(v.open||v.src)}" target="_blank" rel
 })();
 </script>`:"";
     const mirrorLayout=p.layout==="mirror" && p.proposal;
-    const proposalVisual=mirrorLayout?`<div class="mirror-proposal" aria-label="The Broadway mirror proposal">
-<div class="mirror-proposal-copy"><h2>${h(p.proposal.request)}</h2><p>${h(p.proposal.goal)}</p><p class="mirror-proposal-date">Shared with ${h(p.proposal.recipient)} on ${h(p.proposal.date)}.</p><a class="mirror-source-link" href="${h(p.image)}" target="_blank" rel="noopener noreferrer">View original proposal ↗</a></div>
-<figure class="mirror-map"><a class="mirror-map-crop" href="${h(p.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open the original proposal image"><img src="${h(p.image)}" alt="${h(p.proposal.mapAlt)}" loading="eager" decoding="async"></a><figcaption>Green circle: proposed mirror location at the Optima parking lot exit, just south of Stratford.</figcaption></figure>
+    const proposalVisual=mirrorLayout?`<figure class="mirror-original">
+<img src="${h(p.image)}" alt="${h(p.imageAlt)}" width="2550" height="1424" loading="eager" decoding="async">
+<figcaption>Original proposal shared with ${h(p.proposal.recipient)} on ${h(p.proposal.date)}.</figcaption>
+</figure>`:"";
+    const mirrorMap=mirrorLayout?`<figure class="mirror-map">
+<div class="mirror-map-crop"><img src="${h(p.image)}" alt="${h(p.proposal.mapAlt)}" loading="lazy" decoding="async"></div>
+<figcaption>Green circle: the proposed mirror location at the Optima parking lot exit, just south of Stratford.</figcaption>
+</figure>`:"";
+    const mirrorViews=mirrorLayout?`<div class="mirror-request"><strong>${h(p.proposal.request)}</strong><p>${h(p.proposal.goal)}</p></div>
+<div class="mirror-comparison mirror-proposal-views" aria-label="The two views from the original proposal">
+<figure><img src="${h(p.outcomeImages[0].src)}" alt="${h(p.outcomeImages[0].alt)}" loading="lazy" decoding="async"><figcaption>Facing south · proposed mirror</figcaption></figure>
+<figure><div class="mirror-north-crop"><img src="${h(p.image)}" alt="North-facing view from the proposal showing the back of the proposed mirror beside the sidewalk and parking lot exit" loading="lazy" decoding="async"></div><figcaption>Facing north · reverse view</figcaption></figure>
 </div>`:"";
     const mirrorComparison=mirrorLayout&&p.outcomeImages?.length?`<div class="mirror-comparison" aria-label="AI mockup compared with the installed mirror">${p.outcomeImages.map(e=>`<figure><a href="${h(e.src)}" target="_blank" rel="noopener noreferrer"><img src="${h(e.src)}" alt="${h(e.alt)}" loading="lazy" decoding="async"></a><figcaption>${h(e.caption)}</figcaption></figure>`).join("")}</div>`:"";
     const richContent=Boolean(embeds||visualizations);
@@ -151,9 +160,9 @@ ${v.shot?`<a class="lab-viz-shot" href="${h(v.open||v.src)}" target="_blank" rel
 <h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p>${isEssay?`<p class="lab-essay-status">${h(p.stage)}</p>`:""}${metrics}</header>
 ${mirrorLayout?proposalVisual:p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}${isEssay?" lab-detail-visual--essay":""}">${visual(p,true)}</figure>`:""}${p.imageCredit?`\n<p class="lab-detail-credit">${h(p.imageCredit.text)}${p.imageCredit.href?` · <a href="${h(p.imageCredit.href)}" target="_blank" rel="noopener noreferrer">${h(p.imageCredit.label||"See the original")} ↗</a>`:""}</p>`:""}
 <div class="lab-detail-layout${isEssay?" lab-detail-layout--essay":""}${p.hideAside&&!isEssay?" lab-detail-layout--solo":""}${mirrorLayout?" mirror-story":""}"><div class="lab-detail-story">
-${section("Where it began",p.genesis)}
+${section("Where it began",p.genesis,false,mirrorMap)}
 ${evidence}
-${section("The experiment",p.experiment)}
+${section("The experiment",p.experiment,false,mirrorViews)}
 ${section("What happened",p.outcome,true)}${mirrorLayout?mirrorComparison:outcomeEvidence}
 ${richContent?"":section("What comes next",p.next)}
 </div>${aside}</div></article>
@@ -165,7 +174,7 @@ ${richContent?`<div class="lab-essay-followup">${section("What comes next",p.nex
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
 ${vizResizeScript}
 </div></main>`;
-    files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`,viewportViz?VIEWPORT_VIZ_STYLE:mirrorLayout?'<link rel="stylesheet" href="/neighborhood/broadway-mirror/mirror.css?v=20261222a">\n':"")+main+detailFoot;
+    files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`,viewportViz?VIEWPORT_VIZ_STYLE:mirrorLayout?'<link rel="stylesheet" href="/neighborhood/broadway-mirror/mirror.css?v=20261223a">\n':"")+main+detailFoot;
   });
   return files;
 }
