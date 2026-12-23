@@ -8,8 +8,8 @@ export function loadThree(){
 export const VIEWS={model:[-.62,.34],front:[0,.05],detail:[-.34,.10],rear:[Math.PI,.12],roof:[0,1.5]};
 const LOW=-.06,HIGH=1.5,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-// size: rough model size in scene units. tools: toolbar laid over the bottom of the canvas, which framing avoids. hint: element that fades after the first touch. onView: called with the view name, or 'free'.
-export function createViewer(T,{canvas,size,tools,hint,onView=()=>{}}){
+// size: rough model size in scene units. tools: toolbar laid over the bottom of the canvas, which framing avoids. hint: element that fades after the first touch. onView: called with the view name, or 'free'. pageScroll: up and down swipes and the wheel always move the page.
+export function createViewer(T,{canvas,size,tools,hint,pageScroll=false,onView=()=>{}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=T.sRGBEncoding;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -116,7 +116,7 @@ export function createViewer(T,{canvas,size,tools,hint,onView=()=>{}}){
  canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!fingers.size&&document.activeElement===canvas)canvas.blur()});
  // Plain scrolling moves the page until someone clicks the model. A trackpad pinch always zooms.
  canvas.addEventListener('wheel',e=>{
-  if(!e.ctrlKey&&!e.metaKey&&document.activeElement!==canvas)return;e.preventDefault();touched();
+  if(!e.ctrlKey&&!e.metaKey&&(pageScroll||document.activeElement!==canvas))return;e.preventDefault();touched();
   zoom(Math.exp(clamp(e.deltaY*(e.deltaMode?16:1),-120,120)*(e.ctrlKey?.010:.0022)),place(e));
  },{passive:false});
  canvas.addEventListener('keydown',e=>{
@@ -138,6 +138,8 @@ export function createViewer(T,{canvas,size,tools,hint,onView=()=>{}}){
   },
   // Call after moving pieces: keeps the zoom level relative to the new size.
   moved(){const share=goal.dist/fit,old=box.getCenter(new T.Vector3());measure();if(mode!=='free'&&mode!=='detail')frameIt();else{goal.dist=share*fit;goal.at.add(box.getCenter(v)).sub(old);tidy()}},
+  // Turn a little without counting as the visitor taking over.
+  drift(a){goal.yaw+=a;wake()},
   state:()=>({yaw:now.yaw,pitch:now.pitch,zoom:fit/now.dist,mode}),
  };
 }
