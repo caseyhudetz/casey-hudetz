@@ -1,4 +1,4 @@
-import {DISPLAY_VARIANTS,compileDisplay} from './display.js';
+import {DISPLAY_VARIANTS,compileDisplay} from './display.js?v=10';
 import {catalog} from './engine.js';
 import {palette,inventory,exportCSV,exportJSON,exportLDraw,exportBrickLink,validateCatalogGeometry,validate} from './model.js';
 const $=id=>document.getElementById(id);
@@ -57,8 +57,9 @@ function drawModel(ctx,w,h,maxStep,angle,highlight=false,isolatedFloor=-1,viewPi
   // Side-facing sash modules and their inserts use the same orientation.
   let side=dy>dx,len=side?dy:dx,bar=.15,rail=.76;
   const frameBox=(u,v,l,k,c)=>side?box(x,y+u,z+v,X,y+l,z+k,c,fresh,[],false,true):box(x+u,y,z+v,x+l,Y,z+k,c,fresh,[],false,true);
-  const pane=(u,v,l,k,c)=>{
-   const mid=side?x+.50:y+.50;
+  const pane=(u,v,l,k,c,lift=0)=>{
+   // lift nudges door lights toward the viewer so they never sort behind the door leaf.
+   const mid=(side?x:y)+.50+lift*(side?(si>0?-1:1):(co>0?1:-1));
    add(side?[[mid,y+u,z+v],[mid,y+l,z+v],[mid,y+l,z+k],[mid,y+u,z+k]]:[[x+u,mid,z+v],[x+l,mid,z+v],[x+l,mid,z+k],[x+u,mid,z+k]],c,[],fresh);
   };
   if(b.part==='glass'||b.part==='glass2'||b.part==='glass3'){
@@ -66,7 +67,7 @@ function drawModel(ctx,w,h,maxStep,angle,highlight=false,isolatedFloor=-1,viewPi
    pane(bar+.08,b.h*.60,len-bar-.08,b.h-.86,'#cbdce0');
   }else if(b.part==='door'){
    pane(.27,.45,len-.27,b.h-.45,'#5c3b2f');
-   for(let r=0;r<2;r++)for(let c=0;c<2;c++)pane(.42+c*(len-.84)/2,7+r*4.5,.42+(c+1)*(len-.84)/2-.19,11.1+r*4.5,'#a3babe');
+   for(let r=0;r<2;r++)for(let c=0;c<2;c++)pane(.42+c*(len-.84)/2,7+r*4.5,.42+(c+1)*(len-.84)/2-.19,11.1+r*4.5,'#a3babe',.30);
   }else{
    frameBox(0,0,bar,b.h,col);frameBox(len-bar,0,len,b.h,col);
    frameBox(bar,0,len-bar,rail,col);frameBox(bar,b.h-rail,len-bar,b.h,col);
