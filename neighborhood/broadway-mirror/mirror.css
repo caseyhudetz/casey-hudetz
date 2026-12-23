@@ -1,43 +1,35 @@
-/* Broadway mirror case study: legible proposal and comparison at every width. */
-.mirror-proposal {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.25rem, 4vw, 3.5rem);
-  align-items: center;
-  max-width: 58rem;
+/* Broadway mirror: original proposal and close-ups in reading order. */
+.mirror-original {
   margin: 0 0 clamp(2.5rem, 6vw, 4rem);
-  padding: clamp(1.1rem, 3vw, 2rem);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-bg-alt);
+  max-width: 64rem;
 }
-.mirror-proposal-copy h2 {
-  font: 700 clamp(1.7rem, 3.5vw, 2.65rem)/1.1 var(--font-display);
-  letter-spacing: -.045em;
-  margin: 0 0 .75rem;
+.mirror-original > img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--color-border); border-radius: 10px;
 }
-.mirror-proposal-copy p { font-size: 1.04rem; line-height: 1.6; }
-.mirror-proposal-copy .mirror-proposal-date {
-  margin-top: 1.15rem; font-size: .85rem; color: var(--color-text-muted);
+.mirror-original figcaption, .mirror-map figcaption {
+  margin-top: .65rem;
+  font-size: .85rem; line-height: 1.5; color: var(--color-text-muted);
 }
-.mirror-source-link {
-  display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem;
-  font-size: .91rem; font-weight: 600; text-decoration: underline; text-underline-offset: .22em;
-}
-.mirror-map { min-width: 0; margin: 0; }
+.mirror-map { min-width: 0; max-width: 32rem; margin: 1.5rem 0 0; }
 .mirror-map-crop {
   display: block; position: relative; overflow: hidden; aspect-ratio: 840 / 890;
-  background: var(--color-bg); border-radius: 8px;
+  background: var(--color-bg-alt); border-radius: 8px;
 }
-/* Crop the real 2550 × 1424 source to x=850..1690, y=440..1330.
-   Keep the original labels and marked position, without the tiny header or side photos. */
+/* Crop the real 2550 × 1424 source to x=850..1690, y=440..1330. */
 .mirror-map-crop img {
   position: absolute; width: 303.5714%; max-width: none; height: auto;
   left: -101.1905%; top: -49.4382%;
 }
-.mirror-map figcaption {
-  font-size: .82rem; line-height: 1.5; color: var(--color-text-muted); margin-top: .65rem;
+.mirror-request {
+  margin: 1.5rem 0; padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--color-accent); background: var(--color-bg-alt);
 }
+.mirror-request strong {
+  display: block; font: 700 clamp(1.2rem, 3vw, 1.5rem)/1.25 var(--font-display);
+  letter-spacing: -.025em; margin-bottom: .4rem;
+}
+.mirror-request p { line-height: 1.6; }
 .lab-page .mirror-story { max-width: 46rem; }
 .mirror-story .lab-detail-section--outcome { margin: 0 0 1.25rem; }
 .mirror-comparison {
@@ -48,11 +40,16 @@
 .mirror-comparison a { display: block; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; }
 .mirror-comparison img { width: 100%; height: auto; aspect-ratio: 7 / 12; object-fit: contain; display: block; }
 .mirror-comparison figcaption { margin-top: .6rem; font: 600 .9rem/1.4 var(--font-body); }
+.mirror-proposal-views { margin-bottom: 0; }
+.mirror-proposal-views figure > img, .mirror-north-crop { border-radius: 8px; }
+.mirror-north-crop { position: relative; overflow: hidden; aspect-ratio: 7 / 12; background: var(--color-bg-alt); }
+/* Crop the north-facing photo from the actual proposal, x=1905..2349, y=430..1191. */
+.mirror-north-crop img {
+  position: absolute; width: 574.3243%; max-width: none; height: auto; aspect-ratio: auto;
+  left: -429.0541%; top: -56.447%;
+}
 @media (max-width: 680px) {
-  .mirror-proposal { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; }
-  .mirror-proposal-copy { padding: 1.1rem 1.1rem .55rem; }
-  .mirror-map-crop { border-radius: 0; }
-  .mirror-map figcaption { margin: 0; padding: .75rem 1.1rem 1rem; }
-  .mirror-proposal-copy h2 { font-size: 1.65rem; }
-  .mirror-proposal-copy p { font-size: .98rem; }
+  .mirror-original { margin-bottom: 2.25rem; }
+  .mirror-comparison figcaption { font-size: .83rem; }
+  .mirror-request { padding-inline: .85rem; }
 }
