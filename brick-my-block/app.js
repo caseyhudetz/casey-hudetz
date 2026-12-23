@@ -1,7 +1,7 @@
 import {DISPLAY_VARIANTS,compileDisplay} from './display.js?v=10';
 import {catalog} from './engine.js';
 import {palette,inventory,exportCSV,exportJSON,exportLDraw,exportBrickLink,validateCatalogGeometry,validate} from './model.js';
-import {loadThree,createViewer,wire,press} from './viewer.js?v=11';
+import {loadThree,createViewer,wire} from './viewer.js?v=11';
 import {buildBricks} from './bricks3d.js?v=11';
 const $=id=>document.getElementById(id);
 let stage=null;const groups=new Map();
@@ -15,17 +15,13 @@ function variantModel(id){
  return variantCache.get(id);
 }
 function fileStem(){return 'brick-my-block-'+(model.variant||'footprint')}
-function renderVariantThumbnails(){
- const active=model;
+function renderVariants(){
  for(let b of variantButtons){
   let m=variantModel(b.dataset.variant);
   b.setAttribute('aria-pressed',String(m.variant===settings.variant));
   b.querySelector('.variantDepth').textContent=(m.D*8/25.4).toFixed(1)+' in deep';
   b.querySelector('.variantMeta').textContent=m.bricks.length.toLocaleString()+' pcs · '+currency(m);
-  let canvas=b.querySelector('canvas'),v=canvasContext(canvas);
-  if(v){model=m;drawModel(v.ctx,v.w,v.h,m.steps.length-1,2.60,false,-1,.35,false,true)}
  }
- model=active;
 }
 variantButtons.forEach(b=>b.onclick=()=>{
  if(printing||settings.variant===b.dataset.variant)return;
@@ -126,11 +122,9 @@ function update(preserveView=false){
  $('modelTitle').textContent=title;
  const v=validate(model);
  $('sourceDetails').innerHTML='<div class=sourcefact><strong>Model notes</strong><span>Inspired by historic Chicago brick architecture and exterior photographs. The facade is shared between all three formats. Side and rear windows, roof finishes and heights are approximate. Stepped brick geometry approximates the angled bays. No imagined interiors.</span></div><div class=sourcefact>'+(!v.overlap&&!v.unsupported&&v.connected?'Digital checks: 0 collisions, 0 unsupported pieces, connected assembly. Physical build and live stock not verified.':'Design needs connection review')+'</div>';
- $('count').textContent=model.bricks.length.toLocaleString();$('price').textContent=currency(model);$('dims').textContent=model.W+' × '+model.D;$('sizeInches').textContent=(model.W*8/25.4).toFixed(1)+' × '+(model.D*8/25.4).toFixed(1)+' × '+(model.H*3.2/25.4).toFixed(1)+' in (W × D × H)';$('inventory').innerHTML=inventory(model.bricks).map(p=>'<tr><td><span class="colorchip" style="background:'+p.hex+'"></span>'+p.part+' · '+p.name+'</td><td>'+p.id+'</td><td>'+p.quantity+'</td></tr>').join('');$('variantDescription').textContent=DISPLAY_VARIANTS[model.variant].description;$('fileVariant').textContent=DISPLAY_VARIANTS[model.variant].label+' · '+model.steps.length+' steps';setupChapters();if(stage)showStage();else fullView(angle,viewMode);stepRender();renderVariantThumbnails()}
+ $('count').textContent=model.bricks.length.toLocaleString();$('price').textContent=currency(model);$('dims').textContent=model.W+' × '+model.D;$('sizeInches').textContent=(model.W*8/25.4).toFixed(1)+' × '+(model.D*8/25.4).toFixed(1)+' × '+(model.H*3.2/25.4).toFixed(1)+' in (W × D × H)';$('inventory').innerHTML=inventory(model.bricks).map(p=>'<tr><td><span class="colorchip" style="background:'+p.hex+'"></span>'+p.part+' · '+p.name+'</td><td>'+p.id+'</td><td>'+p.quantity+'</td></tr>').join('');$('variantDescription').textContent=DISPLAY_VARIANTS[model.variant].description;$('fileVariant').textContent=DISPLAY_VARIANTS[model.variant].label+' · '+model.steps.length+' steps';setupChapters();if(stage)showStage();else fullView(angle,viewMode);stepRender();renderVariants()}
 /* document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',b===x));for(let id of ['parts','instructions','model'])$(id).classList.toggle('hidden',id!==tab);if(tab==='instructions')stepRender()}); */
-function fullView(a,v='model'){viewMode=v;angle=a;for(let [id,mode] of [['reset','model'],['frontView','front'],['rearView','rear'],['roofView','roof'],['detailView','detail']])$(id).setAttribute('aria-pressed',String(v===mode));render()}
- $('left').onclick=()=>fullView(angle-Math.PI/4);$('right').onclick=()=>fullView(angle+Math.PI/4);
- $('reset').onclick=()=>fullView(2.65);$('frontView').onclick=()=>fullView(Math.PI,'front');$('rearView').onclick=()=>fullView(0,'rear');$('roofView').onclick=()=>fullView(0,'roof');$('detailView').onclick=()=>fullView(2.96,'detail');
+function fullView(a,v='model'){viewMode=v;angle=a;render()}
  let down=null;$('modelCanvas').onpointerdown=e=>{if(viewMode==='roof')return;down=e.clientX;$('modelCanvas').setPointerCapture(e.pointerId)};$('modelCanvas').onpointermove=e=>{if(down===null)return;angle+=(e.clientX-down)*.012;down=e.clientX;viewMode='model';render()};$('modelCanvas').onpointerup=$('modelCanvas').onpointercancel=()=>down=null;
 $('prev').onclick=()=>{if(step>1)step--;stepRender()};$('next').onclick=()=>{if(step<model.steps.length)step++;stepRender()};$('stepRange').oninput=e=>{step=+e.target.value;stepRender()};
 function save(data,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
@@ -166,9 +160,9 @@ function showStage(){
 async function startStage(){
  const T=await loadThree();
  $('brickCanvas').hidden=$('brickZoom').hidden=$('brickHint').hidden=false;
- try{stage=createViewer(T,{canvas:$('brickCanvas'),size:88,tools:$('brickTools'),hint:$('brickHint'),onView:m=>press($('brickTools'),m)})}catch(e){$('brickCanvas').hidden=$('brickZoom').hidden=$('brickHint').hidden=true;throw e}
+ try{stage=createViewer(T,{canvas:$('brickCanvas'),size:88,hint:$('brickHint')})}catch(e){$('brickCanvas').hidden=$('brickZoom').hidden=$('brickHint').hidden=true;throw e}
  const canvas=$('modelCanvas');canvas.style.visibility='hidden';
  showStage();wire($('bricksMode'),stage);window.brickViewer=stage;
 }
-window.addEventListener('resize',()=>{render();stepRender();renderVariantThumbnails()});update();
+window.addEventListener('resize',()=>{render();stepRender()});update();
 startStage().catch(e=>console.warn('3D viewer unavailable, using the flat drawing',e));
