@@ -50,7 +50,7 @@ function buildPages(data) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261223a">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261223b">
 ${extraHead}</head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -86,27 +86,37 @@ ${p.image?`<div class="lab-card-media${(p.cardImage?p.cardImageFit:p.imageFit)==
     const actions=[...(p.actions||[]),...(p.hideAside?[]:p.artifacts)];
     const external=(href)=>/^https?:/.test(href)?' target="_blank" rel="noopener noreferrer"':"";
     const tryIt=actions.length?`<div class="lab-try"><div class="lab-try-links">${actions.map((a,i)=>`<a class="${i?"lab-try-more":"lab-try-button"}" href="${h(a.href)}"${external(a.href)}>${h(a.label)}</a>`).join("")}</div>${p.tryIt?`<p class="lab-try-hint">${h(p.tryIt)}</p>`:""}</div>`:"";
-    // A prompt people can take to their own AI. Shown in full, copied in one tap.
+    // A prompt people can take to their own AI. The invitation waits until the
+    // experiment has been explained; the steps and the prompt open in a dialog.
     const starter=p.starter?`<section class="lab-starter" aria-labelledby="starter-title">
 <h2 id="starter-title">${h(p.starter.heading)}</h2>
 <p>${h(p.starter.intro)}</p>
-<div class="lab-starter-box"><button class="lab-try-button" type="button" data-copy-prompt>Copy the prompt</button>
-<pre id="starter-prompt" tabindex="0" aria-label="The prompt">${h(p.starter.prompt.join("\n"))}</pre></div>
-<p class="lab-try-hint">${h(p.starter.note)}</p>
+<button class="lab-try-button" type="button" data-open-prompt aria-haspopup="dialog">${h(p.starter.button)}</button>
 </section>`:"";
-    const starterScript=p.starter?`<script>
+    const starterDialog=p.starter?`<dialog class="lab-dialog" id="starter-dialog" aria-labelledby="starter-dialog-title">
+<div class="lab-dialog-head"><h2 id="starter-dialog-title" tabindex="-1" autofocus>${h(p.starter.title)}</h2><button class="lab-dialog-close" type="button" data-close-prompt aria-label="Close">×</button></div>
+<div class="lab-dialog-body"><ol>${p.starter.steps.map(s=>`<li>${h(s)}</li>`).join("")}</ol>
+${p.starter.note?`<p>${h(p.starter.note)}</p>`:""}
+<pre id="starter-prompt" tabindex="0" aria-label="The prompt">${h(p.starter.prompt.join("\n"))}</pre></div>
+<div class="lab-dialog-foot"><button class="lab-try-button" type="button" data-copy-prompt>Copy the prompt</button></div>
+</dialog>
+<script>
 (() => {
-  const button=document.querySelector('[data-copy-prompt]'), text=document.getElementById('starter-prompt');
+  const dialog=document.getElementById('starter-dialog'), copy=dialog.querySelector('[data-copy-prompt]'), text=document.getElementById('starter-prompt');
+  document.querySelector('[data-open-prompt]').addEventListener('click', () => { dialog.showModal(); document.documentElement.style.overflow='hidden'; });
+  dialog.querySelector('[data-close-prompt]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target===dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { document.documentElement.style.overflow=''; });
   const select=() => { const s=getSelection(), r=document.createRange(); r.selectNodeContents(text); s.removeAllRanges(); s.addRange(r); };
   let timer;
-  button.addEventListener('click', async () => {
+  copy.addEventListener('click', async () => {
     let ok=false;
     try { await navigator.clipboard.writeText(text.textContent); ok=true; }
     catch (_) { select(); try { ok=document.execCommand('copy'); } catch (_) {} }
     // If the browser refuses, the text is left selected so it can be copied by hand.
-    button.textContent=ok?'Copied. Now paste it into your AI':'Selected. Now copy it';
+    copy.textContent=ok?'Copied. Now paste it into your AI':'Selected. Now copy it';
     clearTimeout(timer);
-    timer=setTimeout(() => { button.textContent='Copy the prompt'; }, 4000);
+    timer=setTimeout(() => { copy.textContent='Copy the prompt'; }, 4000);
   });
 })();
 </script>`:"";
@@ -174,12 +184,12 @@ ${v.shot?`<a class="lab-viz-shot" href="${h(v.open||v.src)}" target="_blank" rel
 <article>
 <header class="lab-detail-hero">
 <h1>${h(p.title)}</h1><p class="lab-detail-question">${h(p.question)}</p>${isEssay?`<p class="lab-essay-status">${h(p.stage)}</p>`:""}${metrics}${tryIt}</header>
-${starter}
 ${mirrorLayout?proposalVisual:p.image?`<figure class="lab-detail-visual${p.imageFit==="contain"?" lab-detail-visual--contain":""}${isEssay?" lab-detail-visual--essay":""}">${visual(p,true)}</figure>`:""}${p.imageCredit?`\n<p class="lab-detail-credit">${h(p.imageCredit.text)}${p.imageCredit.href?` · <a href="${h(p.imageCredit.href)}" target="_blank" rel="noopener noreferrer">${h(p.imageCredit.label||"See the original")} ↗</a>`:""}</p>`:""}
 <div class="lab-detail-layout${isEssay?" lab-detail-layout--essay":""}${isEssay?"":" lab-detail-layout--solo"}${mirrorLayout?" mirror-story":""}"><div class="lab-detail-story">
 ${section("Where it began",p.genesis)}
 ${evidence}
 ${section("The experiment",p.experiment)}
+${starter}
 ${section("What happened",p.outcome,true)}${mirrorLayout?mirrorComparison:outcomeEvidence}
 ${richContent?"":section("What comes next",p.next)}
 ${references}
@@ -190,7 +200,7 @@ ${richContent?`<div class="lab-essay-followup">${section("What comes next",p.nex
 <nav class="lab-pagination" aria-label="Experiment navigation">
 <a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
 ${next?`<a class="lab-pagination-next" href="/neighborhood/${h(next.slug)}/"><span>Next experiment</span><strong>${h(next.title)}</strong></a>`:""}</nav>
-${vizResizeScript}${starterScript}
+${vizResizeScript}${starterDialog}
 </div></main>`;
     files[`neighborhood/${p.slug}/index.html`]=head(`${p.title} | Neighborhood Experiments | Casey Hudetz`,p.question,`https://caseyhudetz.com/neighborhood/${p.slug}/`,viewportViz?VIEWPORT_VIZ_STYLE:mirrorLayout?'<link rel="stylesheet" href="/neighborhood/broadway-mirror/mirror.css?v=20261222a">\n':"")+main+detailFoot;
   });

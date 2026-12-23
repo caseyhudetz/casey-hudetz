@@ -177,9 +177,15 @@
         "href": "https://www.instagram.com/p/DXvPJc9jGim/"
       },
       "starter": {
-        "heading": "Plan your own block party with an agent",
-        "intro": "Copy this into the AI you already use. It finds your city’s rules, works back from your date and drafts the paperwork and emails for you to approve.",
-        "note": "Works best in an AI that can search the web, read your files and draft email.",
+        "heading": "Planning one on your street?",
+        "intro": "I turned the way I do it into a prompt you can give to your own AI.",
+        "button": "Plan your own",
+        "title": "Plan your own block party",
+        "steps": [
+          "Copy the prompt.",
+          "Paste it into a new chat with the AI you already use. One that can search the web, read your files and draft email works best.",
+          "Answer its questions. It looks up your city’s rules, then drafts the paperwork and emails for you to approve."
+        ],
         "prompt": [
           "Help me plan a block party on my street. Take on as much of the paperwork, writing and follow-up as you can. I make the decisions and talk to the neighbors.",
           "",
@@ -378,9 +384,16 @@
         }
       ],
       "starter": {
-        "heading": "Set up your own weekly mission",
-        "intro": "Copy this into the AI you already use. It asks you four questions, sends a first mission and then sets itself up to run every week.",
-        "note": "Works best in an AI that can search the web and run scheduled tasks. If yours can’t schedule, paste it in once a week.",
+        "heading": "Want a mission for your neighborhood?",
+        "intro": "I turned my setup into a prompt you can give to your own AI.",
+        "button": "Set up your own",
+        "title": "Set up your own weekly mission",
+        "steps": [
+          "Copy the prompt.",
+          "Paste it into a new chat with the AI you already use. One that can search the web and run scheduled tasks works best.",
+          "Answer its four questions. It sends a first mission, then sets up the weekly one."
+        ],
+        "note": "If your AI can’t run on a schedule, paste the prompt in once a week.",
         "prompt": [
           "I want you to send me on one small mission a week to make my neighborhood better. You do the research. I supply the eyes, the legs and the judgment.",
           "",
