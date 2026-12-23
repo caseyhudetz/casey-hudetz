@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=20261010-civic-repair-1">
-<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261223a">
+<link rel="stylesheet" href="/neighborhood/neighborhood.css?v=20261223b">
 </head><body class="lab-page">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <header class="lab-header"><div class="lab-wrap lab-header-row">
@@ -19,10 +19,34 @@
 <article>
 <header class="lab-detail-hero">
 <h1>The Weekly Mission</h1><p class="lab-detail-question">What if I became an AI agent&#39;s hands and eyes in my neighborhood?</p></header>
+<figure class="lab-detail-visual"><img src="/images/neighborhood/weekly-mission-flow.svg" alt="Simple three-part graphic showing an eye noticing an issue, a plan on a clipboard and a mission being sent" loading="eager" decoding="async"></figure>
+<div class="lab-detail-layout lab-detail-layout--solo"><div class="lab-detail-story">
+<section class="lab-detail-section">
+<div class="lab-detail-section-head"><h2>Where it began</h2></div><p>RentAHuman showed an interesting inversion: agents can ask people to complete work they cannot do themselves in the physical world. I wanted to try that relationship as a civic experiment. Instead of paying someone to do a task, I&#39;d volunteer to be the person an agent could send into East Lakeview.</p></section>
+<div class="lab-case-evidence" aria-label="Original project evidence"><figure><img src="/images/neighborhood/weekly-mission-broadway-2026.png" alt="AI-generated October 2 mission: two reported cyclist-injury crashes at 2898 N. Broadway and a request for on-site observation and ward outreach." loading="lazy" decoding="async"><figcaption>October 2, 2026 · An AI mission to investigate a repeat bike-crash location on Broadway</figcaption></figure></div>
+<section class="lab-detail-section">
+<div class="lab-detail-section-head"><h2>The experiment</h2></div><p>I asked an AI agent to find small, overlooked neighborhood problems using public information, then give me specific weekly missions: visit a location, photograph what the data can&#39;t show, contact the right person and follow up. The agent researches and proposes; I supply the eyes, legs and judgment.</p></section>
 <section class="lab-starter" aria-labelledby="starter-title">
-<h2 id="starter-title">Set up your own weekly mission</h2>
-<p>Copy this into the AI you already use. It asks you four questions, sends a first mission and then sets itself up to run every week.</p>
-<div class="lab-starter-box"><button class="lab-try-button" type="button" data-copy-prompt>Copy the prompt</button>
+<h2 id="starter-title">Want a mission for your neighborhood?</h2>
+<p>I turned my setup into a prompt you can give to your own AI.</p>
+<button class="lab-try-button" type="button" data-open-prompt aria-haspopup="dialog">Set up your own</button>
+</section>
+<section class="lab-detail-section lab-detail-section--outcome">
+<div class="lab-detail-section-head"><h2>What happened</h2></div><p>One mission, sent October 2, 2026, flagged two reported cyclist-injury crashes at 2898 N. Broadway on June 18 and August 30. It asked me to observe the block and send the ward a grounded safety request. I shared the issue with ward staff, who offered to request a CDOT traffic study. This does not yet establish that an improvement was installed or that the study was completed.</p></section>
+<section class="lab-detail-section">
+<div class="lab-detail-section-head"><h2>What comes next</h2></div><p>Keep a dated trail from mission → site visit → contact → response → outcome. The test is not whether the agent can spot a problem. It&#39;s whether the combination of agent and person helps resolve one.</p></section>
+<p class="lab-references"><a href="https://rentahuman.ai/" target="_blank" rel="noopener noreferrer">The RentAHuman inspiration</a><a href="https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if" target="_blank" rel="noopener noreferrer">Explore Chicago traffic crash data</a></p>
+</div></div></article>
+
+
+
+<nav class="lab-pagination" aria-label="Experiment navigation">
+<a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
+<a class="lab-pagination-next" href="/neighborhood/gone/"><span>Next experiment</span><strong>Gone</strong></a></nav>
+<dialog class="lab-dialog" id="starter-dialog" aria-labelledby="starter-dialog-title">
+<div class="lab-dialog-head"><h2 id="starter-dialog-title" tabindex="-1" autofocus>Set up your own weekly mission</h2><button class="lab-dialog-close" type="button" data-close-prompt aria-label="Close">×</button></div>
+<div class="lab-dialog-body"><ol><li>Copy the prompt.</li><li>Paste it into a new chat with the AI you already use. One that can search the web and run scheduled tasks works best.</li><li>Answer its four questions. It sends a first mission, then sets up the weekly one.</li></ol>
+<p>If your AI can’t run on a schedule, paste the prompt in once a week.</p>
 <pre id="starter-prompt" tabindex="0" aria-label="The prompt">I want you to send me on one small mission a week to make my neighborhood better. You do the research. I supply the eyes, the legs and the judgment.
 
 FIRST, ASK ME THESE, ONE AT A TIME
@@ -65,40 +89,25 @@ For each mission: date, place, what I found, who I contacted, what they said and
 
 SCHEDULE IT
 Set this up as a recurring task for the day and time I choose, with these instructions and my answers saved in it. If you can&#39;t run on a schedule, tell me plainly and give me one block of text with my answers filled in that I can paste in each week.</pre></div>
-<p class="lab-try-hint">Works best in an AI that can search the web and run scheduled tasks. If yours can’t schedule, paste it in once a week.</p>
-</section>
-<figure class="lab-detail-visual"><img src="/images/neighborhood/weekly-mission-flow.svg" alt="Simple three-part graphic showing an eye noticing an issue, a plan on a clipboard and a mission being sent" loading="eager" decoding="async"></figure>
-<div class="lab-detail-layout lab-detail-layout--solo"><div class="lab-detail-story">
-<section class="lab-detail-section">
-<div class="lab-detail-section-head"><h2>Where it began</h2></div><p>RentAHuman showed an interesting inversion: agents can ask people to complete work they cannot do themselves in the physical world. I wanted to try that relationship as a civic experiment. Instead of paying someone to do a task, I&#39;d volunteer to be the person an agent could send into East Lakeview.</p></section>
-<div class="lab-case-evidence" aria-label="Original project evidence"><figure><img src="/images/neighborhood/weekly-mission-broadway-2026.png" alt="AI-generated October 2 mission: two reported cyclist-injury crashes at 2898 N. Broadway and a request for on-site observation and ward outreach." loading="lazy" decoding="async"><figcaption>October 2, 2026 · An AI mission to investigate a repeat bike-crash location on Broadway</figcaption></figure></div>
-<section class="lab-detail-section">
-<div class="lab-detail-section-head"><h2>The experiment</h2></div><p>I asked an AI agent to find small, overlooked neighborhood problems using public information, then give me specific weekly missions: visit a location, photograph what the data can&#39;t show, contact the right person and follow up. The agent researches and proposes; I supply the eyes, legs and judgment.</p></section>
-<section class="lab-detail-section lab-detail-section--outcome">
-<div class="lab-detail-section-head"><h2>What happened</h2></div><p>One mission, sent October 2, 2026, flagged two reported cyclist-injury crashes at 2898 N. Broadway on June 18 and August 30. It asked me to observe the block and send the ward a grounded safety request. I shared the issue with ward staff, who offered to request a CDOT traffic study. This does not yet establish that an improvement was installed or that the study was completed.</p></section>
-<section class="lab-detail-section">
-<div class="lab-detail-section-head"><h2>What comes next</h2></div><p>Keep a dated trail from mission → site visit → contact → response → outcome. The test is not whether the agent can spot a problem. It&#39;s whether the combination of agent and person helps resolve one.</p></section>
-<p class="lab-references"><a href="https://rentahuman.ai/" target="_blank" rel="noopener noreferrer">The RentAHuman inspiration</a><a href="https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if" target="_blank" rel="noopener noreferrer">Explore Chicago traffic crash data</a></p>
-</div></div></article>
-
-
-
-<nav class="lab-pagination" aria-label="Experiment navigation">
-<a class="lab-pagination-home" href="/neighborhood/">All experiments</a>
-<a class="lab-pagination-next" href="/neighborhood/gone/"><span>Next experiment</span><strong>Gone</strong></a></nav>
+<div class="lab-dialog-foot"><button class="lab-try-button" type="button" data-copy-prompt>Copy the prompt</button></div>
+</dialog>
 <script>
 (() => {
-  const button=document.querySelector('[data-copy-prompt]'), text=document.getElementById('starter-prompt');
+  const dialog=document.getElementById('starter-dialog'), copy=dialog.querySelector('[data-copy-prompt]'), text=document.getElementById('starter-prompt');
+  document.querySelector('[data-open-prompt]').addEventListener('click', () => { dialog.showModal(); document.documentElement.style.overflow='hidden'; });
+  dialog.querySelector('[data-close-prompt]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target===dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { document.documentElement.style.overflow=''; });
   const select=() => { const s=getSelection(), r=document.createRange(); r.selectNodeContents(text); s.removeAllRanges(); s.addRange(r); };
   let timer;
-  button.addEventListener('click', async () => {
+  copy.addEventListener('click', async () => {
     let ok=false;
     try { await navigator.clipboard.writeText(text.textContent); ok=true; }
     catch (_) { select(); try { ok=document.execCommand('copy'); } catch (_) {} }
     // If the browser refuses, the text is left selected so it can be copied by hand.
-    button.textContent=ok?'Copied. Now paste it into your AI':'Selected. Now copy it';
+    copy.textContent=ok?'Copied. Now paste it into your AI':'Selected. Now copy it';
     clearTimeout(timer);
-    timer=setTimeout(() => { button.textContent='Copy the prompt'; }, 4000);
+    timer=setTimeout(() => { copy.textContent='Copy the prompt'; }, 4000);
   });
 })();
 </script>

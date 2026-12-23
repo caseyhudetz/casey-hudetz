@@ -31,7 +31,7 @@ The [GitHub Actions workflow](../.github/workflows/build-neighborhood.yml) also 
 
 ## What to do comes first
 
-The first `artifacts` link becomes the button under the title, the rest are quiet links beside it, and `tryIt` is one line on what happens next. `actions` adds links that come before the artifacts. Links that are only background go in `references`, which sit after the story. `starter` puts a prompt people can copy into their own AI under the title: `heading`, `intro`, `note` and `prompt` (an array, one string per line).
+The first `artifacts` link becomes the button under the title, the rest are quiet links beside it, and `tryIt` is one line on what happens next. `actions` adds links that come before the artifacts. Links that are only background go in `references`, which sit after the story. `starter` adds an invitation after The experiment that opens a dialog with steps and a prompt people can copy into their own AI: `heading`, `intro` and `button` for the invitation, then `title`, `steps`, an optional `note` and `prompt` (an array, one string per line).
 
 ## The editorial contract
 
