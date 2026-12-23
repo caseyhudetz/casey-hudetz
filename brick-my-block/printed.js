@@ -1,5 +1,5 @@
 // The 3D printed version of the same building. Loads its model only when someone opens it.
-import {loadThree,createViewer,wire,press} from './viewer.js?v=11';
+import {loadThree,createViewer,wire} from './viewer.js?v=11';
 const $=id=>document.getElementById(id);
 const bricks=$('bricksMode'),printed=$('printedMode'),tabs=[...document.querySelectorAll('[data-mode]')];
 const badge={bricks:'Architectural study · Three display editions',printed:'Architectural study · 3D printed, 1:100 scale'};
@@ -37,7 +37,7 @@ async function start(){
   const mesh=new T.Mesh(g,p.g.map(([c])=>paint[c]));mesh.castShadow=mesh.receiveShadow=true;
   mesh.add(new T.LineSegments(new T.EdgesGeometry(g,35),line));world.add(mesh);pieces.push([mesh,APART[p.name]||[0,0,0]]);
  }
- const viewer=createViewer(T,{canvas:$('printedCanvas'),size:330,tools:printed.querySelector('.viewtools'),hint:$('printedHint'),onView:m=>press(printed,m)});
+ const viewer=createViewer(T,{canvas:$('printedCanvas'),size:330,hint:$('printedHint')});
  viewer.show(world,new T.Box3(new T.Vector3(-78,0,110),new T.Vector3(78,86,150)));wire(printed,viewer);window.printedViewer=viewer;
  $('apart').disabled=false;$('apart').oninput=e=>{const k=e.target.value/100;for(const [m,[x,y,z]] of pieces)m.position.set(x*k,z*k,-y*k);viewer.moved()};
  started=true;$('printedStatus').textContent='';
