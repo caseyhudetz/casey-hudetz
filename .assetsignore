@@ -9,3 +9,5 @@ scripts
 CNAME
 wrangler.jsonc
 *.md
+worker
+.gitkeep
