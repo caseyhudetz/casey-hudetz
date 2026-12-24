@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.pages-redeploy
+node_modules
+scripts
+CNAME
+wrangler.jsonc
+*.md
