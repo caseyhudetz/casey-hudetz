@@ -336,17 +336,13 @@
       "experiment": "Published the East Lakeview Ledger as a series of satirical issues and a simple website. The paper blends fabricated newspaper-style reporting with recognizable local civic subjects; satire is clearly labeled.",
       "outcome": "September, October and November 2026 editions are available in the project. I have not yet documented whether the publication affected policy or neighborhood behavior.",
       "next": "Track readership, newsletter signups and which stories lead to real conversations or follow-up actions.",
-      "image": "https://raw.githubusercontent.com/caseyhudetz/ledger/main/site/November.png",
+      "image": "https://eastlakeviewledger.com/November.png",
       "imageAlt": "November 2026 front page of the East Lakeview Ledger",
       "imageFit": "contain",
       "artifacts": [
         {
           "label": "Read the Ledger",
           "href": "https://eastlakeviewledger.com/"
-        },
-        {
-          "label": "View the publishing project",
-          "href": "https://github.com/caseyhudetz/ledger"
         }
       ],
       "href": "https://eastlakeviewledger.com/"
