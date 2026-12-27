@@ -150,7 +150,7 @@ const STOPS=[
  file:[["When","7 February 1845, British Museum"],["Weapon","A stone sculpture from the next case"],["Damage","Smashed to pieces"],["Who","William Lloyd"],["Why","He had been drinking for a week"],["After","A three pound fine, for the glass case"]],
  more:["John Doubleday put the vase back together that same year. The chips he could not place turned up in a box a century later."],
  pics:[["port_frag","The pieces, painted in 1845"],["port_doub","John Doubleday with the repaired vase"]],
- n:"The vase is our model, wrapped in a photograph of the real one.",u:WIKI+"Portland_Vase"},
+ n:"The vase is our model, wrapped in a photograph of the real one. The side facing you at the end is tinted from the 1845 photograph too.",u:WIKI+"Portland_Vase"},
 {r:5,id:"cim",t:"Crucifix",by:"Cimabue, about 1265 to 1288",w:"Florence, 1966",act:"flood",
  say:["Florence, November 1966. It has rained for two days and the Arno is over its banks. This crucifix is about seven hundred years old.",
  "Water, mud and heating oil took about sixty percent of the paint. Conservators worked on it for ten years and decided not to fake what was gone. The bare patches are still there."],
