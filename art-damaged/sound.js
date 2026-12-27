@@ -20,13 +20,13 @@ Snd.duck=on=>{ if(Snd.ctx)Snd.bed.gain.setTargetAtTime(on?.42:1,Snd.ctx.currentT
 const guide={}; const fetchGuide=id=>guide[id]||(guide[id]=get("audio/guide/"+id+".mp3").then(dec));
 Snd.prep=id=>{ const ks=Object.keys(guide); if(ks.length>4)delete guide[ks[0]]; if(Snd.ctx&&id)fetchGuide(id).catch(()=>{delete guide[id]}) };
 Snd.speak=async(id,j,tok)=>{ const seg=SOUND.guide[id][j]; const len=seg[1]-seg[0]; let at=0; Snd.duck(1);
- return new Promise(async(res)=>{ let src=null,t0=0,done=false,buf=null; const end=v=>{ if(done)return; done=true; clearInterval(iv); try{src&&src.stop()}catch(e){} Snd.duck(0); Snd.say=null; res(v) };
+ return new Promise(async(res)=>{ let src=null,t0=0,done=false,buf=null; const end=v=>{ if(done)return; done=true; clearInterval(iv); try{src&&src.stop()}catch(e){} if(Snd.say==me){Snd.duck(0);Snd.say=null} res(v) };
   const go=()=>{ t0=performance.now(); if(buf&&Snd.ctx){ src=Snd.ctx.createBufferSource(); src.buffer=buf; src.connect(Snd.master); src.start(0,seg[0]+at,len-at+.08); } };
   const hold=()=>{ at+=(performance.now()-t0)/1000; try{src&&src.stop()}catch(e){} src=null; };
-  Snd.say={paused:false,pause(p){ if(p==this.paused||done)return; this.paused=p; p?hold():go(); },at:()=>Snd.say&&Snd.say.paused||!t0?at:at+(performance.now()-t0)/1000,len};
+  const me=Snd.say={paused:false,pause(p){ if(p==this.paused||done)return; this.paused=p; p?hold():go(); },at:()=>me.paused||!t0?at:at+(performance.now()-t0)/1000,len};
   if(Snd.ctx)try{ buf=await Promise.race([fetchGuide(id),new Promise(r=>setTimeout(()=>r(null),6000))]); }catch(e){}
-  if(done)return; if(tok.dead)return end(false); t0=performance.now(); if(!(Snd.say&&Snd.say.paused))go();
-  const iv2=()=>{ if(tok.dead)return end(false); if(!Snd.say||Snd.say.paused)return; if(at+(performance.now()-t0)/1000>=len+.12)end(true); }; iv=setInterval(iv2,80);
+  if(done)return; if(tok.dead)return end(false); t0=performance.now(); if(!me.paused)go();
+  const iv2=()=>{ if(tok.dead)return end(false); if(me.paused)return; if(at+(performance.now()-t0)/1000>=len+.12)end(true); }; iv=setInterval(iv2,80);
  }); var iv; };
 document.addEventListener("visibilitychange",()=>{ if(Snd.ctx){ if(document.hidden){ Snd.quiet&&Snd.quiet.pause(); if(Snd.say&&!Snd.say.paused){Snd.say.pause(true);Snd.held=Snd.say} Snd.ctx.suspend() }else{ Snd.ctx.resume(); Snd.quiet&&Snd.quiet.play().catch(()=>{}); if(Snd.held&&Snd.held==Snd.say)Snd.say.pause(false); Snd.held=null } } });
 // newsreel sound, played beside the silent picture so that phones allow it

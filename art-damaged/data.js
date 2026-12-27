@@ -176,6 +176,6 @@ const SAY={
  w3:["The third answer is forgetting. Nobody in this room acted alone. An emperor, a crowd of believers and a government each decided that an image should not exist."],
  w4:["The fourth answer is that sometimes there isn't one. These three works met a door, a drink and a river."],
  w5:["The last room belongs to the war. These paintings were hidden to keep them safe, and the fire found them anyway. There is nothing left to repair."],
- outro:["People think of museums as quiet places full of things that never change. But the story doesn't end when the paint dries. It doesn't end when the work leaves the studio. It doesn't end when it is mounted on a wall. The story doesn't end."]
+ outro:["People think of museums as quiet places full of things that never change.","But the story doesn't end when the paint dries.","It doesn't end when the work leaves the studio.","It doesn't end when it is mounted on a wall.","The story doesn't end."]
 };
 if(typeof module!="undefined")module.exports={STOPS,OBJ,ROOMS,SAY,WORKS,FILMS};

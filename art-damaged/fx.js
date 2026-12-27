@@ -78,7 +78,7 @@ const Fig=(()=>{ const f={on:false,failed:0,to:null,extras:[]}, made={}, wr=x=>M
   if(c&&c.s)strikeArms(a,c);
   if(a.grab&&a.gw>.01)for(const s of ['L','R'])if(a.grab[s])arm(a,s,a.grab[s](),a.gw); };
  const look=(a,dt)=>{ const o=a.alpha,k=mix(1.12,1.22,U.dim.value); a.mats.forEach((m,i)=>{m.opacity=o;m.transparent=o<.995;m.color.setScalar(k*(a.tone||1));if(a.tint&&i!=1)m.color.multiply(a.tint)}); a.blob.material.opacity=.75*o*f.sh; a.blob.position.set(a.root.position.x,(a.floor||0)+.013,a.root.position.z); a.root.visible=a.blob.visible=o>.01 };
- f.load=async(...L)=>{ try{ await kit(); await Promise.all(L.map(w=>actor(w,1))); f.root=f.root||new T.Group() }catch(e){ console.warn("people",e); f.failed=1 } };
+ f.load=async(...L)=>{ try{ await Promise.race([kit().then(()=>Promise.all(L.map(w=>actor(w,1)))),new Promise((_,n)=>setTimeout(()=>n('slow'),14000))]); f.root=f.root||new T.Group() }catch(e){ console.warn("people",e); f.failed=1 } };
  f.letGo=()=>{ const g=tools[f.tool],m=g.clone(); g.getWorldPosition(m.position); g.getWorldQuaternion(m.quaternion); g.visible=false; return m };
  f.tip=()=>{ if(!f.tool)return f.me.bones.HandR.localToWorld(GRIP.clone()); return tools[f.tool].localToWorld(V3(0,TIP[f.tool],0)) };
  f.dress=(who,tool)=>{ if(f.me&&f.me.who!=who)f.me.root.visible=f.me.blob.visible=false; const a=f.me=made[who]; f.root=a.root; f.hand=a.bones.HandR; f.tool=tool||""; f.two=0; for(const k in tools)tools[k].removeFromParent(); if(tool){ const g=tools[tool]; g.visible=true; const Y=TH_.clone().addScaledVector(HD,tool=="jar"?0:.42).normalize(),X=V3().crossVectors(Y,HD).normalize(),Zz=V3().crossVectors(X,Y); g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,Y,Zz)); g.position.copy(GRIP); a.bones.HandR.add(g) } };
