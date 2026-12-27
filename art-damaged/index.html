@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Art Damaged | A 3D museum of damaged art</title>
+<meta name="description" content="Walk through a 3D museum of seventeen artworks that were slashed, smashed, burned or toppled, and hear why it happened. A narrated tour with sound.">
+<link rel="canonical" href="https://caseyhudetz.com/art-damaged/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://caseyhudetz.com/art-damaged/">
+<meta property="og:title" content="Art Damaged: a 3D museum of damaged art">
+<meta property="og:description" content="Walk through a 3D museum of seventeen artworks that were slashed, smashed, burned or toppled, and hear why it happened. A narrated tour with sound.">
+<meta property="og:image" content="https://caseyhudetz.com/art-damaged/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050506">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+/* Placard white over dark galleries. Red is the Protest room's wall. Yellow is only for evidence. */
+:root{color-scheme:light;--card:#fbfaf6;--ink:#191714;--soft:#5d5850;--line:#d9d5cb;--tan:#ebe7dd;--red:#b8321d;--ev:#ffd21f;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--cx:0px;--pk:104px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#050506;color:var(--ink);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:0}
+button,.btn{font:600 16px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif;min-height:46px;padding:10px 16px;border:0;border-radius:3px;cursor:pointer;background:var(--tan);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+a{color:var(--red)}h1,h2,h3,p,dl,dd,figure{margin:0}svg{display:block}
+#veil,#flash,#vig,#curtain{position:fixed;inset:0;pointer-events:none}
+#veil{opacity:0;background:linear-gradient(#5b3d1fd9,#21130af2)}#flash{opacity:0;background:#fff6e6}#vig{background:radial-gradient(ellipse at 50% 42%,#0000 55%,#00000073 100%)}
+#curtain{background:#050506;opacity:0;transition:opacity .4s}#curtain.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D museum. Drag to look around, use arrow keys to walk."></canvas>
+<div id="veil"></div><div id="flash"></div><div id="vig"></div><div id="curtain"></div>
+
+<style>
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(26px + var(--t)) max(20px,5vw) calc(22px + var(--b));background:linear-gradient(#050506cc,#05050600 46%,#05050600 50%,#050506eb)}#intro>*{pointer-events:auto}
+.ttl{position:relative;color:#fff;font-weight:800;font-stretch:125%;font-size:clamp(40px,min(13.4vw,17.5vh),190px);line-height:.88;letter-spacing:-.035em;text-transform:uppercase}
+.ttl span{display:block}.ttl .b{position:absolute;inset:0}.ttl .a{clip-path:polygon(0 -10%,110% -10%,110% 61%,0 83%)}.ttl .b{clip-path:polygon(0 83.8%,110% 61.8%,110% 110%,0 110%);transform:translate(.075em,.03em)}
+.enter{color:#fff;max-width:32em}.enter p{font-size:18px;margin-bottom:16px;text-wrap:pretty}.enter button{margin:0 8px 8px 0}#start{background:#fff}#roam{background:#0008;color:#fff;box-shadow:inset 0 0 0 1.5px #fffa}.enter #load{font-size:14px;min-height:21px;margin:4px 0 0}
+.enter .by{font-size:16px;margin:12px 0 0;padding-top:12px;border-top:1px solid #fff4}.enter .by a{color:#fff;display:inline-block;padding:4px 0}
+</style>
+<div id="intro">
+ <h1 class="ttl" aria-label="Art Damaged"><span class="a" aria-hidden="true">Art<br>Damaged</span><span class="b" aria-hidden="true">Art<br>Damaged</span></h1>
+ <div class="enter"><p>Seventeen works of art, the worst day each of them ever had and why it happened. About twenty-five minutes, with sound.</p>
+ <button id="start" type="button" disabled>Start the tour</button><button id="roam" type="button" disabled>Walk around</button><p id="load" role="status">Opening the doors</p>
+ <p class="by">Inspired by the work of Christopher Schreck<br><a target="_blank" rel="noopener" href="https://artdamagedproject.com/">artdamagedproject.com</a></p></div>
+</div>
+
+<style>
+#end{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(26px + var(--t)) max(20px,5vw) calc(20px + var(--b));background:linear-gradient(#050506cc,#05050600 46%,#05050600 50%,#050506f2);z-index:1}#end>*{pointer-events:auto}#end .ttl{font-size:clamp(30px,min(10.4vw,14vh),130px);white-space:nowrap}@media(max-width:820px){#end{padding-top:calc(66px + var(--t))}}
+#endB{color:#fff;max-width:34em}#endB button{margin:0 8px 8px 0}#over{background:#fff;color:#141210;min-width:9em}#pick,#stroll{background:#0008;color:#fff;box-shadow:inset 0 0 0 1.5px #fffa}#endB p{font-size:16px;margin-top:10px}#endB a{color:#fff}#endB details{margin-top:4px}#endB summary{margin:0;padding:10px 0}#endB .cr{max-height:32dvh;overflow:auto;font-size:14px;line-height:1.5;color:#ddd6ca;overflow-wrap:anywhere}
+</style>
+<div id="end" hidden>
+ <h2 class="ttl" aria-label="The story doesn't end"><span class="a" aria-hidden="true">The story<br>doesn't end</span><span class="b" aria-hidden="true">The story<br>doesn't end</span></h2>
+ <div id="endB"><button id="over" type="button">Start over</button><button id="pick" type="button">Pick a story</button><button id="stroll" type="button">Walk around</button>
+ <p>Inspired by Christopher Schreck. Read many more of these stories at <a target="_blank" rel="noopener" href="https://artdamagedproject.com/">artdamagedproject.com</a>.</p><p>Created by <a href="https://caseyhudetz.com/">Casey Hudetz</a></p>
+ <details><summary>All credits</summary><div class="cr"><p id="cred"></p><p>People: Microsoft Rocketbox avatars, MIT License. Their movement: Rocketbox and the Carnegie Mellon University motion capture database. They are stand-ins, not portraits.</p><p>The narrator is a computer voice (Kokoro). Sound effects are CC0 recordings from Kenney, BigSoundBank and rubberduck. Pictures were cropped, cut out, tinted or composited. Scans were simplified.</p></div></details></div>
+</div>
+
+<style>
+#bar{position:fixed;top:calc(8px + var(--t));right:8px;display:flex;z-index:3}#bar button{background:none;color:#fff;width:48px;height:48px;padding:0;display:grid;place-items:center;filter:drop-shadow(0 1px 4px #000)}
+#sub{position:fixed;left:18px;right:18px;bottom:calc(var(--pk) + 14px);margin:auto;max-width:34em;color:#fff;font-weight:500;font-size:18px;line-height:1.36;text-align:center;text-wrap:balance;text-shadow:0 0 3px #000,0 1px 10px #000,0 0 26px #000c;pointer-events:none}
+#swap,#back,#skip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--pk) + 16px);background:#0a0909c7;color:#fff;box-shadow:inset 0 0 0 1.5px #fff8;white-space:nowrap}#back,#skip{bottom:calc(26px + var(--b))}#skip{margin-left:0}
+#hint{position:fixed;left:16px;right:16px;top:calc(66px + var(--t));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;color:#fff;font-weight:600;text-align:center;text-shadow:0 1px 8px #000,0 0 2px #000;pointer-events:none;z-index:2}#hint button{pointer-events:auto;text-shadow:none;background:var(--red);color:#fff}
+#wires{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 2px #0009)}#wires path{fill:none;stroke:var(--ev);stroke-width:1.6}#wires circle{fill:var(--ev)}#notes{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.note{position:absolute;left:0;top:0;display:flex;align-items:stretch;max-width:min(200px,38vw);background:#0b0a09d9;color:#fff;font-size:16px;font-weight:600;line-height:1.22;opacity:0;transition:opacity .3s}.note.in{opacity:1}.note b{flex:none;min-width:27px;display:grid;place-items:center;background:var(--ev);color:#141210;font-weight:800}.note span{padding:5px 10px 6px 8px;text-wrap:balance}.note.dot{background:none}.note.dot b{min-width:21px;height:21px;font-size:13px}#notes,#wires{transition:opacity 1.2s}#notes.gone,#wires.gone{opacity:0}
+</style>
+<svg id="wires" aria-hidden="true"></svg><div id="notes" role="log" aria-label="What each blow did"></div>
+<div id="bar" hidden><button id="snd" type="button" aria-label="Turn sound off"></button><button id="list" type="button" aria-label="All works"></button></div>
+<div id="hint" role="status" hidden><span id="hintT"></span><button id="hintB" type="button" hidden>Done</button></div>
+<p id="sub" aria-live="polite"></p>
+<button id="swap" type="button" hidden>See it before</button><button id="back" type="button" hidden>Back to the tour</button><button id="skip" type="button" hidden>Skip the introduction</button>
+
+<style>
+#shade{position:fixed;inset:0;background:#050506;opacity:0;pointer-events:none;transition:opacity .35s;z-index:3}#shade.on{opacity:.5;pointer-events:auto}
+#card{position:fixed;left:0;right:0;bottom:0;height:88dvh;background:var(--card);border-radius:14px 14px 0 0;display:flex;flex-direction:column;box-shadow:0 -4px 24px #0006;transition:transform .42s cubic-bezier(.25,.8,.25,1);z-index:4;transform:translateY(100%)}
+#peek{flex:none;touch-action:none;padding:0 12px calc(12px + var(--b)) 18px;cursor:grab}.open #peek{padding-bottom:12px}
+#grab{display:block;width:100%;min-height:0;height:32px;padding:9px 0 0;background:none;font-size:13px;font-weight:500;color:var(--soft)}#grab::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#bdb7aa;margin:0 auto 3px}#grab:focus-visible{outline-offset:-3px}
+#row{display:flex;align-items:center;gap:8px;min-height:52px}#title{flex:1}#h{font-size:19px;line-height:1.12;font-weight:800;font-stretch:104%;letter-spacing:-.012em;text-wrap:balance}#when{font-size:14px;line-height:1.3;color:var(--soft);margin-top:2px}
+#play{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;background:none}#next{flex:none;min-width:78px;min-height:48px;background:var(--red);color:#fff;position:relative;overflow:hidden}#next span{position:relative}#next::before{content:"";position:absolute;inset:0;background:#0003;transform:scaleX(0);transform-origin:0 50%}#next.run::before{transform:scaleX(1);transition:transform var(--d,9s) linear}
+.end #play{display:none}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 calc(34px + var(--b));border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+#pics{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 4px;scrollbar-width:none;overscroll-behavior-x:contain}#pics::-webkit-scrollbar{display:none}#pics figure{flex:none;width:86%;scroll-snap-align:center}#pics.one figure{width:100%}#pics button{display:block;width:100%;padding:0;background:#1a1816;border-radius:0;overflow:hidden;cursor:zoom-in}#pics img{display:block;width:100%;height:min(36dvh,300px);object-fit:contain}#pics figcaption{font-size:15px;line-height:1.35;color:var(--soft);padding-top:7px;text-wrap:pretty}
+#story{padding:12px 18px 0;max-width:40em;user-select:text;-webkit-user-select:text}#story p{margin-top:12px;text-wrap:pretty}#story .by{color:var(--soft);font-size:15px;margin:0}#story h3{font-size:19px;font-weight:800;margin:28px 0 2px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts button{background:none;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
+dl div{display:grid;grid-template-columns:5.4em 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}dd{font-weight:500}
+.clips{list-style:none;margin:10px 0 0;padding:0}.clips li{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.clips button{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%}.clips b{display:block;font-weight:700;line-height:1.3}.clips span{display:block;color:var(--soft);font-size:15px}.clips a{font-size:16px;font-weight:600;display:inline-block;padding:3px 0}
+summary{padding:12px 0;margin-top:14px;font-weight:600;cursor:pointer}#story .cr{font-size:14px;color:var(--soft);line-height:1.55;overflow-wrap:anywhere;margin:0 0 10px}
+@media(min-width:821px){:root{--cx:-50%}#card{left:50%;right:auto;width:600px;height:min(84dvh,820px)}#peek{padding-inline:24px 20px}#h{font-size:22px}#when{font-size:15px}#pics,#story{padding-inline:24px}#pics figure{width:78%}#sub{font-size:21px}#bar{top:16px;right:18px}}
+@media(max-width:820px){.note{font-size:14px}.note b{min-width:23px}}
+@media(max-height:520px){#pics img{height:46dvh}#sub{font-size:16px}}
+</style>
+<div id="shade"></div>
+<section id="card" hidden aria-label="About this work"><div id="peek"><button id="grab" type="button" aria-expanded="false" aria-controls="body"><span id="more">Read the story</span></button><div id="row"><div id="title"><h2 id="h"></h2><p id="when"></p></div><button id="play" type="button"></button><button id="next" type="button"><span>Next</span></button></div></div>
+<div id="body" tabindex="-1"><div id="pics" aria-label="Photographs"></div><div id="story"></div></div></section>
+
+<style>
+#works{position:fixed;inset:0;z-index:5;background:var(--card);overflow-y:auto;padding:calc(16px + var(--t)) max(18px,5vw) calc(30px + var(--b))}#works .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#works h2{font-size:32px;font-weight:800;font-stretch:115%;line-height:1.05}#walk{margin-top:22px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 36px}#grid h3{color:var(--red);font-size:18px;margin:18px 0 4px}#grid button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 0}#grid span{flex:none;max-width:46%;text-align:right;font-weight:400;font-size:14px;color:var(--soft)}
+#look{position:fixed;inset:0;z-index:6;background:#050506}#pan{position:absolute;inset:0;overflow:auto;display:grid;place-items:center}#big{max-width:100vw;max-height:100dvh;display:block;cursor:zoom-in}#big.in{max-width:none;max-height:none;width:max(240vw,1100px);cursor:zoom-out}#shut{position:absolute;top:calc(12px + var(--t));right:14px;background:var(--card)}
+</style>
+<div id="works" hidden role="dialog" aria-label="All works"><div class="top"><h2>All works</h2><button type="button">Close</button></div><div id="grid"></div><button id="walk" type="button">Walk around on your own</button></div>
+<div id="look" hidden role="dialog" aria-label="Close look"><div id="pan"><img id="big" alt=""></div><button id="shut" type="button">Close</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="consts.js"></script>
+<script src="images.js"></script>
+<script src="maps.js"></script>
+<script src="data.js"></script>
+<script src="sound.js"></script>
+<script src="core.js"></script>
+<script src="people.js"></script>
+<script src="fx.js"></script>
+<script src="giant.js"></script>
+<script src="lab.js"></script>
+<script src="reel.js"></script>
+<script src="acts.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
