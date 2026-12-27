@@ -1,14 +1,13 @@
 // Rooms run front to back along -z, in metres. h is ceiling height, c the wall colour.
 const ROOMS=[
- {n:"Entrance",z0:9,z1:0,h:5,c:"#d8d4cb",sky:1},
- {n:"Protest",z0:-.6,z1:-23,h:5.4,c:"#a32c1c",d:"To be heard",sky:1,say:"r1",sign:["R",2]},
- {n:"Voices",z0:-23.6,z1:-48,h:8.4,c:"#1f424d",d:"Because they were told to",sky:1.9,say:"r2",sign:["R",2.2]},
- {n:"Intermission",z0:-48.6,z1:-63,h:5.6,c:"#1b1716",d:"Nice things and other people",th:1,sign:["R",2.6]},
- {n:"Erasure",z0:-63.6,z1:-81,h:7,c:"#ab7726",d:"To make us forget",sky:1,say:"r3",sign:["R",2.2]},
- {n:"Accident",z0:-81.6,z1:-97,h:7.4,c:"#5f3750",d:"Nobody meant to",sky:1,say:"r4",sign:["L",2.3]},
- {n:"Lost",z0:-97.6,z1:-115,h:5.8,c:"#23232b",d:"What war took",say:"r5",sign:["R",3.4]}
+ {n:"Entrance",li:0,z0:9,z1:0,h:5,c:"#d8d4cb",sky:1},
+ {n:"Protest",li:1,z0:-.6,z1:-23,h:5.4,c:"#a32c1c",d:"To be heard",sky:1,say:"w1",sign:["R",2]},
+ {n:"Voices",li:2,z0:-23.6,z1:-48,h:8.4,c:"#1f424d",d:"They acted alone",sky:1.9,say:"w2",sign:["R",2.2]},
+ {n:"Erasure",li:4,z0:-48.6,z1:-66,h:7,c:"#ab7726",d:"To make it disappear",sky:1,say:"w3",sign:["R",2.2]},
+ {n:"No Reason",li:5,z0:-66.6,z1:-82,h:7.4,c:"#5f3750",d:"A door, a drink and a river",sky:1,say:"w4",sign:["L",2.3]},
+ {n:"Lost",li:6,z0:-82.6,z1:-100,h:5.8,c:"#23232b",d:"What the war took",say:"w5",sign:["R",3.4]}
 ];
-const TH=3, LAST=6; // where the screening room and the last room are
+const LAST=5; // the last room
 // wall: L left, R right, F far, C free standing. h is height and y the centre, in metres. w comes from the picture unless given.
 const OBJ={
  venus:{img:"venus_b",img2:"venus_a",ord:"venus",wall:"L",z:-5.2,h:2.1,y:1.95,fr:"gold"},
@@ -19,18 +18,17 @@ const OBJ={
  nw:{img:"nw_b",img2:"nw_a",ord:"nw",wall:"R",z:-31.2,h:3.8,y:2.75,fr:"dark"},
  pieta:{mesh:"pieta",wall:"C",z:-37.4,h:1.74,w:1.66,plinth:[2.9,.8,2.3,"#46565a"],r:1.95,max:4.8},
  danae:{img:"danae_b",img2:"danae_a",ord:"danae",wall:"L",z:-41.4,h:2.4,y:2.1,fr:"gold"},
- tondo:{img:"tondo_b",img2:"tondo_a",ord:"tondo",wall:"L",z:-67.4,h:1.8,y:2,fr:"cut",board:"#2b2622",thick:1},
- utrecht:{relief:"utrecht_a",img:"utrecht_b",img2:"utrecht_a",ord:"utrecht",wall:"L",z:-76,h:4.2,y:2.75,depth:.5,fr:"none"},
- bam:{relief:"bam_b",relief2:"bam_a",img:"bam_b",img2:"bam_a",ord:"bam",wall:"R",z:-76,h:4.6,y:2.7,depth:1,fr:"none"},
- supper:{img:"supper_b",img2:"supper_a",ord:"supper",wall:"R",z:-86.4,h:3.2,y:2.5,fr:"none"},
- vase:{vase:1,wall:"C",va:.5,x:-3.2,z:-89.4,h:.62,w:.5,plinth:[.8,1.05,.8,"#3d2434"],r:1},
- cim:{img:"cim_before",img2:"cim_after",ord:"cim",wall:"C",z:-92.6,h:4.7,y:3.85,fr:"cut",hang:1,thick:1},
- vg:{img:"vg",burn:1,wall:"L",z:-102.2,h:2,y:2,fr:"gold"},
- phil:{img:"klimt_phil",burn:1,wall:"R",z:-106.4,h:3.4,y:2.5,fr:"dark"},
- med:{img:"klimt_med",burn:1,wall:"R",z:-109.4,h:3.4,y:2.5,fr:"dark"},
- jur:{img:"klimt_jur",burn:1,wall:"R",z:-112.4,h:3.4,y:2.5,fr:"dark"},
- david:{mesh:"david",wall:"C",x:-3.1,z:-45.2,h:4.6,w:2.2,plinth:[2,1.1,1.8,"#46565a"],r:1.6},
- screen:{screen:1,wall:"L",z:-55.8,w:7.6,h:4.28,y:2.75}
+ tondo:{img:"tondo_b",img2:"tondo_a",ord:"tondo",wall:"L",z:-52.4,h:1.8,y:2,fr:"cut",board:"#2b2622",thick:1},
+ utrecht:{relief:"utrecht_a",img:"utrecht_b",img2:"utrecht_a",ord:"utrecht",wall:"L",z:-61,h:4.2,y:2.75,depth:.5,fr:"none"},
+ bam:{relief:"bam_b",relief2:"bam_a",img:"bam_b",img2:"bam_a",ord:"bam",wall:"R",z:-61,h:4.6,y:2.7,depth:1,fr:"none"},
+ supper:{img:"supper_b",img2:"supper_a",ord:"supper",wall:"R",z:-71.4,h:3.2,y:2.5,fr:"none"},
+ vase:{vase:1,wall:"C",va:.5,x:-3.2,z:-74.4,h:.62,w:.5,plinth:[.8,1.05,.8,"#3d2434"],r:1},
+ cim:{img:"cim_before",img2:"cim_after",ord:"cim",wall:"C",z:-77.6,h:4.7,y:3.85,fr:"cut",hang:1,thick:1},
+ vg:{img:"vg",burn:1,wall:"L",z:-87.2,h:2,y:2,fr:"gold"},
+ phil:{img:"klimt_phil",burn:1,wall:"R",z:-91.4,h:3.4,y:2.5,fr:"dark"},
+ med:{img:"klimt_med",burn:1,wall:"R",z:-94.4,h:3.4,y:2.5,fr:"dark"},
+ jur:{img:"klimt_jur",burn:1,wall:"R",z:-97.4,h:3.4,y:2.5,fr:"dark"},
+ david:{mesh:"david",wall:"C",x:-3.1,z:-45.2,h:4.6,w:2.2,plinth:[2,1.1,1.8,"#46565a"],r:1.6}
 };
 const WIKI="https://en.wikipedia.org/wiki/";
 /* Each stop stays in one place. say[0] plays with the work whole, then the act, then say[1].
@@ -106,20 +104,14 @@ const STOPS=[
  hits:["Second toe, left foot"],
  file:[["When","September 1991, Galleria dell'Accademia"],["Weapon","A hammer"],["Damage","The tip of one toe"],["Who","Piero Cannata"],["Why","He said a painter's model named Nani told him to"],["After","Visitors held him until police came"]],
  more:[],pics:[["david_foot","The repaired toe today"]],n:"The scan shows David as he is today, with the toe repaired.",u:WIKI+"David_(Michelangelo)"},
-{r:3,id:"theater",theater:1,t:"This is why we can't have nice things",by:"Real footage",w:"A short film break",file:[],pics:[],more:["These are real clips. The museum's own cameras caught them and the police put them out.","There are plenty more. We can't play these ones in here, because they belong to the people who filmed them, but every link takes you straight to the story or the footage."],
- acts:[
- {id:"c1",v:"selfie",t:"The selfie",w:"Yekaterinburg, 2018",slow:[3.2,6.6],ul:"About this one",u:"https://www.theartnewspaper.com/2018/11/06/selfie-takers-accidentally-damage-goya-and-dali-works-in-russias-yekaterinburg",say:["Yekaterinburg, 2018. Some visitors are taking selfies in a gallery. Keep your eye on the white wall at the back right. A Goya and a Salvador Dalí are hanging on it.","The Goya lost its frame and its glass. The Dalí has a four inch cut. The police called it an accident."]},
- {id:"c2",v:"walkout",t:"The walkout",w:"Moscow, 2019",ul:"About this one",u:"https://www.euronews.com/2019/01/28/world-s-most-casual-heist-moscow-artnapper-caught-on-camera",say:["Moscow, 2019. A busy show at the Tretyakov, the museum that owns the painting of Ivan and his son. Watch the man in the red circle.","That was a landscape worth twelve million rubles, and he walked out through the crowd with it. People assumed he worked there. The police found it the next day, hidden on a building site, without a scratch."]}],
- links:[["The clock","Columbia, Pennsylvania, 2016. The sign said do not touch.","Watch the footage","https://globalnews.ca/news/2739829/man-destroys-one-of-a-kind-clock-at-museum-after-ignoring-do-not-touch-signs/"],["The chair","Verona, 2025. He only wanted to look as if he was sitting on it.","Watch the footage","https://globalnews.ca/news/11242632/crystal-chair-broken-art-work-italy-video"],["The fist","Taipei, 2015. A boy trips and puts out a hand.","Watch the footage","https://www.npr.org/sections/thetwo-way/2015/08/25/434565176/video-12-year-old-boy-trips-rips-hole-in-1-5-million-painting"],["The toes","Possagno, Italy, 2020. A tourist sits down on a Canova for a photo.","Read the story","https://www.theartnewspaper.com/2020/08/05/after-cctv-footage-is-released-tourist-who-damaged-canova-sculpture-turns-himself-in"],["The stairs","Cambridge, England, 2006. Three Chinese vases on a windowsill.","See them put back together","https://stories.fitzmuseum.cam.ac.uk/kangxi-vases-conservation"],["The elbow","Las Vegas, 2006. The owner of a Picasso talks with his hands.","Read the story","https://www.cbsnews.com/news/vegas-tycoon-pokes-hole-in-a-picasso"]],
- u:"https://artdamagedproject.com/",ul:"More true stories at Art Damaged"},
-{r:4,id:"tondo",t:"The Severan Tondo",by:"Unknown painter, Egypt, about 200 AD",w:"Rome, about 212",act:"scrape",
+{r:3,id:"tondo",t:"The Severan Tondo",by:"Unknown painter, Egypt, about 200 AD",w:"Rome, about 212",act:"scrape",
  say:["The Roman empire, about the year 212. A family portrait. The emperor, his wife and their two sons, Caracalla and Geta. When their father died the brothers were meant to rule together. Caracalla had Geta murdered.",
  "Then he had him forgotten. Geta's name and face were scraped off things across the empire. This is what that looks like."],
  hits:["The face, scraped away"],
  file:[["When","About 212 AD"],["Weapon","Something sharp enough to scrape paint"],["Damage","One face, removed"],["Who","Whoever was told to"],["Why","The Senate ordered that Geta be forgotten"],["After","It is the only painted portrait of the family to survive"]],
  more:["Most scholars think the missing boy is Geta. A few argue it is the other brother."],pics:[],
  n:"Nobody knows what Geta looked like here. We mirrored his brother's face.",u:WIKI+"Severan_Tondo"},
-{r:4,id:"utrecht",t:"The altarpiece of Saint Anne",by:"Unknown sculptor, 1400s",w:"Utrecht, late 1500s",act:"faces",
+{r:3,id:"utrecht",t:"The altarpiece of Saint Anne",by:"Unknown sculptor, 1400s",w:"Utrecht, late 1500s",act:"faces",
  say:["Thirteen hundred years later, Christians are doing it to each other. Utrecht, the late 1500s. Protestant crowds are going through the churches, breaking anything that looks like an idol.",
  "They took the faces and left the robes. It looks less like a riot than an edit. The altarpiece was hidden for centuries and found again in 1919. The church still shows it this way."],
  hits:["Every face, one by one"],
@@ -127,7 +119,7 @@ const STOPS=[
  more:["In 1566 the same thing swept through hundreds of churches in the Low Countries. It is still called the Beeldenstorm, the storm on images."],
  pics:[["hogen","Antwerp cathedral, 1566"],["delen","A church being stripped, painted by Dirck van Delen in 1630"]],
  n:"No record of the original faces survives, so they start in shadow.",u:"https://www.kerkenkijken.nl/english/churches/domkerk/history-and-building",ul:"Read more about the church"},
-{r:4,id:"bam",t:"The Buddhas of Bamiyan",by:"Afghanistan, about 600 AD",w:"Bamiyan, 2001",act:"blast",
+{r:3,id:"bam",t:"The Buddhas of Bamiyan",by:"Afghanistan, about 600 AD",w:"Bamiyan, 2001",act:"blast",
  say:["This one does not fit in a museum. It stood in a cliff in Afghanistan for about fourteen hundred years, a hundred and eighty feet tall. Look for the people at its feet. In 2001 the Taliban leader ordered every statue in the country destroyed.",
  "It took weeks. Two years earlier the same man had said the statues should be protected. What is left is the shape of what was there."],
  hits:["Charges at the feet","The torso","The head"],
@@ -135,7 +127,7 @@ const STOPS=[
  more:["The smaller Buddha stood half a mile away in the same cliff. Travelers had been writing about the pair for well over a thousand years."],
  pics:[["bam_before2","The larger Buddha in about 1933"],["bam39","Bamiyan in 1939, by Annemarie Schwarzenbach"],["bam85","A British drawing of the cliff, 1885"],["bamsm","The smaller Buddha, before and after"],["bampan","The cliff in 1975, with both Buddhas still in it"],["bam_after2","The cliff today, seen from across the valley"]],
  n:"Shown at its real size. The 1960s photograph is tinted and given depth. The cliff around it is generated.",u:WIKI+"Buddhas_of_Bamiyan"},
-{r:5,id:"supper",t:"The Last Supper",by:"Leonardo da Vinci, 1495 to 1498",w:"Milan, 1652",act:"door",
+{r:4,id:"supper",t:"The Last Supper",by:"Leonardo da Vinci, 1495 to 1498",w:"Milan, 1652",act:"door",
  say:["Milan, 1652. This is Leonardo's wall with Jesus' feet still in it. The room needs a door.",
  "Few people minded. Leonardo had tried an experimental paint on a damp wall and it was flaking within twenty years. The last restoration took twenty-one."],
  hits:["A doorway, cut through the feet"],
@@ -143,7 +135,7 @@ const STOPS=[
  more:["After the door came bad restorers, French troops who scratched at the apostles' eyes and a bomb in 1943 that took down the wall beside it."],
  pics:[["supper_copy","Giampietrino's copy, about 1520, still has the feet"]],
  n:"The feet come from Giampietrino's copy, painted about 1520.",u:WIKI+"The_Last_Supper_(Leonardo)"},
-{r:5,id:"vase",t:"The Portland Vase",by:"Roman cameo glass, about 5 to 25 AD",w:"London, 1845",act:"smash",
+{r:4,id:"vase",t:"The Portland Vase",by:"Roman cameo glass, about 5 to 25 AD",w:"London, 1845",act:"smash",
  say:["London, 1845. The most famous piece of Roman glass in the world. William Lloyd has been drinking for a week. He picks up a sculpture.",
  "The law only covered things worth up to five pounds, so he was convicted of breaking the glass case instead. A stranger paid his fine. The museum glued the vase back together with thirty-seven chips left over."],
  hits:["One throw"],
@@ -151,7 +143,7 @@ const STOPS=[
  more:["John Doubleday put the vase back together that same year. The chips he could not place turned up in a box a century later."],
  pics:[["port_frag","The pieces, painted in 1845"],["port_doub","John Doubleday with the repaired vase"]],
  n:"The vase is our model, wrapped in a photograph of the real one. The side facing you at the end is tinted from the 1845 photograph too.",u:WIKI+"Portland_Vase"},
-{r:5,id:"cim",t:"Crucifix",by:"Cimabue, about 1265 to 1288",w:"Florence, 1966",act:"flood",
+{r:4,id:"cim",t:"Crucifix",by:"Cimabue, about 1265 to 1288",w:"Florence, 1966",act:"flood",
  say:["Florence, November 1966. It has rained for two days and the Arno is over its banks. This crucifix is about seven hundred years old.",
  "Water, mud and heating oil took about sixty percent of the paint. Conservators worked on it for ten years and decided not to fake what was gone. The bare patches are still there."],
  hits:["The water reaches his halo"],
@@ -159,14 +151,14 @@ const STOPS=[
  more:["Volunteers came from all over the world to pull books and paintings out of the mud. Florence still calls them the mud angels."],
  pics:[["bazzechi","The crucifix after the flood"],["flood1","Florence under water, November 1966"],["flood3","Florence under water, November 1966"],["mudangels","Cadets helping with the rescue"],["floodms","Washing manuscripts from the National Library"]],
  u:WIKI+"Crucifix_(Cimabue,_Santa_Croce)"},
-{r:6,id:"vg",t:"The Painter on the Road to Tarascon",by:"Vincent van Gogh, 1888",w:"Stassfurt, 1945",act:"burn",
+{r:5,id:"vg",t:"The Painter on the Road to Tarascon",by:"Vincent van Gogh, 1888",w:"Stassfurt, 1945",act:"burn",
  say:["Van Gogh painted himself walking to work in the heat. To keep the picture safe from bombs, a museum sent it down a salt mine. In April 1945 fires broke out in the mine.",
  "Some people think they were set to hide looting. What is left is a color photograph from the 1930s. Francis Bacon painted a whole series from it."],
  hits:[],
  file:[["When","April 1945"],["Weapon","Fire"],["Damage","All of it"],["Who","Nobody knows"],["Why","Possibly to hide looting"],["After","One color photograph"]],
  more:["Mines across Germany were full of art that spring. Some of it came out, as the film shows."],
  pics:[],u:WIKI+"The_Painter_on_the_Road_to_Tarascon"},
-{r:6,id:"klimt",t:"The University Paintings",by:"Gustav Klimt, 1900 to 1907",w:"Schloss Immendorf, 1945",act:"burn",
+{r:5,id:"klimt",t:"The University Paintings",by:"Gustav Klimt, 1900 to 1907",w:"Schloss Immendorf, 1945",act:"burn",
  say:["Vienna's university asked Klimt for three paintings about reason and progress. He gave them bodies drifting past death, and eighty-seven professors protested. In May 1945 they were in storage at a castle. By most accounts, retreating SS troops set it on fire.",
  "What you just watched burn were photographs. Along with some sketches and one detail in color, they are all that is known to survive."],
  hits:[],
@@ -174,17 +166,16 @@ const STOPS=[
  more:["After the protests Klimt gave back his fee and kept the paintings. He held off the men who came to collect them with a shotgun."],
  pics:[["hyg","Hygieia, the one detail photographed in color"]],u:WIKI+"Klimt_University_of_Vienna_Ceiling_Paintings"},
 ];
-const WORKS=STOPS.filter(s=>!s.theater).length;
+const WORKS=STOPS.length;
 // newsreels, shown on a pull-down screen in front of the work they belong to. [file, from, to, shape, caption, credit]
 const FILMS={nw:["nwfull",4,52,4/3,"Mending the painting, 1976"],vg:["mine",0,33,4/3,"April 1945. American soldiers open a mine full of art."]};
 const SAY={
  intro:["We're taught to see works of art as finished things. Lit just so, frozen behind glass. This museum is about the days that fell apart. It is built on the work of Christopher Schreck, a writer who has been collecting these stories for years. Every room asks the same question. Why would anyone do this?"],
- r1:["The first answer is politics. The art stands in for somebody in power."],
- r2:["The second answer is harder to argue with. They were told to."],
- r3:["This room is different. Here the order came from above. It is the state, the church and the army. Break the image and you break the idea."],
- r4:["Not every act of damage is planned. Sometimes it comes down to plain human folly."],
- r5:["And sometimes there is nothing left to repair."],
- th:["Time for an intermission. Take a seat. So far, everybody meant it. These people mostly didn't. The footage is real, and it is why we can't have nice things."],
+ w1:["The first answer is protest. The people in this room wanted to be heard, and the art was the loudest thing they could reach."],
+ w2:["The second answer is harder to argue with. The men in this room each acted alone, and some of them said a voice had sent them."],
+ w3:["The third answer is forgetting. Nobody in this room acted alone. An emperor, a crowd of believers and a government each decided that an image should not exist."],
+ w4:["The fourth answer is that sometimes there isn't one. These three works met a door, a drink and a river."],
+ w5:["The last room belongs to the war. These paintings were hidden to keep them safe, and the fire found them anyway. There is nothing left to repair."],
  outro:["People think of museums as quiet places full of things that never change. But the story doesn't end when the paint dries. It doesn't end when the work leaves the studio. It doesn't end when it is mounted on a wall. The story doesn't end."]
 };
 if(typeof module!="undefined")module.exports={STOPS,OBJ,ROOMS,SAY,WORKS,FILMS};

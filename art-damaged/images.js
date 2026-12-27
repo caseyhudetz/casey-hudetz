@@ -296,14 +296,6 @@ const IMG={
 "CC BY 4.0",
 "https://sketchfab.com/3d-models/9f79f47d9b664f238bd7eac5781a5ed0"
 ],
-"prop_proj": [
-"",
-0,
-0,
-"Projector model: AleixoAlonso",
-"CC BY 4.0",
-"https://sketchfab.com/3d-models/151d8ee40b244a9b9666822ddeb08557"
-],
 "prop_man": [
 "",
 0,
@@ -616,20 +608,4 @@ const IMG={
 "CC BY-SA 4.0",
 "https://commons.wikimedia.org/wiki/File:David_(Michelangelo).stl"
 ],
-"film_selfie": [
-"",
-640,
-360,
-"Security footage, Glavny Prospect arts center, 2018. Released by the Ministry of Internal Affairs of Russia",
-"Reproduction allowed with credit",
-"https://www.euronews.com/2018/11/05/watch-dali-and-goya-artwork-damaged-after-selfie-accident"
-],
-"film_walkout": [
-"",
-640,
-360,
-"Security footage, Tretyakov Gallery, 2019. Released by the Ministry of Internal Affairs of Russia",
-"Reproduction allowed with credit",
-"https://www.euronews.com/2019/01/28/world-s-most-casual-heist-moscow-artnapper-caught-on-camera"
-]
 };

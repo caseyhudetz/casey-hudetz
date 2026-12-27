@@ -11,7 +11,7 @@ Snd.play=(k,g=1,rate=1,when=0,pan=0)=>{ if(!Snd.fx||!Snd.on)return; const p=SOUN
 const DROP=k=>{ const b=Snd.beds[k]; if(!b||b.v>0)return; try{b.s&&b.s.stop()}catch(e){} b.g.disconnect(); delete Snd.beds[k]; delete Snd.buf[k]; };
 const loadBed=k=>Snd.buf[k]||(Snd.buf[k]=get("audio/"+k+".mp3").then(dec));
 Snd.fade=(k,g,t=1.6)=>{ if(!Snd.ctx)return; let b=Snd.beds[k]; if(!b){ if(!g)return; b=Snd.beds[k]={g:Snd.ctx.createGain(),v:g}; b.g.gain.value=0; b.g.connect(k=="under"||k=="water"?Snd.master:Snd.bed); loadBed(k).then(buf=>{ const s=b.s=Snd.ctx.createBufferSource(); s.buffer=buf; s.loop=true; s.loopStart=.25; s.loopEnd=Math.min(buf.duration,.25+SOUND.loops[k]); s.connect(b.g); s.start(0,.25); b.g.gain.setTargetAtTime(b.v,Snd.ctx.currentTime,t/3); }).catch(()=>{}); return; } b.v=g; if(!g)setTimeout(()=>DROP(k),t*2500+500); b.g.gain.setTargetAtTime(g,Snd.ctx.currentTime,t/3); };
-const MIX=[.8,.65,.5,.3,.5,.5,.45]; let cur=-1;
+const MIX=[.8,.65,.5,.5,.5,.45]; let cur=-1;
 Snd.room=i=>{ Snd.want=i; if(!Snd.ctx||cur==i)return; cur=i; Snd.fade("room",MIX[i],3); };
 // when the story moves on, everything but the quiet of the room stops
 Snd.hush=(t=.5)=>{ if(!Snd.ctx)return; const c=Snd.ctx,old=Snd.out; old.gain.cancelScheduledValues(c.currentTime); old.gain.setTargetAtTime(0,c.currentTime,t/4); const L=[...Snd.live]; Snd.live.clear(); setTimeout(()=>{L.forEach(s=>{try{s.stop()}catch(e){}});old.disconnect()},t*1500); Snd.out=c.createGain(); Snd.out.connect(Snd.muffle); for(const k of Object.keys(Snd.beds))if(k!="room")Snd.fade(k,0,t); Snd.muffle.frequency.setTargetAtTime(20000,c.currentTime,.1); };
