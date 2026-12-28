@@ -187,7 +187,7 @@ const WORKS=STOPS.length;
 // newsreels, shown on a pull-down screen in front of the work they belong to. [file, from, to, shape, caption, credit]
 const FILMS={nw:["nwfull",4,52,4/3,"Mending the painting, 1976"],vg:["mine",0,33,4/3,"April 1945. American soldiers open a mine full of art."]};
 const SAY={
- intro:["We're taught to see works of art as finished things. Lit just so, frozen behind glass. This museum is about the days that fell apart. It is built on the work of Christopher Schreck, a writer who has been collecting these stories for years. Every room asks the same question. Why would anyone do this?"],
+ intro:["We're taught to see works of art as finished things. Lit just so, frozen behind glass. This museum is about the worst day each of them ever had, and every story in it is true. It is built on the work of Christopher Schreck, a writer who has been collecting these stories for years. Every room asks the same question. Why would anyone do this?"],
  w1:["The first answer is protest. The people in this room wanted to be heard, and the art was the loudest thing they could reach."],
  w2:["The second answer is harder to argue with. The men in this room each acted alone, and some of them said a voice had sent them."],
  w3:["The third answer is forgetting. Nobody in this room acted alone. An emperor, a crowd of believers and a government each decided that an image should not exist."],

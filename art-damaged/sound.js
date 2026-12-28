@@ -17,7 +17,7 @@ Snd.room=i=>{ Snd.want=i; if(!Snd.ctx||cur==i)return; cur=i; Snd.fade("room",MIX
 Snd.hush=(t=.5)=>{ if(!Snd.ctx)return; const c=Snd.ctx,old=Snd.out; old.gain.cancelScheduledValues(c.currentTime); old.gain.setTargetAtTime(0,c.currentTime,t/4); const L=[...Snd.live]; Snd.live.clear(); setTimeout(()=>{L.forEach(s=>{try{s.stop()}catch(e){}});old.disconnect()},t*1500); Snd.out=c.createGain(); Snd.out.connect(Snd.muffle); for(const k of Object.keys(Snd.beds))if(k!="room")Snd.fade(k,0,t); Snd.muffle.frequency.setTargetAtTime(20000,c.currentTime,.1); };
 Snd.duck=on=>{ if(Snd.ctx)Snd.bed.gain.setTargetAtTime(on?.42:1,Snd.ctx.currentTime,.35) };
 // audio guide: one file per stop, cut into paragraphs
-const guide={}, TAKE={nw:"nw10",supper:"supper10"}; const fetchGuide=id=>guide[id]||(guide[id]=get("audio/guide/"+(TAKE[id]||id)+".mp3").then(dec));
+const guide={}, TAKE={intro:"intro11",nw:"nw10",supper:"supper10"}; const fetchGuide=id=>guide[id]||(guide[id]=get("audio/guide/"+(TAKE[id]||id)+".mp3").then(dec));
 Snd.prep=id=>{ const ks=Object.keys(guide); if(ks.length>4)delete guide[ks[0]]; if(Snd.ctx&&id)fetchGuide(id).catch(()=>{delete guide[id]}) };
 Snd.speak=async(id,j,tok)=>{ const seg=SOUND.guide[id][j]; const len=seg[1]-seg[0]; let at=0; Snd.duck(1);
  return new Promise(async(res)=>{ let src=null,t0=0,done=false,buf=null; const end=v=>{ if(done)return; done=true; clearInterval(iv); try{src&&src.stop()}catch(e){} if(Snd.say==me){Snd.duck(0);Snd.say=null} res(v) };
