@@ -23,7 +23,7 @@
 
     <link rel="stylesheet" href="css/styles.css?v=20261129-home-breathing">
     <link rel="stylesheet" href="neighborhood/neighborhood.css?v=20261223b">
-    <link rel="stylesheet" href="css/home.css?v=20261229-tighter">
+    <link rel="stylesheet" href="css/home.css?v=20261229-clips">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>C</text></svg>">
 
     <script type="application/ld+json">
@@ -67,6 +67,11 @@
                     <a href="#about">About</a>
                     <a class="nav-page" href="/for-ai/">For AI Agents</a>
                 </nav>
+                <figure class="stage">
+                    <a data-overlay-video href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/IxDA-web.mp4" aria-label="Watch Craft &amp; Creativity in the Age of AI"><video muted loop playsinline preload="none" poster="images/clips/stage.jpg" data-src="images/clips/stage.mp4" width="720" height="450"></video></a>
+                    <button type="button" class="stage-toggle" hidden>Pause</button>
+                    <figcaption>Speaking at IxDA Chicago, 2024</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -128,15 +133,15 @@
                     <a class="nfx-cta" href="/neighborhood/">See all experiments</a>
                 </div>
                 <div class="nfx-preview experiment-tiles">
-                    <a class="nfx-card" href="https://eastlakeviewledger.com/lego/" target="_blank" rel="noopener noreferrer">
+                    <a class="nfx-card" data-clip="images/clips/lego.mp4" href="https://eastlakeviewledger.com/lego/" target="_blank" rel="noopener noreferrer">
                         <div class="nfx-card-media"><img src="images/neighborhood/east-lakeview-lego.jpg" alt="3D model of East Lakeview built in LEGO, with Nettelhorst School and the shops on Broadway" loading="lazy"></div>
                         <div class="nfx-card-content"><h3>East Lakeview in LEGO</h3><p>Nettelhorst School, the shops on Broadway and a Cornelia block party, in ten modules you can build.</p></div>
                     </a>
-                    <a class="nfx-card" href="https://crossing-broadway.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">
+                    <a class="nfx-card" data-clip="images/clips/cross.mp4" href="https://crossing-broadway.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">
                         <div class="nfx-card-media"><img src="images/cross-broadway.png" alt="Cross Broadway playable street-crossing game" loading="lazy"></div>
                         <div class="nfx-card-content"><h3>Cross Broadway</h3><p>Crossing Broadway shouldn’t feel like a video game. I made it one.</p></div>
                     </a>
-                    <a class="nfx-card" href="/lot/">
+                    <a class="nfx-card" data-clip="images/clips/lot.mp4" href="/lot/">
                         <div class="nfx-card-media"><img src="images/neighborhood/lot.jpg" alt="3D model of a family park between two buildings, with picnic tables, a lawn and a play area" loading="lazy"></div>
                         <div class="nfx-card-content"><h3>Lot</h3><p>What could the parking lot at Roscoe and Broadway be instead? Two ideas in 3D.</p></div>
                     </a>
@@ -258,11 +263,11 @@
                     <details class="collection" open>
                         <summary>AI experiments</summary>
                         <div class="nfx-preview experiment-tiles">
-                            <a class="nfx-card" href="/experiments/contraption-workshop/">
+                            <a class="nfx-card" data-clip="images/clips/contraption.mp4" href="/experiments/contraption-workshop/">
                                 <div class="nfx-card-media"><img src="images/experiments/contraption-workshop.jpg" alt="Contraption Workshop puzzle board with a basketball, a basket and a parts bin" loading="lazy"></div>
                                 <div class="nfx-card-content"><h3>Contraption Workshop</h3><p>A physics puzzle game in the spirit of The Incredible Machine, built to play with my son.</p></div>
                             </a>
-                            <a class="nfx-card" href="/brick-my-block/">
+                            <a class="nfx-card" data-clip="images/clips/brick.mp4" href="/brick-my-block/">
                                 <div class="nfx-card-media"><img src="images/experiments/brick-my-block.jpg" alt="Brick model of our Chicago three-flat" loading="lazy"></div>
                                 <div class="nfx-card-content"><h3>Brick My Block</h3><p>Could I rebuild our home, a Chicago three-flat, in bricks to share with neighbors and build with my sons?</p></div>
                             </a>
@@ -443,6 +448,7 @@
 
     <script src="js/main.js?v=20261229-essays"></script>
     <script src="js/home-scroll.js?v=20261229" defer></script>
+    <script src="js/home-clips.js?v=20261229" defer></script>
 
     <!-- GoatCounter Analytics (privacy-friendly, no cookies) -->
     <script data-goatcounter="https://chudetz.goatcounter.com/count"
