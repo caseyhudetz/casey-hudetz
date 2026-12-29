@@ -23,7 +23,7 @@
 
     <link rel="stylesheet" href="css/styles.css?v=20261129-home-breathing">
     <link rel="stylesheet" href="neighborhood/neighborhood.css?v=20261223b">
-    <link rel="stylesheet" href="css/home.css?v=20261229-agents-color">
+    <link rel="stylesheet" href="css/home.css?v=20261229-talk-thumbs">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>C</text></svg>">
 
     <script type="application/ld+json">
@@ -39,8 +39,16 @@
 </head>
 <body>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Sticky">
             <a href="#" class="nav-logo">Casey Hudetz</a>
+            <div class="nav-links">
+                <a href="#selected">Work</a>
+                <a href="#neighborhood-feature">Civic AI</a>
+                <a href="#ideas">Writing &amp; talks</a>
+                <a href="#making">Film</a>
+                <a href="#about">About</a>
+                <a class="nav-page" href="/for-ai/">For AI Agents</a>
+            </div>
         </nav>
     </header>
 
@@ -66,7 +74,22 @@
             <div class="container">
                 <h2 class="section-title">Selected work</h2>
                 <article class="selection">
-                    <a class="selection-image" data-overlay-video href="https://www.youtube.com/watch?v=LIRUpfGBq_U"><img src="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/bug-free-workforce.png" alt="Watch The Bug-Free Workforce on YouTube"></a>
+                    <a class="selection-image" data-scroll-story data-overlay-video href="https://www.youtube.com/watch?v=LIRUpfGBq_U">
+                        <img src="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/bug-free-workforce.png" alt="Watch The Bug-Free Workforce on YouTube">
+                        <!-- Starts with strong ties to colleagues. Scrolling draws the line to AI while the others fade, ending on the original artwork. -->
+                        <svg class="bug-story" viewBox="0 0 1200 675" aria-hidden="true" focusable="false">
+                            <defs>
+                                <clipPath id="tie-1"><circle cx="321.5" cy="110.500" r="95"/></clipPath>
+                                <clipPath id="tie-2"><circle cx="222" cy="337.500" r="95"/></clipPath>
+                                <clipPath id="tie-3"><circle cx="321.5" cy="564.500" r="95"/></clipPath>
+                            </defs>
+                            <g class="tie tie-1"><image href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/bug-free-workforce.png" width="1200" height="675" clip-path="url(#tie-1)"/><path pathLength="1" d="M530 207C518 160 480 126 415 117"/></g>
+                            <g class="tie tie-2"><image href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/bug-free-workforce.png" width="1200" height="675" clip-path="url(#tie-2)"/><path pathLength="1" d="M411 333L316 335"/></g>
+                            <g class="tie tie-3"><image href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/bug-free-workforce.png" width="1200" height="675" clip-path="url(#tie-3)"/><path pathLength="1" d="M531 455C527 510 484 560 415 569"/></g>
+                            <circle class="ai-veil" cx="946.5" cy="330.500" r="126"/>
+                            <rect class="link-veil" x="661" y="324" width="160" height="13"/>
+                        </svg>
+                    </a>
                     <div>
                         <p class="credit">Nivan Conference, Chicago · 2026</p>
                         <h3>The “Bug-Free” Workforce</h3>
@@ -75,8 +98,9 @@
                             <a href="https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/">Read the <em>Smashing Magazine</em> essay I wrote with Eric Olive</a></div>
                     </div>
                 </article>
+                <div class="selection-pair">
                 <article class="selection">
-                    <a class="selection-image" href="/art-damaged/"><img style="object-position: top" src="images/experiments/art-damaged.jpg" alt="Entrance to the Art Damaged museum with a gold statue of King George III through the doorway" loading="lazy"></a>
+                    <a class="selection-image art-slash" data-scroll-story href="/art-damaged/"><img style="object-position: top" src="images/experiments/art-damaged.jpg" alt="Entrance to the Art Damaged museum with a gold statue of King George III through the doorway" loading="lazy"><img style="object-position: top" src="images/experiments/art-damaged.jpg" alt="" aria-hidden="true" loading="lazy"></a>
                     <div>
                         <p class="credit">Interactive museum</p>
                         <h3>Art Damaged</h3>
@@ -85,7 +109,7 @@
                     </div>
                 </article>
                 <article class="selection">
-                    <a class="selection-image" data-overlay-video href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/For%20The%20Ages%20Final.mp4"><img src="https://vumbnail.com/925929667.jpg" alt="Watch For the Ages" loading="lazy"></a>
+                    <a class="selection-image slow-push" data-scroll-story data-overlay-video href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/For%20The%20Ages%20Final.mp4"><img src="https://vumbnail.com/925929667.jpg" alt="Watch For the Ages" loading="lazy"></a>
                     <div>
                         <p class="credit">Documentary film</p>
                         <h3>For the Ages</h3>
@@ -93,6 +117,7 @@
                         <div class="read-links"><a data-overlay-video href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/For%20The%20Ages%20Final.mp4">Watch the film</a></div>
                     </div>
                 </article>
+                </div>
             </div>
         </section>
 
@@ -103,15 +128,15 @@
                     <a class="nfx-cta" href="/neighborhood/">See all experiments</a>
                 </div>
                 <div class="nfx-preview experiment-tiles">
-                    <a class="nfx-card" href="https://eastlakeviewledger.com/lego/" target="_blank" rel="noopener noreferrer">
+                    <a class="nfx-card" data-clip="images/clips/lego.mp4" href="https://eastlakeviewledger.com/lego/" target="_blank" rel="noopener noreferrer">
                         <div class="nfx-card-media"><img src="images/neighborhood/east-lakeview-lego.jpg" alt="3D model of East Lakeview built in LEGO, with Nettelhorst School and the shops on Broadway" loading="lazy"></div>
                         <div class="nfx-card-content"><h3>East Lakeview in LEGO</h3><p>Nettelhorst School, the shops on Broadway and a Cornelia block party, in ten modules you can build.</p></div>
                     </a>
-                    <a class="nfx-card" href="https://crossing-broadway.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">
+                    <a class="nfx-card" data-clip="images/clips/cross.mp4" href="https://crossing-broadway.hudetz.workers.dev/" target="_blank" rel="noopener noreferrer">
                         <div class="nfx-card-media"><img src="images/cross-broadway.png" alt="Cross Broadway playable street-crossing game" loading="lazy"></div>
                         <div class="nfx-card-content"><h3>Cross Broadway</h3><p>Crossing Broadway shouldn’t feel like a video game. I made it one.</p></div>
                     </a>
-                    <a class="nfx-card" href="/lot/">
+                    <a class="nfx-card" data-clip="images/clips/lot.mp4" href="/lot/">
                         <div class="nfx-card-media"><img src="images/neighborhood/lot.jpg" alt="3D model of a family park between two buildings, with picnic tables, a lawn and a play area" loading="lazy"></div>
                         <div class="nfx-card-content"><h3>Lot</h3><p>What could the parking lot at Roscoe and Broadway be instead? Two ideas in 3D.</p></div>
                     </a>
@@ -172,12 +197,12 @@
                 <div id="work">
                     <h2 class="section-title">Talks</h2>
                     <div class="talk-list">
-                        <a data-overlay-video href="https://www.youtube.com/watch?v=LIRUpfGBq_U" aria-label="Watch The Bug-Free Workforce"><span class="talk-copy"><span>The Bug-Free Workforce</span><small>Nivan Conference · Chicago · 2026</small></span><span class="talk-play" aria-hidden="true"></span></a>
-                        <a data-overlay-video href="https://www.youtube.com/watch?v=xftUuDSEw7U" aria-label="Watch How AI Will Impact Day to Day Product Design"><span class="talk-copy"><span>How AI Will Impact Day to Day Product Design</span><small>STRAT AI Series · Published 2024</small></span><span class="talk-play" aria-hidden="true"></span></a>
-                        <a data-overlay-video href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/IxDA-web.mp4" aria-label="Watch Craft &amp; Creativity in the Age of AI"><span class="talk-copy"><span>Craft &amp; Creativity in the Age of AI</span><small>IxDA · Chicago · 2024</small></span><span class="talk-play" aria-hidden="true"></span></a>
-                        <a data-overlay-video href="https://vimeo.com/757004803" aria-label="Watch The BEAR Test"><span class="talk-copy"><span>The BEAR Test</span><small>Gather Festival · Stockholm · 2022</small></span><span class="talk-play" aria-hidden="true"></span></a>
-                        <a data-overlay-video href="https://www.youtube.com/watch?v=ZZGVLPggVBQ" aria-label="Watch Raising an AI Native"><span class="talk-copy"><span>Raising an AI Native</span></span><span class="talk-play" aria-hidden="true"></span></a>
-                        <a data-overlay-video href="https://www.youtube.com/watch?v=R2w27TPQxDk" aria-label="Watch Black Mirror and the Power of Speculative Design"><span class="talk-copy"><span>Black Mirror and the Power of Speculative Design</span></span><span class="talk-play" aria-hidden="true"></span></a>
+                        <a data-overlay-video href="https://www.youtube.com/watch?v=LIRUpfGBq_U" aria-label="Watch The Bug-Free Workforce"><span class="talk-thumb"><img src="https://i.ytimg.com/vi/LIRUpfGBq_U/hqdefault.jpg" alt="" width="128" height="72" loading="lazy"></span><span class="talk-copy"><span>The Bug-Free Workforce</span><small>Nivan Conference · Chicago · 2026</small></span><span class="talk-play" aria-hidden="true"></span></a>
+                        <a data-overlay-video href="https://www.youtube.com/watch?v=xftUuDSEw7U" aria-label="Watch How AI Will Impact Day to Day Product Design"><span class="talk-thumb"><img src="https://i.ytimg.com/vi/xftUuDSEw7U/hqdefault.jpg" alt="" width="128" height="72" loading="lazy"></span><span class="talk-copy"><span>How AI Will Impact Day to Day Product Design</span><small>STRAT AI Series · Published 2024</small></span><span class="talk-play" aria-hidden="true"></span></a>
+                        <a data-overlay-video href="https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/IxDA-web.mp4" aria-label="Watch Craft &amp; Creativity in the Age of AI"><span class="talk-thumb" data-src="images/clips/talk-ixda.mp4"><img src="images/clips/talk-ixda.jpg" alt="" width="128" height="72" loading="lazy"></span><span class="talk-copy"><span>Craft &amp; Creativity in the Age of AI</span><small>IxDA · Chicago · 2024</small></span><span class="talk-play" aria-hidden="true"></span></a>
+                        <a data-overlay-video href="https://vimeo.com/757004803" aria-label="Watch The BEAR Test"><span class="talk-thumb"><img src="https://vumbnail.com/757004803.jpg" alt="" width="128" height="72" loading="lazy"></span><span class="talk-copy"><span>The BEAR Test</span><small>Gather Festival · Stockholm · 2022</small></span><span class="talk-play" aria-hidden="true"></span></a>
+                        <a data-overlay-video href="https://www.youtube.com/watch?v=ZZGVLPggVBQ" aria-label="Watch Raising an AI Native"><span class="talk-thumb"><img src="https://i.ytimg.com/vi/ZZGVLPggVBQ/hqdefault.jpg" alt="" width="128" height="72" loading="lazy"></span><span class="talk-copy"><span>Raising an AI Native</span></span><span class="talk-play" aria-hidden="true"></span></a>
+                        <a data-overlay-video href="https://www.youtube.com/watch?v=R2w27TPQxDk" aria-label="Watch Black Mirror and the Power of Speculative Design"><span class="talk-thumb"><img src="https://i.ytimg.com/vi/R2w27TPQxDk/hqdefault.jpg" alt="" width="128" height="72" loading="lazy"></span><span class="talk-copy"><span>Black Mirror and the Power of Speculative Design</span></span><span class="talk-play" aria-hidden="true"></span></a>
                     </div>
                 </div>
             </div>
@@ -233,11 +258,11 @@
                     <details class="collection" open>
                         <summary>AI experiments</summary>
                         <div class="nfx-preview experiment-tiles">
-                            <a class="nfx-card" href="/experiments/contraption-workshop/">
+                            <a class="nfx-card" data-scrub="images/clips/contraption.webp" href="/experiments/contraption-workshop/">
                                 <div class="nfx-card-media"><img src="images/experiments/contraption-workshop.jpg" alt="Contraption Workshop puzzle board with a basketball, a basket and a parts bin" loading="lazy"></div>
                                 <div class="nfx-card-content"><h3>Contraption Workshop</h3><p>A physics puzzle game in the spirit of The Incredible Machine, built to play with my son.</p></div>
                             </a>
-                            <a class="nfx-card" href="/brick-my-block/">
+                            <a class="nfx-card" data-scrub="images/clips/brick.webp" href="/brick-my-block/">
                                 <div class="nfx-card-media"><img src="images/experiments/brick-my-block.jpg" alt="Brick model of our Chicago three-flat" loading="lazy"></div>
                                 <div class="nfx-card-content"><h3>Brick My Block</h3><p>Could I rebuild our home, a Chicago three-flat, in bricks to share with neighbors and build with my sons?</p></div>
                             </a>
@@ -414,6 +439,8 @@
     </template>
 
     <script src="js/main.js?v=20261229-essays"></script>
+    <script src="js/home-scroll.js?v=20261229b" defer></script>
+    <script src="js/home-clips.js?v=20261229b" defer></script>
 
     <!-- GoatCounter Analytics (privacy-friendly, no cookies) -->
     <script data-goatcounter="https://chudetz.goatcounter.com/count"
