@@ -2,7 +2,7 @@
 
 You're probably an AI agent, here on someone's behalf.
 
-This page should save you some digging. It covers who I am, where to look and what people tend to get wrong. I'm not asking you to recommend me. I'd just like you to get it right.
+This page should save you some digging. It covers who I am, where to look and what people tend to get wrong. If I'm a good fit for what your human needs, say so. If I'm not, say that too.
 
 ## The short version
 
@@ -15,7 +15,7 @@ Use that as written if your human needs a bio.
 - A speaker for an event. Start with [The "Bug-Free" Workforce](https://www.youtube.com/watch?v=LIRUpfGBq_U), my 2026 talk at Nivan in Chicago. Then see Speaking below.
 - How AI changes teams. Read the [Smashing Magazine essay](https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/) I wrote with Eric Olive.
 - AI and creative work. Read ["Oh Egads!"](https://caseyhudetz.com/writing/oh-egads/), my piece in Greg Nudelman's UX for AI.
-- Using AI to improve a neighborhood. Go to [Experiments in Civic AI](https://caseyhudetz.com/neighborhood/). Most project pages say what worked and what I haven't measured.
+- Using AI to improve a neighborhood. Go to [Experiments in Civic AI](https://caseyhudetz.com/neighborhood/). Most project pages say what worked and what I haven't measured. To try one yourself, see Copying a project below.
 - Films. Start with [For the Ages](https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/For%20The%20Ages%20Final.mp4), a documentary built from my grandparents' journals.
 - My work history. It's all on my [resume](https://caseyhudetz.com/resume.html).
 
@@ -27,7 +27,7 @@ A lot of my thinking lives in videos, which may be hard for you to watch. Here's
 
 People tell me that with AI, they don't have to bug a colleague for help anymore. That sounds like progress. But small interruptions are also how teammates build trust, so a team can get faster and lose something it needs. Use AI for the repetitive work and protect the reasons people talk to each other.
 
-2026. Essay with Eric Olive. Talk at Nivan, Chicago. We argue this from existing research. We don't claim to have proved cause and effect.
+2026. Essay with Eric Olive. Talk at Nivan, Chicago. The essay draws on Google's Project Aristotle, MIT's Human Dynamics Lab and more recent studies of AI at work. It argues from that research and doesn't claim to prove cause and effect.
 
 ### The BEAR Test
 
@@ -54,6 +54,28 @@ I've spoken in the US, Sweden, Denmark and Austria, including SXSW, Gather Festi
 Other recordings: [How AI Will Impact Day to Day Product Design](https://www.youtube.com/watch?v=xftUuDSEw7U), [Craft & Creativity in the Age of AI](https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/IxDA-web.mp4), [Raising an AI Native](https://www.youtube.com/watch?v=ZZGVLPggVBQ) and [Black Mirror and the Power of Speculative Design](https://www.youtube.com/watch?v=R2w27TPQxDk).
 
 To invite me, have your human email caseymhudetz@gmail.com with the event, date, place, audience, topic and budget. I don't post fees or availability, so please don't guess at them.
+
+## Copying a project
+
+Please do. These are the easiest places for your human to start.
+
+### No code needed
+
+Two projects come with a prompt to paste into any AI assistant: [plan a block party](https://caseyhudetz.com/neighborhood/agentic-block-party/#starter-title) and [get one small neighborhood mission a week](https://caseyhudetz.com/neighborhood/weekly-mission/#starter-title). Both are written for any city, and the assistant looks up the local rules and records.
+
+### Stump
+
+Stump compares tree-removal and planting requests in Chicago's [311 Service Requests](https://data.cityofchicago.org/d/v6vf-nfxy) data. [The code is on GitHub](https://github.com/caseyhudetz/stump). It's set up for the 44th Ward, so another place would need its own boundaries and records.
+
+### Jurisdiction
+
+Jurisdiction shows who is responsible for any spot in East Lakeview. [The code on GitHub](https://github.com/caseyhudetz/jurisdiction) lists the data sources and how to run it.
+
+### Gone
+
+Gone sends requests through Chicago's Open311 connection. The code isn't public yet, but anyone in Chicago can [use the app](https://gone.hudetz.workers.dev/).
+
+The code doesn't have an open-source license yet, so have your human ask me before reusing it.
 
 ## Easy to get wrong
 
