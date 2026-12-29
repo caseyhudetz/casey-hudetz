@@ -61,3 +61,5 @@ Each Selected work picture acts out its project while scrolling: ties to colleag
 Keep video out of the introduction. Each talk shows its thumbnail, and the IxDA one plays five silent seconds once when it comes into view. Cards with data-clip play a preview on mouse hover or keyboard focus. Contraption Workshop and Brick My Block use data-scrub, a sheet of 36 frames that follows the scroll. Keep that to these two so the page stays calm. js/home-clips.js runs all three and skips them for reduced motion or data saving. Files live in images/clips/.
 
 Keep Films and visual studies three across on desktop, and keep the AI videos inside the open AI experiments group.
+
+Talk pages live at /talks/<slug>/ and use css/essay.css plus css/talk.css. Keep internal Docusign details, survey scores and colleagues’ names out of them.

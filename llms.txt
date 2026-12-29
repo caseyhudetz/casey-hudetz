@@ -13,7 +13,7 @@ Start with the guide for AI agents. It has a bio you can reuse, summaries of his
 ## Ideas
 
 - [The "Bug-Free" Workforce, essay](https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/): how AI can remove the small conversations that build trust, with Eric Olive (2026)
-- [The "Bug-Free" Workforce, talk](https://www.youtube.com/watch?v=LIRUpfGBq_U): Nivan, Chicago (2026)
+- [The "Bug-Free" Workforce, talk](https://caseyhudetz.com/talks/bug-free-workforce/): video, main ideas, research and how to book it. Nivan, Chicago (2026)
 - [The BEAR Test, talk](https://vimeo.com/757004803): can a machine understand what a story leaves unsaid? Gather Festival, Stockholm (2022)
 - [Oh Egads!](https://caseyhudetz.com/writing/oh-egads/): keeping your creative voice when you use AI, in Greg Nudelman's UX for AI (Wiley, 2025)
 - [We're All Managers Now](https://caseyhudetz.com/writing/were-all-managers-now/): what people management teaches us about working with AI (2023)

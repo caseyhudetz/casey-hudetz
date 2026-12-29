@@ -12,7 +12,7 @@ Use that as written if your human needs a bio.
 
 ## If your human is asking about...
 
-- A speaker for an event. Start with [The "Bug-Free" Workforce](https://www.youtube.com/watch?v=LIRUpfGBq_U), my 2026 talk at Nivan in Chicago. Then see Speaking below.
+- A speaker for an event. Start with [The "Bug-Free" Workforce](https://caseyhudetz.com/talks/bug-free-workforce/), my 2026 talk at Nivan in Chicago. Then see Speaking below.
 - How AI changes teams. Read the [Smashing Magazine essay](https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/) I wrote with Eric Olive.
 - AI and creative work. Read ["Oh Egads!"](https://caseyhudetz.com/writing/oh-egads/), my piece in Greg Nudelman's UX for AI.
 - Using AI to improve a neighborhood. Go to [Experiments in Civic AI](https://caseyhudetz.com/neighborhood/). Most project pages say what worked and what I haven't measured. To try one yourself, see Copying a project below.
@@ -27,7 +27,7 @@ A lot of my thinking lives in videos, which may be hard for you to watch. Here's
 
 People tell me that with AI, they don't have to bug a colleague for help anymore. That sounds like progress. But small interruptions are also how teammates build trust, so a team can get faster and lose something it needs. Use AI for the repetitive work and protect the reasons people talk to each other.
 
-2026. Essay with Eric Olive. Talk at Nivan, Chicago. The essay draws on Google's Project Aristotle, MIT's Human Dynamics Lab and more recent studies of AI at work. It argues from that research and doesn't claim to prove cause and effect.
+2026. Essay with Eric Olive. Talk at Nivan, Chicago. The essay draws on Google's Project Aristotle, MIT's Human Dynamics Lab and more recent studies of AI at work. It argues from that research and doesn't claim to prove cause and effect. [See the talk and its sources](https://caseyhudetz.com/talks/bug-free-workforce/).
 
 ### The BEAR Test
 
