@@ -308,9 +308,6 @@ main .contact-links { margin-top: 1.5rem; }
     /* The heading already carries this link on wider screens. */
     #neighborhood-feature .nfx-end { display: none; }
 }
-@media (min-width: 960px) {
-    main .creative-video-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
-}
 
 /* ---- Section links stay in the name bar ---- */
 .header { padding: .85rem 0; }
@@ -361,19 +358,16 @@ main .contact-links { margin-top: 1.5rem; }
     #neighborhood-feature .nfx-more-copy { padding: 0; }
 }
 
-/* ---- Short silent clips ---- */
-.stage { display: none; }
-@media (min-width: 900px) {
-    #intro { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); }
-    #intro > :not(.stage) { grid-column: 1; }
-    #intro p { font-size: clamp(1.6rem, 2.35vw, 1.95rem); text-wrap: balance; }
-    .stage { display: block; position: relative; grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
-    #intro .stage a { display: block; padding: 0; }
-    .stage video { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; }
-    .stage figcaption { margin-top: .5rem; color: var(--color-text-muted); font-size: .85rem; }
-    .stage-toggle { position: absolute; right: 0; bottom: 0; padding: .1rem 0; color: var(--color-text-muted); font: 500 .85rem/1.5 var(--font-body); text-decoration: underline; text-underline-offset: .25em; }
-    .stage-toggle:hover { color: var(--color-text); }
-}
+/* ---- Moving previews ---- */
 .nfx-card-media { position: relative; }
-.nfx-card-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease; }
-.nfx-card-media video.on { opacity: 1; }
+.nfx-card-media video, .scrub { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease; }
+.nfx-card-media video.on, .scrub.on { opacity: 1; }
+/* 36 frames in a 6 by 6 sheet. Scrolling picks the frame. */
+.scrub { background-size: 600% 600%; }
+
+/* ---- Talk thumbnails ---- */
+#work .talk-list > a { justify-content: flex-start; padding: .7rem 0; }
+.talk-thumb { position: relative; flex: none; width: 8rem; aspect-ratio: 16/9; overflow: hidden; background: #1A1A1A; }
+.talk-thumb img, .talk-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.talk-play { margin-left: auto; }
+@media (max-width: 680px) { .talk-thumb { width: 6.5rem; } }

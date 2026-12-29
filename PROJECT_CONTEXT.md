@@ -58,4 +58,6 @@ The maps on /neighborhood/civic-data-visualizations/ embed the live apps at *.hu
 ## Homepage motion
 Each Selected work picture acts out its project while scrolling: ties to colleagues fade as the line to AI draws in, the museum picture gets slashed and the starry sky pushes in. js/home-scroll.js sets --p from 0 to 1 and css/home.css does the rest. With reduced motion or no JavaScript, the finished picture shows. Keep motion tied to what a project means. Don't add general fade-ins, and don't pin sections, because that makes the page taller.
 
-A silent stage clip sits beside the introduction from 900px up, with a Pause button. Project cards with data-clip play a preview on mouse hover or keyboard focus. js/home-clips.js runs both and skips them for reduced motion or data saving. Clips live in images/clips/, 480 by 300 and under about 250 KB each.
+Keep video out of the introduction. Each talk shows its thumbnail, and the IxDA one plays five silent seconds once when it comes into view. Cards with data-clip play a preview on mouse hover or keyboard focus. Contraption Workshop and Brick My Block use data-scrub, a sheet of 36 frames that follows the scroll. Keep that to these two so the page stays calm. js/home-clips.js runs all three and skips them for reduced motion or data saving. Files live in images/clips/.
+
+Keep Films and visual studies three across on desktop, and keep the AI videos inside the open AI experiments group.
