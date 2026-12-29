@@ -53,6 +53,8 @@ main .container, .nfx-home .container { max-width: var(--container-max); }
     text-decoration-color: var(--color-border);
     text-underline-offset: .32em;
 }
+/* This menu link opens another page. The rest scroll down this one. */
+#intro a.nav-page { color: #B54300; text-decoration-color: currentColor; }
 #intro a:hover, .nfx-intro a:hover { text-decoration-color: currentColor; }
 #nfx-title, main .section-title {
     font: 500 clamp(1.65rem, 3vw, 2.3rem)/1.15 var(--font-display);
