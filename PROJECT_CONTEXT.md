@@ -37,7 +37,7 @@ In a new chat: "Read the Website Management hub at https://github.com/caseyhudet
 ## Homepage contact and copy preference
 Keep email and LinkedIn out of the opening hero; retain them in the bottom contact section. Keep the approved tagline, trim redundant supporting copy and favor generous but proportionate media spacing.
 
-The homepage uses a compact introduction with the approved tagline and section links. Use Inter for both headings and body text on the homepage. Keep project captions concrete. Load css/home.css after shared styles so portfolio refinements stay local to the homepage. The compact fixed name appears on scroll. The opening (#intro) is followed by three selected projects, writing and talks, neighborhood work and film. Keep #about near the end with one portrait beside Contact. Use brief speaking credits instead of a venue grid. Keep the talk and essay links together for The “Bug-Free” Workforce.
+The homepage uses a compact introduction with the approved tagline and section links. Use Inter for both headings and body text on the homepage. Keep project captions concrete. Load css/home.css after shared styles so portfolio refinements stay local to the homepage. The compact fixed name appears on scroll. The opening (#intro) is followed by four selected projects (The “Bug-Free” Workforce, Art Damaged, Stump and For the Ages), writing and talks, neighborhood work and film. Keep #about near the end with one portrait beside Contact. Use brief speaking credits instead of a venue grid. Keep the talk and essay links together for The “Bug-Free” Workforce.
 
 Keep the homepage introduction in normal flow at every width. Only the compact name bar stays fixed. Scroll past Stump on desktop and mobile when checking for overlap.
 
