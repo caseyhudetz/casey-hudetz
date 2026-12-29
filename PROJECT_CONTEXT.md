@@ -39,7 +39,7 @@ Keep email and LinkedIn out of the opening hero; retain them in the bottom conta
 
 The homepage uses a compact introduction with the approved tagline and section links. Use Inter for both headings and body text on the homepage. Keep project captions concrete. Load css/home.css after shared styles so portfolio refinements stay local to the homepage. The compact fixed name appears on scroll. The opening (#intro) is followed by three selected projects (The “Bug-Free” Workforce, Art Damaged and For the Ages), writing and talks, neighborhood work and film. Keep #about near the end with one portrait beside Contact. Use brief speaking credits instead of a venue grid. Keep the talk and essay links together for The “Bug-Free” Workforce.
 
-Keep the homepage introduction in normal flow at every width. Only the compact name bar stays fixed. Scroll past Art Damaged on desktop and mobile when checking for overlap.
+Keep the homepage introduction in normal flow at every width. Only the compact name bar stays fixed. On wider screens it shows the section links once the opening ones scroll away. Scroll past Art Damaged on desktop and mobile when checking for overlap.
 
 At 680px and below, pair the name with a Menu disclosure. Reuse the desktop section links and leave them visible if JavaScript is unavailable. Check both menu states and scroll to a section before signing off.
 
@@ -54,3 +54,6 @@ The maps on /neighborhood/civic-data-visualizations/ embed the live apps at *.hu
 - Essays live at /writing/<slug>/ and share css/essay.css. The homepage links to them; Edgar still opens in the reader. Old #oegads and #managers links redirect in js/main.js.
 - Add new public pages to sitemap.xml by hand.
 - Clickable email addresses copy to the clipboard and say so. They never open a mail app. The homepage handles this in js/main.js. On other pages, use a mailto: link and load /js/copy-email.js.
+
+## Homepage motion
+Each Selected work picture acts out its project while scrolling: ties to colleagues fade as the line to AI draws in, the museum picture gets slashed and the starry sky pushes in. js/home-scroll.js sets --p from 0 to 1 and css/home.css does the rest. With reduced motion or no JavaScript, the finished picture shows. Keep motion tied to what a project means. Don't add general fade-ins, and don't pin sections, because that makes the page taller.
