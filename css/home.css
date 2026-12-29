@@ -134,6 +134,8 @@ main .contact-links { margin-top: 1.5rem; }
 }
 .essay-list .writing-title { font-size: 1.1rem; line-height: 1.5; margin: 0; }
 .essay-list .writing-card { display: flow-root; }
+/* Essay titles are real links; stretch them over the whole card. */
+.writing-title a::after { content: ""; position: absolute; inset: 0; }
 .essay-list .essay-thumb {
     float: right;
     width: clamp(3.5rem, 9vw, 5.5rem);
@@ -284,3 +286,6 @@ main .contact-links { margin-top: 1.5rem; }
 .nfx-end-cta:hover { background: transparent; color: var(--color-text); }
 .nfx-end-cta:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 @media (max-width: 680px) { .nfx-end-cta { width: 100%; } }
+
+.footer .footer-agents { margin-top: .5rem; color: #C9C9C4; }
+.footer-agents a { text-decoration: underline; text-underline-offset: .32em; }

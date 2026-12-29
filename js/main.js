@@ -386,6 +386,9 @@
 
     if (window.location.hash) {
         const articleId = window.location.hash.slice(1);
+        // These essays used to open in the reader. Keep old shared links working.
+        const essayPages = { oegads: '/writing/oh-egads/', managers: '/writing/were-all-managers-now/' };
+        if (Object.hasOwn(essayPages, articleId)) window.location.replace(essayPages[articleId]);
         if (document.getElementById(`article-${articleId}`)) {
             setTimeout(() => openReader(articleId), 100);
         }
