@@ -49,7 +49,7 @@ Featured videos, recorded talks and film thumbnails open in the video overlay. K
 The maps on /neighborhood/civic-data-visualizations/ embed the live apps at *.hudetz.workers.dev (Jurisdiction, Bike crashes, Scoot, Rats). Graffiti and Lakeview Brain have no live address of their own yet, so the site carries copies in neighborhood/visualizations/apps/: copy index.html over from graffiti-watch and lakeview-brain whenever those change. The old bike, scoot and rats copies are redirects. Phones show a picture (`shot` in projects.json) that opens the map, because an embedded map traps scrolling. The older *.caseymhudetz.workers.dev addresses no longer resolve.
 
 ## Agent page, essays and search files
-- /for-ai/ is the guide for AI agents and /for-ai.txt is its plain-text copy. Change both together and update the date. The homepage menu links to it as AI Agents.
+- /for-ai/ is the guide for AI agents and /for-ai.txt is its plain-text copy. Change both together and update the date. The homepage menu links to it as For AI Agents, in orange because it opens another page.
 - /llms.txt points agents to the guide. Keep new text files as .txt because .assetsignore keeps .md files off Cloudflare.
 - Essays live at /writing/<slug>/ and share css/essay.css. The homepage links to them; Edgar still opens in the reader. Old #oegads and #managers links redirect in js/main.js.
 - Add new public pages to sitemap.xml by hand.
