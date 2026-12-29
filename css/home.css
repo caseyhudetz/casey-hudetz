@@ -341,6 +341,11 @@ main .contact-links { margin-top: 1.5rem; }
 .art-slash img + img { position: absolute; inset: 0; height: 100%; clip-path: polygon(0 77.700%, 100% 29.700%, 100% 100%, 0 100%); transform: translate(calc(var(--s) * -1.1%), calc(var(--s) * 1.6%)); }
 .slow-push img { transform: scale(calc(1 + var(--p) * .14)); }
 
+/* For the Ages: a mask follows the pen, so the real title from the film is written as --p goes from 0 to 1.
+   Each stroke starts at --a and ends at --b. Writing finishes a little early so the full title gets a moment. */
+.handwriting { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.handwriting path { --t: clamp(0, (var(--p) / .9 - var(--a)) / (var(--b) - var(--a)), 1); fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1px 2px; stroke-dashoffset: calc((1 - var(--t)) * 1px); opacity: calc(var(--t) * 200); }
+
 @media (max-width: 850px) {
     .disciplines { gap: 2.25rem; }
 }
