@@ -1,4 +1,4 @@
-// Homepage scroll details: pictures that act out their project and the current section in the name bar.
+// Scroll details for the homepage and talk pages: pictures that act out their project and the current section in the name bar.
 (() => {
     const stories = [...document.querySelectorAll('[data-scroll-story]')];
     const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
@@ -23,7 +23,7 @@
             el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
         }
         // The bar takes over the section links once the opening ones scroll away.
-        header.classList.toggle('past-intro', introLinks.getBoundingClientRect().bottom < header.offsetHeight);
+        if (introLinks) header.classList.toggle('past-intro', introLinks.getBoundingClientRect().bottom < header.offsetHeight);
 
         let current = -1;
         sections.forEach((section, i) => { if (section && section.getBoundingClientRect().top < height * .4) current = i; });
