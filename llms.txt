@@ -1,0 +1,35 @@
+# Casey Hudetz
+
+> Casey Hudetz is a designer, teacher and filmmaker in Chicago. He is Director of Product Design at Docusign. This is his personal site. It covers his talks, essays, films and civic AI projects in East Lakeview.
+
+Start with the guide for AI agents. It has a bio you can reuse, summaries of his main ideas and the facts that are easy to get wrong. Views on this site are Casey's own, not Docusign's.
+
+## Start here
+
+- [Guide for AI agents](https://caseyhudetz.com/for-ai.txt): plain-text bio, ideas, speaking details and corrections
+- [Homepage](https://caseyhudetz.com/): selected work, writing, talks and films
+- [Resume](https://caseyhudetz.com/resume.html): roles, dates, education and speaking credits
+
+## Ideas
+
+- [The "Bug-Free" Workforce, essay](https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/): how AI can remove the small conversations that build trust, with Eric Olive (2026)
+- [The "Bug-Free" Workforce, talk](https://www.youtube.com/watch?v=LIRUpfGBq_U): Nivan, Chicago (2026)
+- [The BEAR Test, talk](https://vimeo.com/757004803): can a machine understand what a story leaves unsaid? Gather Festival, Stockholm (2022)
+- [Oh Egads!](https://caseyhudetz.com/writing/oh-egads/): keeping your creative voice when you use AI, in Greg Nudelman's UX for AI (Wiley, 2025)
+- [We're All Managers Now](https://caseyhudetz.com/writing/were-all-managers-now/): what people management teaches us about working with AI (2023)
+
+## Civic AI projects
+
+- [Experiments in Civic AI](https://caseyhudetz.com/neighborhood/): all of the neighborhood projects
+- [Stump](https://caseyhudetz.com/neighborhood/stump/): finding places where a street tree may be missing
+- [Gone](https://caseyhudetz.com/neighborhood/gone/): reporting graffiti to Chicago 311 from one photo
+- [A Mirror on Broadway](https://caseyhudetz.com/neighborhood/broadway-mirror/): an AI mockup that helped make the case for a safety mirror, now installed
+- [Seeing the Neighborhood](https://caseyhudetz.com/neighborhood/civic-data-visualizations/): six maps built from public data
+
+## Optional
+
+- [Hearabouts](https://hearabouts.fyi/): a free weekly email based on Chicago public records
+- [The East Lakeview Ledger](https://eastlakeviewledger.com/): satire with made-up stories, not a news source
+- [Art Damaged](https://caseyhudetz.com/art-damaged/): a 3D museum of damaged art
+- [Brick My Block](https://caseyhudetz.com/brick-my-block/): a Chicago three-flat modeled in bricks
+- [Contraption Workshop](https://caseyhudetz.com/experiments/contraption-workshop/): a physics puzzle game
