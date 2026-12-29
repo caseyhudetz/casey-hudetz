@@ -30,7 +30,7 @@
 </div></header><main class="lab-main" id="main-content"><div class="lab-wrap">
 <article>
 <header class="lab-detail-hero">
-<h1>Library Holds</h1><p class="lab-detail-question">Why should I have to open an app to find out if a library book is waiting for me?</p><div class="lab-try"><div class="lab-try-links"><a class="lab-try-button" href="#try-it">How to try it</a><a class="lab-try-more" href="mailto:caseymhudetz@gmail.com" data-copy-email="caseymhudetz@gmail.com">Ask for an invite</a></div><p class="lab-try-hint">Private beta. You need an Alexa device and a Chicago Public Library card.</p></div></header>
+<h1>Library Holds</h1><p class="lab-detail-question">Why should I have to open an app to find out if a library book is waiting for me?</p><div class="lab-try"><div class="lab-try-links"><a class="lab-try-button" href="#try-it">How to try it</a><a class="lab-try-more" href="mailto:caseymhudetz@gmail.com">Ask for an invite</a></div><p class="lab-try-hint">Private beta. You need an Alexa device and a Chicago Public Library card.</p></div></header>
 <figure class="lab-detail-visual lab-detail-visual--contain"><img src="/images/neighborhood/library-holds.png" alt="Illustration of a smart speaker conversation. You: Alexa, ask Chicago Library if my books are ready. Alexa, in an example response: You have 2 books available, Piranesi and The Overstory. 1 more is in transit." loading="eager" decoding="async"></figure>
 <div class="lab-detail-layout lab-detail-layout--solo"><div class="lab-detail-story">
 <section class="lab-detail-section">
@@ -42,7 +42,7 @@
 <section class="lab-detail-section" id="try-it">
 <div class="lab-detail-section-head"><h2>Try it</h2></div><p>Library Holds is in a small private beta and works with Chicago Public Library cards.</p>
 <ol class="lab-steps">
-<li><a href="mailto:caseymhudetz@gmail.com" data-copy-email="caseymhudetz@gmail.com">Ask me for an invite</a> and include the email address on your Amazon account.</li>
+<li><a href="mailto:caseymhudetz@gmail.com">Ask me for an invite</a> and include the email address on your Amazon account.</li>
 <li>Open the invite link on your phone and tap <strong>Enable</strong> in the Alexa app.</li>
 <li>Say <span class="lab-say">“Alexa, open Chicago Library.”</span></li>
 <li>When Alexa asks, say <span class="lab-say">“My card number is”</span> followed by the number on the back of your card.</li>
@@ -61,24 +61,5 @@
 <p class="lab-try-hint">An independent project. Not affiliated with or endorsed by Chicago Public Library, BiblioCommons or Amazon. <a href="https://caseyhudetz.github.io/library-holds/privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Privacy policy</a></p>
 </div></div></article>
 </div></main>
-<script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><p class="lab-copy-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></p>
-<script>
-(() => {
-  const status = document.querySelector('.lab-copy-status');
-  for (const link of document.querySelectorAll('[data-copy-email]')) {
-    link.addEventListener('click', async event => {
-      const email = link.dataset.copyEmail;
-      if (!navigator.clipboard) return;
-      event.preventDefault();
-      try {
-        await navigator.clipboard.writeText(email);
-        const label = link.textContent;
-        link.textContent = 'Email copied: ' + email;
-        status.textContent = 'Copied ' + email + ' to your clipboard.';
-        setTimeout(() => { link.textContent = label; status.textContent = ''; }, 3000);
-      } catch (_) { window.location.href = 'mailto:' + email; }
-    });
-  }
-})();
-</script>
+<script data-goatcounter="https://chudetz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="/js/copy-email.js?v=20261229" defer></script>
 </body></html>
