@@ -26,6 +26,13 @@ Start with the guide for AI agents. It has a bio you can reuse, summaries of his
 - [A Mirror on Broadway](https://caseyhudetz.com/neighborhood/broadway-mirror/): an AI mockup that helped make the case for a safety mirror, now installed
 - [Seeing the Neighborhood](https://caseyhudetz.com/neighborhood/civic-data-visualizations/): six maps built from public data
 
+## Copy a project
+
+- [Plan your own block party](https://caseyhudetz.com/neighborhood/agentic-block-party/): includes a prompt for any AI assistant
+- [Set up your own weekly mission](https://caseyhudetz.com/neighborhood/weekly-mission/): includes a prompt for one small neighborhood task a week
+- [Stump code](https://github.com/caseyhudetz/stump): uses Chicago 311 Service Requests data
+- [Jurisdiction code](https://github.com/caseyhudetz/jurisdiction): lists the data sources and how to run it
+
 ## Optional
 
 - [Hearabouts](https://hearabouts.fyi/): a free weekly email based on Chicago public records
