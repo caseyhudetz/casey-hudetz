@@ -272,6 +272,7 @@ main .contact-links { margin-top: 1.5rem; }
 
 /* Give readers a clear next step after the Civic AI previews. */
 .nfx-end { display: flex; justify-content: center; margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+#neighborhood-feature .nfx-cta,
 .nfx-end-cta {
     display: inline-flex;
     align-items: center;
@@ -286,8 +287,11 @@ main .contact-links { margin-top: 1.5rem; }
     font: 600 1rem/1.4 var(--font-body);
     text-decoration: none;
 }
+#neighborhood-feature .nfx-cta:hover,
 .nfx-end-cta:hover { background: transparent; color: var(--color-text); }
+#neighborhood-feature .nfx-cta:focus-visible,
 .nfx-end-cta:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+@media (min-width: 681px) { #neighborhood-feature .nfx-intro { display: flex; flex-direction: row; align-items: center; justify-content: space-between; } }
 @media (max-width: 680px) { .nfx-end-cta { width: 100%; } }
 
 .email-toast { width: max-content; max-width: calc(100vw - 2rem); }
