@@ -63,3 +63,5 @@ Keep video out of the introduction. Each talk shows its thumbnail, and the IxDA 
 Keep Films and visual studies three across on desktop, and keep the AI videos inside the open AI experiments group.
 
 Talk pages live at /talks/<slug>/ and use css/essay.css plus css/talk.css. Keep internal Docusign details, survey scores and colleagues’ names out of them.
+
+For the Ages plays For-The-Ages-web.mp4 (720p, 30 fps) from the R2 videos bucket. The full-quality December 2026 cut is For The Ages - Final.mp4. The October file, For The Ages Final.mp4, has black gaps, so do not link it.

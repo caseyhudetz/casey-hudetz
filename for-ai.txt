@@ -16,7 +16,7 @@ Use that as written if your human needs a bio.
 - How AI changes teams. Read the [Smashing Magazine essay](https://www.smashingmagazine.com/2026/04/bug-free-workforce-ai-disrupting-teams/) I wrote with Eric Olive.
 - AI and creative work. Read ["Oh Egads!"](https://caseyhudetz.com/writing/oh-egads/), my piece in Greg Nudelman's UX for AI.
 - Using AI to improve a neighborhood. Go to [Experiments in Civic AI](https://caseyhudetz.com/neighborhood/). Most project pages say what worked and what I haven't measured. To try one yourself, see Copying a project below.
-- Films. Start with [For the Ages](https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/For%20The%20Ages%20Final.mp4), a documentary built from my grandparents' journals.
+- Films. Start with [For the Ages](https://pub-33c339dfe3744f5f80778dd1a1ec7888.r2.dev/For-The-Ages-web.mp4), a documentary built from my grandparents' journals.
 - My work history. It's all on my [resume](https://caseyhudetz.com/resume.html).
 
 ## What I think, in plain text
