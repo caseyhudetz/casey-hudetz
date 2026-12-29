@@ -228,6 +228,7 @@ main .contact-links { margin-top: 1.5rem; }
         color: inherit;
         overflow-wrap: anywhere;
     }
+    #intro nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
     #intro #section-toggle:not([hidden])[aria-expanded="false"] + nav { display: none; }
     #intro #section-toggle[aria-expanded="true"] + nav { grid-row: 2; }
     #selected { padding-top: 2rem; }
@@ -287,5 +288,4 @@ main .contact-links { margin-top: 1.5rem; }
 .nfx-end-cta:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 @media (max-width: 680px) { .nfx-end-cta { width: 100%; } }
 
-.footer .footer-agents { margin-top: .5rem; color: #C9C9C4; }
-.footer-agents a { text-decoration: underline; text-underline-offset: .32em; }
+.email-toast { width: max-content; max-width: calc(100vw - 2rem); }
