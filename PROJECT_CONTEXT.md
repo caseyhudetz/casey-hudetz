@@ -9,7 +9,7 @@ Start here for any website task. This is the shared, public-safe project handoff
 - Lakeview Labs: https://lakeviewlabs.org — https://github.com/caseyhudetz/lakeview-labs. Default claude/repo-setup-h8fxqf; main does not exist as of this check. README describes static index.html, css/styles.css, js/main.js, assets/ and design/ reference files. Hosting/publish branch needs confirmation. Do not confuse earlier 311 map experiments with current Labs homepage.
 
 ## Personal site baseline
-- Approved homepage introduction and metadata: I'm an AI builder, speaker and neighborhood steward living in Chicago interested in how technology changes the way we work, create and live together.
+- Approved homepage introduction: I'm an AI builder, speaker and neighborhood steward exploring how technology changes the way we work, create and live together. The search and share descriptions use the same line with "Chicago neighborhood steward".
 - Prior work: combined neighborhood sections; mobile improvements across experiments; broad redesign PR #13 rolled back. Verify current code before relying on these historical notes.
 - Preserve existing homepage, video labels, navigation behavior, typography and neighborhood routes unless explicitly requested.
 - Prefer small targeted improvements. No arrow emojis, duplicate visible name/branding or gratuitous redesign. Do not invent video titles. Check responsive layouts.
